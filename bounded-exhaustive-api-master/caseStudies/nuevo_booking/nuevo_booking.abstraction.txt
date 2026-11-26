@@ -1,0 +1,81 @@
+# Función de abstracción del modelo Hotel  (besser-abstraction-simple/1.0)
+#   atributo     tipo       getter
+#   rol          tipo[mult] getter       opposite: rol del otro extremo  (asociación)
+
+Enumeration BookingStatus
+    literals: canceled, confirmed, pending_payment
+
+Enumeration StayStatus
+    literals: checked_in, checked_out, not_arrived
+
+Class Booking
+    getters:
+        booking_status  BookingStatus  getBooking_status
+        check_in        date           getCheck_in
+        check_out       date           getCheck_out
+        id              int            getId
+        price           float          getPrice
+        stay_status     StayStatus     getStay_status
+    associations:
+        booking_contact  Person[1]      getBooking_contact  opposite: bookings   (Booking_Person)
+        guests           Guest[1..*]    getGuests           opposite: staying    (Booking_Guest)
+        invoice          Invoice[0..1]  getInvoice          opposite: booking    (Booking_Invoice)
+        managed_by       Employee[1]    getManaged_by       opposite: manages    (Employee_Booking)
+        rooms            Room[1..*]     getRooms            opposite: booking    (Room_Booking)
+
+Class Employee extends Person
+    getters:
+        email         str  getEmail          (de Person)
+        id            int  getId             (de Person)
+        last_name     str  getLast_name      (de Person)
+        name          str  getName           (de Person)
+        phone_number  str  getPhone_number   (de Person)
+    associations:
+        manages   Booking[0..*]  getManages   opposite: managed_by        (Employee_Booking)
+        bookings  Booking[0..*]  getBookings  opposite: booking_contact   (Booking_Person)   (de Person)
+
+Class Guest extends Person
+    getters:
+        email         str  getEmail          (de Person)
+        id            int  getId             (de Person)
+        last_name     str  getLast_name      (de Person)
+        name          str  getName           (de Person)
+        phone_number  str  getPhone_number   (de Person)
+    associations:
+        staying   Booking[0..*]  getStaying   opposite: guests            (Booking_Guest)
+        bookings  Booking[0..*]  getBookings  opposite: booking_contact   (Booking_Person)   (de Person)
+
+Class Invoice
+    getters:
+        amount       float  getAmount
+        id           int    getId
+        issued_date  date   getIssued_date
+        paid         bool   getPaid
+    associations:
+        booking  Booking[1]  getBooking  opposite: invoice   (Booking_Invoice)
+
+Class Person
+    getters:
+        email         str  getEmail
+        id            int  getId
+        last_name     str  getLast_name
+        name          str  getName
+        phone_number  str  getPhone_number
+    associations:
+        bookings  Booking[0..*]  getBookings  opposite: booking_contact   (Booking_Person)
+
+Class ReservedRoom
+    getters:
+        additional_charges  float  getAdditional_charges
+        agreed_price        float  getAgreed_price
+    associations:
+        (ninguna)
+
+Class Room
+    getters:
+        description  str    getDescription
+        max_people   int    getMax_people
+        number       int    getNumber
+        price        float  getPrice
+    associations:
+        booking  Booking[0..*]  getBooking  opposite: rooms   (Room_Booking)

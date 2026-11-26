@@ -1,0 +1,26 @@
+# constructores (los auxiliares con fechas como int)
+#Booking.<init>\(int,int,int,BookingStatus,StayStatus,float\)
+Booking.<init>\(int,java.time.LocalDate,java.time.LocalDate,BookingStatus,StayStatus,float\)
+Employee.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)
+Guest.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)
+Invoice.<init>\(int,int,float,boolean\)
+Person.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)
+Room.<init>\(int,int,java.lang.String,float\)
+java.time.LocalDate.of\(int,int,int\)
+# links
+Person.addBooking\(Booking\)
+Booking.addRoom\(Room\)
+Room.addBooking\(Booking\)
+Booking.setInvoice\(Invoice\)
+Invoice.setBooking\(Booking\)
+Booking.setBooking_contact\(Person\)
+Booking.setManaged_by\(Employee\)
+Employee.addBooking\(Booking\)
+Booking.generate_invoice\(\)
+Guest.addBooking\(Booking\)
+Booking.addGuest\(Guest\)
+# constantes de enum
+BookingStatus:pending_payment
+BookingStatus:confirmed
+StayStatus:not_arrived
+StayStatus:checked_in

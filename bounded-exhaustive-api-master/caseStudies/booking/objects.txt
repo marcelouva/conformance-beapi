@@ -1,0 +1,330 @@
+# Objetos de objects.ser  (modelo Hotel)
+# Notación: Clase_n(atributo=valor, ..., rol=Objeto | rol=[Objetos])
+#   Clase_n numera los objetos dentro de cada instancia; null = sin valor; [] = sin enlaces.
+#   ? = la clase no está en la función de abstracción; !error = el getter falló.
+
+## Instancia 1  (raíz Booking_1, 1 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[])
+
+## Instancia 2  (raíz Booking_1, 1 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[])
+
+## Instancia 3  (raíz Booking_1, 1 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[])
+
+## Instancia 4  (raíz Booking_1, 1 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[])
+
+## Instancia 5  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[Room_1])
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 6  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[Room_1])
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 7  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[Room_1])
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 8  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=null, managed_by=null, rooms=[Room_1])
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 9  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 10  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 11  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 12  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 13  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=null, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+
+## Instancia 14  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=null, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+
+## Instancia 15  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=null, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+
+## Instancia 16  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=null, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+
+## Instancia 17  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 18  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 19  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 20  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 21  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 22  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 23  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 24  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 25  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 26  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 27  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 28  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 29  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 30  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 31  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 32  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 33  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 34  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 35  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 36  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 37  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 38  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 39  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 40  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=0.0, id=0, issued_date=2026-11-25, paid=false, booking=Booking_1)
+
+## Instancia 41  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 42  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 43  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 44  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 45  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 46  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 47  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 48  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=1.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 49  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 50  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 51  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 52  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 53  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 54  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 55  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 56  (raíz Booking_1, 2 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 57  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 58  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 59  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 60  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 61  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 62  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 63  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 64  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=null, guests=[], invoice=Invoice_1, managed_by=null, rooms=[Room_1])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+Room_1(description="Messi", max_people=1, number=1, price=1.0, booking=[])
+
+## Instancia 65  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 66  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 67  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 68  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=true, booking=null)
+
+## Instancia 69  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 70  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.not_arrived, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 71  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.pending_payment, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+## Instancia 72  (raíz Booking_1, 3 objetos)
+Booking_1(booking_status=BookingStatus.confirmed, check_in=0001-01-01, check_out=0001-01-01, id=1, price=0.0, stay_status=StayStatus.checked_in, booking_contact=Person_1, guests=[], invoice=Invoice_1, managed_by=null, rooms=[])
+Person_1(email="Messi", id=1, last_name="Messi", name="Messi", phone_number="Messi", bookings=[])
+Invoice_1(amount=1.0, id=1, issued_date=2000-01-02, paid=false, booking=null)
+
+# Total: 72 instancias; objetos por clase: Booking=72, Invoice=60, Person=24, Room=24

@@ -1,0 +1,38 @@
+    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+    export PATH=$JAVA_HOME/bin:$PATH
+
+    CASO=caseStudies/nuevo_booking
+ 
+ BUILDERS=$(grep -v "#" $CASO/config/builders.txt | paste -s -d "|" -)
+    java -Xmx4g -cp build/libs/randoop-all-3.0.6.jar:$CASO/bin \
+      randoop.main.Main gentests \
+      --testclass=Booking \
+      --testclass=BookingStatus --testclass=StayStatus --testclass=java.time.LocalDate \
+      --testclass=Employee --testclass=Guest --testclass=Invoice \
+      --testclass=Person --testclass=Room \
+      --ignore-public-fields=false \
+      "--builder-methods=$BUILDERS" \
+      --literals-file=$CASO/config/literals.txt \
+      --canonicalizer-cfg=$CASO/config/scope3.properties \
+      --max-BE-iterations=9 \
+      --BEmaxsize=27 \
+      --timelimit=3600 \
+      --serialize-objects=$CASO/objects.ser \
+      --junit-output-dir=$CASO/junit \
+      > $CASO/beapi.log 2>&1
+
+
+
+Booking.<init>\(int,int,int,BookingStatus,StayStatus,float\)|Employee.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Guest.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Invoice.<init>\(int,int,float,boolean\)|Person.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Room.<init>\(int,int,java.lang.String,float\)|java.time.LocalDate.of\(int,int,int\)||Person.addBooking\(Booking\)||Booking.addRoom\(Room\)|Room.addBooking\(Booking\)|Booking.setInvoice\(Invoice\)|Invoice.setBooking\(Booking\)|Booking.setBooking_contact\(Person\)|Booking.setManaged_by\(Employee\)|Employee.addBooking\(Booking\)|Booking.generate_invoice\(\)|Guest.addBooking\(Booking\)|Booking.addGuest\(Guest\)||BookingStatus:pending_payment|BookingStatus:confirmed|StayStatus:not_arrived|StayStatus:checked_in
+
+
+
+
+
+   python3 ser_dump.py caseStudies/nuevo_booking/booking_obj.ser \
+        -a caseStudies/nuevo_booking/nuevo_booking.abstraction.txt
+
+        python3 ser_dump.py caseStudies/booking/objects.ser \
+    -a caseStudies/booking/booking_dc_buml.abstraction.txt \
+    --buml caseStudies/booking/booking_dc_buml.json \
+    --buml-instances 1-50

@@ -1,0 +1,26 @@
+   START CLASSLITERALS
+    CLASSNAME
+    java.lang.Integer
+    LITERALS
+    int:1
+    int:-4
+    END CLASSLITERALS
+    START CLASSLITERALS
+    CLASSNAME
+    java.lang.Float
+    LITERALS
+    float:1.0
+    END CLASSLITERALS
+    START CLASSLITERALS
+    CLASSNAME
+    java.lang.Boolean
+    LITERALS
+    boolean:true
+    boolean:false
+    END CLASSLITERALS
+    START CLASSLITERALS
+    CLASSNAME
+    java.lang.String
+    LITERALS
+    String:"Messi"
+    END CLASSLITERALS

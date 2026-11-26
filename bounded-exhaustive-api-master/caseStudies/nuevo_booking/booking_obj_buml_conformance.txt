@@ -1,0 +1,81 @@
+OCL CONFORMANCE REPORT (B-OCL)
+
+Project:      caseStudies/nuevo_booking/nuevo_booking.json
+Domain model: Hotel (class diagram 'Hotel')
+Checked:      162 instances (one object diagram per BEAPI instance)
+Invariants:   5
+
+What the results mean:
+  PASS           the invariant is true in the instance.
+  VIOLATED       the invariant is false in the instance.
+  NOT EVALUATED  B-OCL could not evaluate the invariant, so the result is unknown.
+                 It is not counted as a violation.
+  NO OBJECTS     the instance has no object of the context class,
+                 so the invariant is true.
+
+=== SUMMARY ===
+
+Invariant                                  PASS  VIOLATED  NOT EVALUATED  NO OBJECTS
+-----------------------------------------  ----  --------  -------------  ----------
+CheckInBeforeCheckOut                       162         0              0           0
+NoRoomDoubleBooking                           0         0            162           0
+NumberOfGuestsDoesNotExceedRoomCapacity       0         0            162           0
+ValidEmail *                                 54         0              0         108
+ValidPhoneNumber *                           54         0              0         108
+
+* B-OCL does not support some operations of this invariant: its PASS results
+  may be wrong (see the details).
+
+Instances (all invariants together):
+  0 of 162 pass every invariant.
+  0 of 162 violate at least one invariant.
+  162 of 162 have no violation, but some invariant could not be evaluated.
+
+=== DETAILS BY INVARIANT ===
+
+[1] CheckInBeforeCheckOut
+    context Booking inv CheckInBeforeCheckOut: self.check_in <= self.check_out
+    Result: PASS in all 162 instances.
+
+[2] NoRoomDoubleBooking
+    context Booking inv NoRoomDoubleBooking: self.rooms.booking->select(b | b.id <> self.id and self.booking_status <> canceled and b.booking_status <> canceled and self.check_in < b.check_out and b.check_in < self.check_out )->isEmpty()
+    Result: NOT EVALUATED in all 162 instances.
+
+    Why it could not be evaluated (all instances):
+      The B-OCL interpreter could not parse this constraint correctly.
+      It translated the constraint into an incomplete Python expression.
+      It uses OCL operations that B-OCL does not support: isEmpty().
+      Tip: write '->size() = 0' instead of '->isEmpty()'.
+      B-OCL message: SyntaxError: invalid syntax (<string>, line 0)
+
+[3] NumberOfGuestsDoesNotExceedRoomCapacity
+    context Booking inv NumberOfGuestsDoesNotExceedRoomCapacity: self.guests->size() <= self.rooms->collect(r | r.max_people)->sum()
+    Result: NOT EVALUATED in all 162 instances.
+
+    Why it could not be evaluated (all instances):
+      The B-OCL interpreter could not parse this constraint correctly.
+      It looked for 'max_people' in class 'Booking' and did not find it.
+      'max_people' belongs to class Room. If you read it through an iterator variable, write the type of the variable, for example '(x : Room | x.max_people)'.
+      Even with that fix, B-OCL may still fail:
+      It uses OCL operations that B-OCL does not support: sum().
+      B-OCL message: Exception: Property 'max_people' not found in context 'Booking'
+
+[4] ValidEmail
+    context Person inv ValidEmail: self.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$')
+    Result:
+      PASS             54 instances: 37-45, 82-90, 100-117, 145-162
+      NO OBJECTS      108 instances: 1-36, 46-81, 91-99, 118-144
+
+    Warning: B-OCL may report PASS even if the invariant is false.
+    It uses OCL operations that B-OCL does not support: matches().
+    Tip: B-OCL ignores matches(): it always takes it as true.
+
+[5] ValidPhoneNumber
+    context Person inv ValidPhoneNumber: self.phone_number.matches('^\\+?[0-9]{7,15}$')
+    Result:
+      PASS             54 instances: 37-45, 82-90, 100-117, 145-162
+      NO OBJECTS      108 instances: 1-36, 46-81, 91-99, 118-144
+
+    Warning: B-OCL may report PASS even if the invariant is false.
+    It uses OCL operations that B-OCL does not support: matches().
+    Tip: B-OCL ignores matches(): it always takes it as true.
