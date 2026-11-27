@@ -10,10 +10,6 @@ public class Invoice implements java.io.Serializable {
     private boolean paid;
     private Booking booking;
 
-    public Invoice(int id, int issued_dateDay, float amount, boolean paid) {
-            this(id, LocalDate.of(2000, 1, 1).plusDays(issued_dateDay), amount, paid);
-    }
-
     public Invoice (int id, LocalDate issued_date, float amount, boolean paid) {
         this.id = id;
         this.issued_date = issued_date;

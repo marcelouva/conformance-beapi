@@ -1,3 +1,6 @@
+
+Running: /usr/lib/jvm/java-8-openjdk-amd64/bin/java -Xmx4g -cp /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/build/libs/randoop-all-3.0.6.jar:caseStudies/booking/bin randoop.main.Main gentests --testclass=Booking --testclass=BookingStatus --testclass=StayStatus --testclass=java.time.LocalDate --testclass=Employee --testclass=Guest --testclass=Invoice --testclass=Person --testclass=Room --literals-file=caseStudies/booking/config/literals.txt --canonicalizer-cfg=caseStudies/booking/config/scope3.properties --builder-methods=Booking.<init>\(int,java.time.LocalDate,java.time.LocalDate,BookingStatus,StayStatus,float\)|Employee.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Guest.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Invoice.<init>\(int,int,float,boolean\)|Person.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Room.<init>\(int,int,java.lang.String,float\)|java.time.LocalDate.of\(int,int,int\)|Person.addBooking\(Booking\)|Booking.addRoom\(Room\)|Room.addBooking\(Booking\)|Booking.setInvoice\(Invoice\)|Invoice.setBooking\(Booking\)|Booking.setBooking_contact\(Person\)|Booking.setManaged_by\(Employee\)|Employee.addBooking\(Booking\)|Booking.generate_invoice\(\)|Guest.addBooking\(Booking\)|Booking.addGuest\(Guest\)|BookingStatus:pending_payment|BookingStatus:confirmed|StayStatus:not_arrived|StayStatus:checked_in --max-BE-iterations=9 --BEmaxsize=27 --timelimit=3600 --serialize-objects=caseStudies/booking/objects.ser --junit-output-dir=caseStudies/booking/junit --ignore-public-fields=false
+
 policy = sun.security.provider.PolicyFile@3d494fbf
 PUBLIC MEMBERS=148
 
@@ -175,9 +178,30 @@ Invoice.setBooking(Booking)
 Person.addBooking(Booking)
 Room.addBooking(Booking)
 
-Progress update: test inputs generated=0, failing inputs=0      (Wed Nov 25 18:13:38 ART 2026)
->>> Iteration: 1, Gen: 54, Exec: 54, Build: 28, Excep: 6
+Progress update: test inputs generated=0, failing inputs=0      (Thu Nov 26 20:54:30 ART 2026)
+>>> Iteration: 1, Gen: 54, Exec: 54, Build: 36, Excep: 6
 
->>> Iteration: 2, Gen: 1220, Exec: 1220, Build: 16, Excep: 48
+>>> Iteration: 2, Gen: 1220, Exec: 1220, Build: 0, Excep: 48
 
-Progress update: test inputs generated=1239323, failing inputs=0      (Wed Nov 25 18:13:44 ART 2026)
+Number of sequences explored: 1274
+
+Number of builder sequences: 36
+
+
+Bounded exhaustive generation time: 172ms
+
+Progress update: test inputs generated=1274, failing inputs=0      (Thu Nov 26 20:54:31 ART 2026)
+Normal method executions:1980
+Exceptional method executions:54
+
+Average method execution time (normal termination):      0,00452
+Average method execution time (exceptional termination): 0,171
+
+No error-revealing tests to output
+
+Regression test output:
+Regression test count: 36
+Writing JUnit tests...
+
+Created file: /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/booking/junit/RegressionTest0.java
+Created file: /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/booking/junit/RegressionTest.java

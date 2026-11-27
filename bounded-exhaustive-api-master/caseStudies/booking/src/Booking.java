@@ -17,13 +17,7 @@ public class Booking implements java.io.Serializable {
     private List<Room> rooms;
 
 
-    public Booking(int id, int check_inDay, int check_outDay, BookingStatus booking_status,
-                       StayStatus stay_status, float price) {
-            this(id, LocalDate.of(2000, 1, 1).plusDays(check_inDay),
-                 LocalDate.of(2000, 1, 1).plusDays(check_outDay), booking_status, stay_status, price);
-    }
-
-    public Booking (int id, LocalDate check_in, LocalDate check_out, BookingStatus booking_status, StayStatus stay_status, float price) {
+     public Booking (int id, LocalDate check_in, LocalDate check_out, BookingStatus booking_status, StayStatus stay_status, float price) {
         this.id = id;
         this.check_in = check_in;
         this.check_out = check_out;
