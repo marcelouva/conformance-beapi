@@ -1,0 +1,38 @@
+# Función de abstracción del modelo Class_Diagram  (besser-abstraction-simple/1.0)
+#   atributo     tipo       getter
+#   rol          tipo[mult] getter       opposite: rol del otro extremo  (asociación)
+
+Class Adam extends Man
+    getters:
+        (ninguno)
+    associations:
+        parents  Person[0..*]  getParents  opposite: children    (is_child_of)   (de Person)
+        spouse   Person[0..1]  getSpouse   opposite: spouse_of   (is_coupled_with)   (de Person)
+
+Class Eve extends Woman
+    getters:
+        (ninguno)
+    associations:
+        parents  Person[0..*]  getParents  opposite: children    (is_child_of)   (de Person)
+        spouse   Person[0..1]  getSpouse   opposite: spouse_of   (is_coupled_with)   (de Person)
+
+Class Man extends Person
+    getters:
+        (ninguno)
+    associations:
+        parents  Person[0..*]  getParents  opposite: children    (is_child_of)   (de Person)
+        spouse   Person[0..1]  getSpouse   opposite: spouse_of   (is_coupled_with)   (de Person)
+
+Abstract Class Person
+    getters:
+        (ninguno)
+    associations:
+        parents  Person[0..*]  getParents  opposite: children    (is_child_of)
+        spouse   Person[0..1]  getSpouse   opposite: spouse_of   (is_coupled_with)
+
+Class Woman extends Person
+    getters:
+        (ninguno)
+    associations:
+        parents  Person[0..*]  getParents  opposite: children    (is_child_of)   (de Person)
+        spouse   Person[0..1]  getSpouse   opposite: spouse_of   (is_coupled_with)   (de Person)

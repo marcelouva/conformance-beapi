@@ -1,0 +1,12 @@
+# constructores 
+Person.<init>\(\)
+Adam.<init>\(\)
+Eve.<init>\(\)
+Man.<init>\(\)
+Woman.<init>\(\)
+# links 
+Person.addToParents\(Person\)
+Person.setSpouse\(Person\)
+
+
+
