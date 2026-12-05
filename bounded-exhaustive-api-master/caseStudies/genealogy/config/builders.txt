@@ -7,6 +7,3 @@ Woman.<init>\(\)
 # links 
 Person.addToParents\(Person\)
 Person.setSpouse\(Person\)
-
-
-
