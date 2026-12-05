@@ -1,0 +1,136 @@
+=== Interacción 1 - 2026-12-04 ===
+Pedido: Plan (sin tocar código) para que una sola corrida de BEAPI con varias --testclass
+cree la carpeta serializedObjects/ con un .ser por clase (Adam.ser, Man.ser, Woman.ser,
+Eve.ser, Person.ser).
+Archivos: ninguno modificado; solo se creó/agregó reporte.txt.
+
+1. DÓNDE SE SERIALIZA Y CÓMO LLEGA LA LLAMADA
+  - Opción: src/main/java/randoop/main/GenInputsAbstract.java:98-99
+      @Option("Filename to serialize generated objects") public static String serialize_objects
+    plume-lib la expone como --serialize-objects (el "_" pasa a "-"). La opción de clases
+    es --testclass (campo testclass, GenInputsAbstract.java:48-50); también existe --classlist.
+  - Generador usado: GenTests.java:387-389 crea siempre ForwardGeneratorBEAllSeq
+    (la rama ForwardGeneratorBE está comentada).
+  - Estrategia de redundancia: ForwardGeneratorBE.java:158-177. Con el default
+    filtering=BEALL (GenInputsAbstract.java:165) e id_triples_extensions=false se crea
+    CanonicalStringsRedundancy. Es la ÚNICA clase que lee serialize_objects.
+  - Apertura: CanonicalStringsRedundancy.java:66-69 (constructor) ->
+    new ObjectSerializer(serialize_objects).open().
+  - Escritura: CanonicalStringsRedundancy.newFieldValuesInitialized, líneas 141-145:
+    cuando un objeto tiene forma canónica nueva para su clase (addString == true),
+      if (GenInputsAbstract.testclass.get(0).equals(cls)) serializer.serialize(obj);
+  - Cierre: ForwardGeneratorBEAllSeq.java:186-187 -> redundancyStrat.closeSerializer()
+    -> CanonicalStringsRedundancy.java:211-213.
+  - ObjectSerializer (src/main/java/randoop/fieldextensions/ObjectSerializer.java:7-39):
+    envoltorio de UN ObjectOutputStream sobre UN archivo (open/serialize/close).
+  - No confundir: ObjectSerializerListener (randoop/generation/ObjectSerializerListener.java)
+    es otro camino, activado por --serialize-class (GenTests.java:345-350); no interviene aquí.
+
+2. POR QUÉ SOLO SE SERIALIZA LA PRIMERA --testclass
+  Es un filtro explícito y fijo, no sobrescritura ni corte de la generación:
+  CanonicalStringsRedundancy.java:143 compara el nombre de la clase del objeto solo con
+  testclass.get(0) ("Adam" en el comando). Los objetos de Man, Woman, Eve sí se generan y
+  se cuentan (canStrs), pero se descartan al serializar. El archivo se abre una sola vez y
+  no se sobrescribe durante la corrida.
+  Efecto colateral: con solo --classlist (testclass vacía) get(0) lanzaría
+  IndexOutOfBoundsException.
+
+3. CÓMO AGRUPAR POR CLASE Y AMBIGÜEDADES
+  - Dato disponible: en el punto de serialización ya se tiene cls = obj.getClass().getName()
+    (tipo de ejecución exacto) y los objetos están agrupados por ese nombre (objsByType).
+  - Agrupar por tipo exacto de ejecución, filtrado a las clases de --testclass/--classlist
+    (GenInputsAbstract.getClassnamesFromArgs(), GenInputsAbstract.java:820-825), mantiene
+    la semántica actual (equals) y cada objeto va a un único archivo.
+  - Ambigüedad Person: Person es abstract (caseStudies/genealogy/src/Person.java:8); no existe
+    ninguna instancia cuyo tipo de ejecución sea Person. Con tipo exacto, Person.ser queda
+    vacío (solo cabecera, 4 bytes). Con "instanceof", Person.ser tendría todos los objetos, y
+    además Man.ser incluiría los Adam (Adam extends Man) y, si Eve extiende Woman, Woman.ser
+    incluiría los Eve: los objetos se duplicarían entre archivos.
+  - Qué se serializa (sin cambios): solo los objetos "nuevos" de la última sentencia (valor de
+    retorno, receptor y argumentos) cuya forma canónica es nueva para su clase. Los objetos
+    alcanzables (p. ej. el spouse) van dentro del grafo del objeto, no sueltos en su archivo.
+
+4. PLAN DE IMPLEMENTACIÓN (pasos)
+  Paso 1. Crear src/main/java/randoop/fieldextensions/PerClassObjectSerializer.java (nueva,
+    una sola responsabilidad: un .ser por clase dentro de una carpeta):
+      - PerClassObjectSerializer(File folder, Collection<String> classNames):
+        hace folder.mkdirs() y abre un ObjectSerializer por clase
+        (folder/<nombre>.ser). Los abre todos al inicio, así cada clase tiene su archivo
+        aunque quede vacío (Person.ser).
+      - void serialize(String className, Object o): si la clase está en el mapa, delega en su
+        ObjectSerializer; si no, la ignora.
+      - void close(): cierra todos.
+    Reutiliza ObjectSerializer sin modificarlo (abierto/cerrado; responsabilidad única).
+  Paso 2. CanonicalStringsRedundancy.java:
+      - Nuevo campo PerClassObjectSerializer perClassSerializer.
+      - Constructor (66-69): si serialize_objects != null, además del serializer actual crear
+        perClassSerializer con carpeta = padre de serialize_objects + "/serializedObjects" y
+        clases = GenInputsAbstract.getClassnamesFromArgs().
+      - Líneas 142-145: reemplazar el bloque por un método privado
+        serializeNewObject(String cls, Object o) que hace la escritura legada (igual que hoy)
+        y perClassSerializer.serialize(cls, o).
+      - closeSerializer() (211-213): cerrar también perClassSerializer.
+  Paso 3. Opcional: test unitario de PerClassObjectSerializer (carpeta temporal, escribir 2
+    clases, releer con ObjectInputStream hasta EOFException y contar).
+  Paso 4. Actualizar OPTIONS.md (línea 14) y la descripción del @Option para documentar la
+    carpeta serializedObjects.
+  No hace falta tocar GenInputsAbstract (ninguna opción nueva), GenTests, ForwardGeneratorBE*,
+  IRedundancyStrategy ni las demás estrategias.
+  Archivos: nuevo PerClassObjectSerializer.java; modificar CanonicalStringsRedundancy.java,
+  OPTIONS.md.
+
+5. DECISIONES DE DISEÑO (defaults recomendados)
+  - Ubicación de la carpeta: junto al archivo de --serialize-objects
+    (new File(serialize_objects).getAbsoluteFile().getParentFile()) -> $CASO/serializedObjects.
+    No depende del directorio de trabajo y queda con el resto de las salidas del caso.
+  - --serialize-objects: mantener su comportamiento (objects.ser con la primera --testclass)
+    y producir además la carpeta. Así sirve el mismo comando sin opciones nuevas, y siguen
+    funcionando ser_dump.py y los pasos de "memoria" que leen objects.ser. objects.ser queda
+    idéntico byte a byte a serializedObjects/<primera testclass>.ser.
+    Alternativa descartada: una opción nueva (--serialize-objects-dir); obligaría a cambiar el
+    comando, y el pedido es hacerlo con ese mismo comando.
+  - Nombre de archivo: nombre binario completo de la clase + ".ser" (Adam.ser; pkg.Foo.ser;
+    Outer$Inner.ser). Evita choques entre paquetes y coincide con getClass().getName().
+  - Carpeta o archivos ya existentes: mkdirs() no falla si la carpeta existe; los .ser de las
+    clases de esta corrida se sobrescriben (como hoy objects.ser); los .ser de otras clases de
+    corridas anteriores no se borran (no se elimina nada que la corrida no creó). Imprimir una
+    línea con la ruta de la carpeta.
+  - Agrupación: tipo exacto de ejecución (pendiente de confirmar, ver 7).
+
+6. VERIFICACIÓN
+  - Build: ./gradlew singleJar   (genera build/libs/randoop-all-3.0.6.jar; DEVELOPER.md:27).
+  - Correr el comando del pedido (con CASO=caseStudies/genealogy, BUILDERS como en memoria).
+  - Esperado: $CASO/serializedObjects/ con Adam.ser, Man.ser, Woman.ser, Eve.ser, Person.ser;
+    Person.ser de 4 bytes (solo cabecera) si se agrupa por tipo exacto.
+  - Compatibilidad: cmp $CASO/objects.ser $CASO/serializedObjects/Adam.ser  -> sin diferencias.
+  - Deserializar cada archivo:
+      for f in $CASO/serializedObjects/*.ser; do
+        python3 ser_dump.py "$f" -a $CASO/genealogy.abstraction.txt -cp $CASO/bin
+      done
+    o un programa Java mínimo con -cp $CASO/bin: ObjectInputStream, readObject() en bucle
+    hasta EOFException, contar objetos y comprobar que todos tienen
+    getClass().getName() igual al nombre del archivo.
+  - Contraste opcional: con --output-computed-extensions=<archivo>, las líneas
+    "<Clase> objects: N" deberían coincidir con la cantidad de objetos de cada .ser
+    (salvo con --save-all-constructors, que puede aceptar repetidos).
+
+7. RIESGOS Y PREGUNTAS ABIERTAS
+  Riesgos:
+  - Ya existente, no lo activa este comando: con --assert-methods y filtering BE/BEALL/BEABS,
+    ForwardGeneratorBE.java:212-230 crea una SEGUNDA CanonicalStringsRedundancy que vuelve a
+    abrir objects.ser (lo trunca) y nunca se cierra. Con el cambio también truncaría los
+    archivos de serializedObjects. Se podría arreglar después, creando el serializador solo
+    para la estrategia principal.
+  - Más descriptores de archivo abiertos (uno por clase); despreciable para pocas clases.
+  - ObjectOutputStream guarda referencias a lo ya escrito: si una misma instancia se escribiera
+    dos veces después de modificarse, la segunda saldría como referencia al estado viejo. Ya
+    pasa hoy; BE vuelve a ejecutar las secuencias y crea instancias nuevas, así que no se espera.
+  - Con solo --classlist, la ruta legada (testclass.get(0)) sigue fallando; el nuevo código
+    usa getClassnamesFromArgs() y no falla. Se puede proteger la ruta legada con un chequeo
+    de lista vacía.
+  Preguntas al usuario (no se resuelven leyendo el código):
+  - P1. ¿Tipo exacto (Person.ser vacío, sin duplicados) o instanceof (Person.ser con todos;
+    Man.ser incluye Adam)? Recomendación: tipo exacto.
+  - P2. ¿Conservar objects.ser además de la carpeta? Recomendación: sí.
+Pendientes: implementar tras confirmar P1 y P2; nada compilado ni ejecutado en esta interacción.
+
