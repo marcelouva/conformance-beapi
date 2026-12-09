@@ -1,0 +1,129 @@
+"""Adaptador de BESSER y B-OCL: lo único del paquete que los importa, y sólo al crear un Bocl (con
+--conformance). Sin --conformance el paquete usa sólo la biblioteca estándar.
+
+Cómo evalúa B-OCL (bocl.OCLWrapper + bocl.evaluator.Evaluator):
+  1. el invariante se parsea con la gramática ANTLR de BESSER (BOCLLexer/BOCLParser) y BOCLVisitorImpl
+     construye un AST con los elementos del modelo de dominio (Property, OperationCallExpression, ...);
+  2. Evaluator recorre el AST para CADA objeto de la clase de contexto y arma una expresión Python
+     reemplazando self.atributo por su valor en ese objeto; une las de todos los objetos con 'and';
+  3. evalúa esa expresión con eval(): True = se cumple, False = se viola, excepción = no evaluable."""
+import os
+import sys
+from typing import Tuple
+
+from .errors import SerDumpError
+
+
+class Bocl:
+    """Operaciones de BESSER/B-OCL que usa la conformidad, con nombre y tipos claros."""
+
+    def __init__(self):
+        _make_besser_importable()
+        try:
+            from antlr4 import CommonTokenStream, InputStream
+            from besser.BUML.metamodel.object import Link, LinkEnd
+            from besser.BUML.notations.ocl.BOCLLexer import BOCLLexer
+            from besser.BUML.notations.ocl.BOCLParser import BOCLParser
+            from besser.BUML.notations.ocl.error_handling import BOCLErrorListener, BOCLSyntaxError
+            from besser.BUML.notations.ocl.visitor import BOCLVisitorImpl
+            from besser.utilities.web_modeling_editor.backend.services.converters import (
+                process_class_diagram, process_object_diagram)
+            from bocl.evaluator import Evaluator
+        except ModuleNotFoundError as e:
+            raise SerDumpError(f"--conformance: falta el módulo '{e.name}'. Use el python del entorno virtual "
+                               f"de BESSER (p.ej. ../venv/bin/python ser_dump.py ...) o instale sus dependencias "
+                               f"(pip install -r <BESSER>/requirements.txt)")
+        self._CommonTokenStream, self._InputStream = CommonTokenStream, InputStream
+        self._BOCLLexer, self._BOCLParser, self._BOCLVisitorImpl = BOCLLexer, BOCLParser, BOCLVisitorImpl
+        self._BOCLErrorListener, self._BOCLSyntaxError = BOCLErrorListener, BOCLSyntaxError
+        self._process_class_diagram, self._process_object_diagram = process_class_diagram, process_object_diagram
+        self._Link, self._LinkEnd, self._Evaluator = Link, LinkEnd, Evaluator
+
+    # ------------------------------------------------------------------------------ modelos
+    def domain_model(self, class_diagram: dict):
+        """DomainModel de B-UML del diagrama de clases del editor (con sus restricciones OCL)."""
+        return self._process_class_diagram(class_diagram)
+
+    def object_model(self, class_diagram: dict, diagram: dict, domain):
+        """ObjectModel de B-UML de un diagrama de objetos del editor.
+
+        Los objetos los crea BESSER (process_object_diagram); los links se crean acá, porque BESSER elige
+        el extremo de la asociación por el tipo del objeto y falla cuando la herencia tiene más de un
+        nivel (Adam -> Man -> Person: 'Expected 2 link ends but got 0') y, en asociaciones reflexivas
+        (Person - Person), conecta ambos extremos al objeto origen. Acá el extremo se elige por rol: el
+        origen del ObjectLink corresponde al rol 'source' de la relación del diagrama de clases."""
+        model = diagram["model"]
+
+        def is_link(r):
+            return r.get("type") == "ObjectLink"
+
+        objects_only = dict(model, referenceDiagramData=class_diagram["model"],
+                            relationships={k: r for k, r in model["relationships"].items() if not is_link(r)})
+        om = self._process_object_diagram(dict(diagram, model=objects_only), domain)
+        objects = {o.name: o for o in om.objects}
+        element_name = {k: e["name"] for k, e in model["elements"].items()}
+        class_relationships = class_diagram["model"]["relationships"]
+        class_name = {k: e.get("name") for k, e in class_diagram["model"]["elements"].items()}
+        for r in filter(is_link, model["relationships"].values()):
+            rel = class_relationships[r["associationId"]]
+            association = next(a for a in domain.associations if a.name == rel.get("name"))
+            ends = {e.name: e for e in association.ends}
+            connections = []
+            for side in ("source", "target"):
+                role = rel[side].get("role") or class_name[rel[side]["element"]].lower()
+                obj = objects[element_name[r[side]["element"]]]
+                connections.append(self._LinkEnd(name=f"{role}_end", association_end=ends[role], object=obj))
+            self._Link(name=r.get("name") or association.name, association=association, connections=connections)
+        return om
+
+    # ------------------------------------------------------------------------- invariantes
+    def parse(self, constraint, domain, om) -> Tuple[object, str]:
+        """(AST del invariante, nombre de la clase de contexto), como bocl.OCLWrapper.evaluate."""
+        listener = self._BOCLErrorListener()
+        lexer = self._BOCLLexer(self._InputStream(constraint.expression))
+        lexer.removeErrorListeners()
+        lexer.addErrorListener(listener)
+        parser = self._BOCLParser(self._CommonTokenStream(lexer))
+        parser.removeErrorListeners()
+        parser.addErrorListener(listener)
+        tree = parser.oclFile()
+        if listener.has_errors():
+            raise self._BOCLSyntaxError(listener.errors)
+        visitor = self._BOCLVisitorImpl(domain, om, constraint.context)
+        return visitor.visit(tree), visitor.context_name
+
+    def evaluate(self, ast, om, context_name) -> bool:
+        """Resultado del invariante en el modelo de objetos (todos los objetos de contexto juntos)."""
+        return bool(self._Evaluator().evaluate(ast, om, context_name))
+
+    def evaluate_object(self, ast, om, context_name, obj) -> Tuple[bool, str]:
+        """(resultado, expresión Python) para UN objeto de contexto: el mismo cálculo que evaluate, sin la
+        conjunción sobre todos los objetos. Sirve para saber qué objeto viola el invariante."""
+        ev = self._Evaluator()
+        ev.om, ev.context_name = om, context_name
+        expression = [""]
+        ev.update_logical_exp(ast, expression, obj)
+        ev._preprocess(expression)
+        return bool(eval(expression[0])), expression[0].strip()
+
+    def is_syntax_error(self, exc: Exception) -> bool:
+        return isinstance(exc, self._BOCLSyntaxError)
+
+
+def _make_besser_importable():
+    """Si besser no está instalado, lo busca en BESSER_HOME o subiendo desde la carpeta de este archivo
+    hasta un directorio que contenga besser/BUML, y lo agrega a sys.path."""
+    try:
+        import besser  # noqa: F401
+        return
+    except ImportError:
+        pass
+    candidates = [os.environ["BESSER_HOME"]] if os.environ.get("BESSER_HOME") else []
+    folder = os.path.dirname(os.path.abspath(__file__))
+    while os.path.dirname(folder) != folder:
+        candidates.append(folder)
+        folder = os.path.dirname(folder)
+    root = next((c for c in candidates if os.path.isdir(os.path.join(c, "besser", "BUML"))), None)
+    if root is None:
+        raise SerDumpError("--conformance necesita BESSER: instálelo o defina BESSER_HOME")
+    sys.path.insert(0, root)

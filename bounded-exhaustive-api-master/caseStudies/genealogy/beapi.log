@@ -1,4 +1,4 @@
-policy = sun.security.provider.PolicyFile@3d494fbf
+policy = sun.security.provider.PolicyFile@7cc355be
 Ignoring abstract class Person specified via --classlist or --testclass.
 PUBLIC MEMBERS=16
 
@@ -19,8 +19,8 @@ Family.change(java.util.function.Consumer)
 Family.getPeople()
 Woman.<init>(java.util.List)
 Woman.<init>()
-Serializing objects to folder: /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/serializedObjects
-Explorer = randoop.generation.ForwardGeneratorBEAllSeq@59f95c5d
+Serializing objects to folder: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/serializedObjects
+Explorer = randoop.generation.ForwardGeneratorBEAllSeq@470e2030
 GENERATION PHASE. USING BUILDERS:
 Adam.<init>()
 Eve.<init>()
@@ -29,19 +29,21 @@ Person.addToParents(Person)
 Person.setSpouse(Person)
 Woman.<init>()
 
-Progress update: test inputs generated=0, failing inputs=0      (Wed Dec 09 11:15:55 ART 2026)
+Progress update: test inputs generated=0, failing inputs=0      (Wed Dec 09 15:46:25 ART 2026)
 >>> Iteration: 1, Gen: 4, Exec: 4, Build: 4, Excep: 0
 
 >>> Iteration: 2, Gen: 36, Exec: 36, Build: 26, Excep: 0
 
 >>> Iteration: 3, Gen: 23332, Exec: 23332, Build: 256, Excep: 0
 
-Progress update: test inputs generated=412137, failing inputs=0      (Wed Dec 09 11:16:00 ART 2026)
-Progress update: test inputs generated=908618, failing inputs=0      (Wed Dec 09 11:16:05 ART 2026)
-Progress update: test inputs generated=1387610, failing inputs=0      (Wed Dec 09 11:16:10 ART 2026)
-Progress update: test inputs generated=1756942, failing inputs=0      (Wed Dec 09 11:16:15 ART 2026)
-Progress update: test inputs generated=2120544, failing inputs=0      (Wed Dec 09 11:16:20 ART 2026)
-Progress update: test inputs generated=2483958, failing inputs=0      (Wed Dec 09 11:16:25 ART 2026)
+Progress update: test inputs generated=287346, failing inputs=0      (Wed Dec 09 15:46:30 ART 2026)
+Progress update: test inputs generated=667569, failing inputs=0      (Wed Dec 09 15:46:35 ART 2026)
+Progress update: test inputs generated=1044958, failing inputs=0      (Wed Dec 09 15:46:40 ART 2026)
+Progress update: test inputs generated=1384219, failing inputs=0      (Wed Dec 09 15:46:45 ART 2026)
+Progress update: test inputs generated=1627573, failing inputs=0      (Wed Dec 09 15:46:50 ART 2026)
+Progress update: test inputs generated=1867705, failing inputs=0      (Wed Dec 09 15:46:55 ART 2026)
+Progress update: test inputs generated=2111714, failing inputs=0      (Wed Dec 09 15:47:00 ART 2026)
+Progress update: test inputs generated=2363748, failing inputs=0      (Wed Dec 09 15:47:05 ART 2026)
 >>> Iteration: 4, Gen: 2562852, Exec: 2562852, Build: 0, Excep: 0
 
 Number of sequences explored: 2586224
@@ -49,13 +51,13 @@ Number of sequences explored: 2586224
 Number of builder sequences: 286
 
 
-Bounded exhaustive generation time: 31383ms
+Bounded exhaustive generation time: 44411ms
 
-Progress update: test inputs generated=2586224, failing inputs=0      (Wed Dec 09 11:16:26 ART 2026)
+Progress update: test inputs generated=2586224, failing inputs=0      (Wed Dec 09 15:47:09 ART 2026)
 Normal method executions:34292016
 Exceptional method executions:0
 
-Average method execution time (normal termination):      2,72e-05
+Average method execution time (normal termination):      2,59e-05
 Average method execution time (exceptional termination): NaN
 
 No error-revealing tests to output
@@ -64,5 +66,5 @@ Regression test output:
 Regression test count: 286
 Writing JUnit tests...
 
-Created file: /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/junit/RegressionTest0.java
-Created file: /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/junit/RegressionTest.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/junit/RegressionTest0.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/junit/RegressionTest.java

@@ -1,0 +1,350 @@
+Funcionamiento de ser_dump.py y de sus dependencias
+===================================================
+
+Alcance
+------
+
+ser_dump.py es el punto de entrada para leer los objetos Java que BEAPI guarda en
+archivos .ser. Su tarea es convertir cada objeto raíz y los objetos alcanzables
+desde él en un grafo independiente de Java; después entrega ese grafo a una o
+varias salidas:
+
+  - un archivo de texto legible;
+  - un proyecto JSON del editor B-UML con un diagrama de objetos por instancia;
+  - opcionalmente, un informe que evalúa invariantes OCL mediante BESSER/B-OCL.
+
+El programa no ejecuta BEAPI, no compila el modelo Java de la aplicación y no
+genera la función de abstracción. Consume esos productos ya creados. La
+orquestación más amplia desde run-case.sh está descrita al final.
+
+Flujo completo
+--------------
+
+1. El usuario invoca ser_dump.py con un archivo .ser o una carpeta, la función
+   de abstracción y las opciones de salida.
+2. ser_dump.py delega en serdump.cli.main(), que analiza y valida las opciones.
+3. cli carga la función de abstracción, construye los writers solicitados y crea
+   JavaSerReader.
+4. JavaSerReader convierte la abstracción en un archivo temporal spec.tsv,
+   compila serdump/SerDump.java con javac y ejecuta el helper con java. La JVM
+   deserializa cada raíz del .ser y devuelve una línea JSON por raíz.
+5. Python convierte cada línea JSON en un ObjectGraph y entrega el grafo a cada
+   writer activo. Si se indicó una carpeta, procesa sus .ser en orden
+   alfabético y conserva una numeración global.
+6. Al terminar la lectura, los writers se cierran y cli presenta por stderr
+   cantidades y rutas. Si se pidió --conformance, después se evalúan los
+   diagramas generados y se escribe el informe.
+7. JavaSerReader elimina su directorio temporal al salir del bloque with,
+   incluso si la operación produce un error.
+
+Diagrama resumido:
+
+  ser_dump.py
+    -> serdump.cli
+       -> serdump.abstraction       especificación de clases/getters
+       -> serdump.java_reader       compilación, ejecución Java y traducción JSON
+          -> serdump/SerDump.java   deserialización Java y recorrido del grafo
+       -> serdump.text_output       salida .txt, si está habilitada
+       -> serdump.buml_output       salida de proyecto B-UML, si se indicó --buml
+          -> serdump.buml_editor   conversión al formato de diagramas del editor
+       -> serdump.conformance       si se indicó --conformance
+          -> serdump.bocl          adaptador a BESSER y B-OCL
+
+Entradas, opciones y condiciones
+--------------------------------
+
+Entrada principal:
+
+  SER
+    Puede ser un archivo .ser o una carpeta que contenga uno o más archivos
+    terminados en .ser. Para una carpeta, cli.ser_files() ordena los nombres
+    alfabéticamente; una carpeta sin archivos .ser es un error.
+
+  -a / --abstraction
+    Archivo .txt o .json con la función de abstracción producida por
+    abstraction_function_v2.py. Describe por clase el nombre de cada atributo,
+    tipo, getter Java, asociaciones, multiplicidad, rol opuesto y herencia.
+    ser_dump solo lee ese archivo; no invoca abstraction_function_v2.py.
+
+  -cp / --classpath
+    Directorio con los .class del modelo Java que se serializó. Por defecto se
+    resuelve como bin/ junto al archivo .ser o a la carpeta dada. La ruta se
+    combina con el directorio temporal donde se compiló SerDump.
+
+  --java-home
+    JDK explícito. Si no se da, se prueba JAVA_HOME; si tampoco existe, se
+    buscan java y javac en PATH. Se requieren ambos ejecutables.
+
+  --max N
+    Límite total de raíces leídas, incluso cuando la entrada es una carpeta.
+    Al llegar al límite, JavaSerReader detiene la JVM del archivo actual y no
+    inicia los archivos posteriores.
+
+Opciones de salida:
+
+  -o / --output
+    Ruta del texto. Por defecto es el nombre de SER con extensión .txt; para
+    una carpeta, <carpeta>.txt.
+
+  --buml PROYECTO.json
+    Activa la salida B-UML. La entrada es un proyecto exportado del editor web
+    de BESSER, que contiene un diagrama de clases y sirve de plantilla para el
+    proyecto de salida.
+
+  --buml-output ARCHIVO
+    Ruta del proyecto B-UML resultante. Por defecto es <base>_buml.json.
+
+  --buml-instances LISTA
+    Selecciona números de instancia desde 1, con valores y rangos separados
+    por comas, por ejemplo 1,3,5-8. Repetidos se eliminan y el resultado se
+    ordena. La selección afecta al writer B-UML, no al texto ni a la lectura.
+
+  --buml-split
+    Escribe un proyecto por instancia, con sufijo _<n> antes de la extensión.
+
+  --no-txt
+    Desactiva el writer de texto. Solo es válido al solicitar también --buml.
+
+  --conformance
+    Requiere --buml porque los invariantes y el modelo se toman del proyecto.
+    Importa BESSER/B-OCL y escribe <salida B-UML>_conformance.txt. Por tanto,
+    esta opción depende del Python donde estén instalados BESSER y sus
+    dependencias, o de una ruta de BESSER localizable.
+
+  --conformance-groups N
+    Limita los grupos de objetos infractores mostrados por invariante. El
+    valor por defecto es 10; 0 muestra todos.
+
+Las validaciones propias del programa para opciones incompatibles o
+incompletas (por ejemplo, parámetros B-UML sin --buml, o --conformance sin
+--buml), así como un classpath por defecto inexistente, producen
+SerDumpError. cli.main() imprime "error: ..." por stderr y devuelve el código
+1. Los errores sintácticos de argparse (por ejemplo, una opción desconocida o
+el argumento requerido -a ausente) conservan el comportamiento de argparse y
+terminan con código 2. En caso normal devuelve 0.
+
+Responsabilidad de cada archivo
+-------------------------------
+
+ser_dump.py
+  Es un wrapper pequeño y estable para la invocación desde la terminal y
+  desde run-case.sh. Importa serdump.cli.main y termina con su código de
+  retorno. Su docstring contiene ayuda de uso, formatos de salida,
+  dependencias y el esquema de módulos.
+
+serdump/__init__.py
+  Documenta el propósito y el orden conceptual de los módulos del paquete.
+  No ejecuta la lectura ni crea objetos al importarse.
+
+serdump/cli.py
+  Coordina el programa. Define Options, un objeto inmutable que agrupa los
+  argumentos ya validados y los valores por defecto.
+
+  parse_options() usa argparse y valida dependencias entre opciones. Calcula
+  la lista de .ser, el classpath, nombres de salida y la selección B-UML.
+  parse_selection() interpreta números y rangos. ser_files() resuelve un
+  único archivo o la carpeta ordenada.
+
+  run() carga la abstracción, crea el checker si se pidió conformidad, prepara
+  writers y ejecuta la lectura dentro de los contextos de JavaSerReader y del
+  iterador. dump() abre todos los writers antes de leer y, por cada grafo,
+  escribe en cada writer. Un finally garantiza que close() se llame incluso
+  ante fallos; el texto ya escrito se conserva. Luego presenta el resumen y,
+  si corresponde, llama a run_conformance().
+
+  El import de ConformanceChecker es perezoso y ocurre solo para
+  --conformance, para que BESSER no sea requisito del uso normal. La creación
+  del checker ocurre antes de abrir o leer los .ser, así un BESSER ausente se
+  detecta antes de iniciar la JVM.
+
+serdump/errors.py
+  Define SerDumpError, el error controlado de la aplicación. Los módulos de
+  biblioteca lo lanzan en vez de finalizar el proceso; la capa CLI es quien
+  convierte ese error en un mensaje y un código de salida.
+
+serdump/abstraction.py
+  Define Abstraction, ClassSpec, AttributeSpec y AssociationSpec, el modelo
+  Python de la función de abstracción. load_abstraction() lee UTF-8 y elige
+  JSON si el contenido comienza con "{", o el formato de texto en otro caso.
+  El parser de texto mantiene el estado de modelo, enumeración, clase y
+  sección (getters/asociaciones), e informa el número de línea si una entrada
+  no coincide con el formato esperado.
+
+  Además de tipos y getters, los specs contienen información que permite a
+  las salidas decidir cómo mostrar valores, multiplicidad, herencia y
+  asociaciones opuestas. AssociationSpec.many determina si el extremo debe
+  representarse como colección.
+
+serdump/graph.py
+  Define el formato intermedio sin dependencia de Java ni de salidas:
+  ObjectGraph representa una raíz y todos sus objetos alcanzables;
+  ObjectInstance contiene identificador, clase dinámica, clase spec,
+  atributos y enlaces. EnumValue, OpaqueValue y ReadError conservan
+  respectivamente enumeraciones, tipos no interpretados y errores de getter.
+  Este modelo compartido desacopla el lector de los writers.
+
+serdump/java_reader.py
+  JavaSerReader adapta el proceso Java al modelo intermedio Python.
+  find_jdk_tool() resuelve java/javac. En la primera lectura, _prepare()
+  crea un directorio temporal, compila el helper y escribe spec.tsv. El mismo
+  helper y especificación se reutilizan para los archivos restantes.
+
+  compile_helper() invoca javac con UTF-8 y --release 8; si esa opción no es
+  compatible con el compilador, vuelve a intentar sin ella. read() lanza
+  java con el directorio temporal y el classpath del modelo, lee stdout como
+  JSON línea por línea y guarda stderr temporalmente. Si se alcanza el límite,
+  detiene el proceso que aún esté leyendo. Un fallo de JVM distinto del corte
+  esperado se transforma en SerDumpError.
+
+  spec_lines() reduce Abstraction a las instrucciones que necesita el helper:
+  C para clases, A para atributos y L para extremos de asociación. Las líneas
+  se escriben en spec.tsv dentro del directorio temporal.
+
+  graph_from_json() traduce la respuesta del helper a ObjectGraph. decode_value()
+  convierte valores especiales a tipos Python: enums, fechas/horas,
+  NaN/infinitos, errores y valores opacos. read_all() procesa varios .ser,
+  lleva contadores por archivo y, al leer una carpeta, anota origen y posición
+  del objeto dentro de su archivo.
+
+serdump/SerDump.java
+  Es el helper ejecutado en una JVM; solo usa bibliotecas estándar Java. Lee
+  spec.tsv, deserializa secuencialmente los objetos con ObjectInputStream y
+  termina la lectura al encontrar EOFException.
+
+  Por cada objeto raíz, dump() hace un recorrido breadth-first de los objetos
+  alcanzados a través de los getters de asociaciones. Usa IdentityHashMap para
+  identificar la identidad real de cada objeto y no duplicarlo si se alcanza
+  por más de un camino; genera identificadores Clase_n con contadores
+  separados por clase. specClass() busca la clase descrita en la abstracción,
+  primero en la clase real y luego en sus superclases.
+
+  call() localiza e invoca por reflection los getters públicos sin argumentos.
+  Los atributos se convierten a JSON para primitivos, cadenas, caracteres,
+  enums y tipos java.time; otros tipos quedan como descripción textual. Los
+  enlaces se expresan como listas de IDs, incluso para un extremo simple. Si
+  falla un getter, el JSON conserva el error para que Python pueda mostrarlo;
+  si una clase no aparece en la abstracción, avisa una sola vez por clase.
+  Escribe una línea JSON por raíz en stdout y deja avisos en stderr.
+
+  La JVM debe poder cargar las clases que contienen los objetos serializados,
+  de ahí el classpath del modelo. El código de la aplicación no se compila
+  aquí: se espera que ya esté compilado.
+
+serdump/writer.py
+  Define ObjectGraphWriter, el contrato común de salida: open() antes de la
+  primera instancia, write() una vez por grafo, close() al terminar y
+  summary() para informar lo producido. La CLI trata las salidas a través de
+  esta interfaz y puede alimentar varios writers durante una única lectura.
+
+serdump/text_output.py
+  TextFormatter representa objetos y valores en la notación legible usada por
+  el archivo .txt y reutilizada por el reporte de conformidad. Distingue
+  null, booleanos, cadenas, fechas, enums, valores opacos y fallos de getters.
+  Los extremos múltiples se muestran como listas; los simples como un objeto
+  o null. Un extremo simple con varios destinos se señala como anomalía.
+
+  TextWriter crea el encabezado, escribe una sección por archivo .ser si se
+  procesó una carpeta, numera instancias, lista cada objeto y mantiene
+  contadores por clase. Hace flush después de cada instancia para preservar
+  el progreso en disco si la ejecución se interrumpe; close() agrega el total.
+
+serdump/buml_editor.py
+  Contiene conversiones y funciones sobre el JSON del editor; no lee ni
+  escribe archivos. class_diagram_json() selecciona el diagrama de clases
+  activo; class_diagram_index() prepara índices por nombre, herencia,
+  atributos y extremos de asociaciones.
+
+  graph_to_structure() transforma ObjectGraph en objetos y relaciones
+  intermedias. Omite objetos que no pueden asociarse a una clase del diagrama,
+  ignora valores de atributo que son ReadError y deduplica los enlaces que
+  aparecen desde ambos extremos. find_relationship() identifica la relación
+  del diagrama de clases y su orientación.
+
+  object_diagram() crea el formato ObjectDiagram del editor, incluyendo
+  UUIDs, valores de atributos, enlaces y referencia al diagrama de clases.
+  Distribuye los objetos por distancia desde la raíz y calcula geometría
+  ortogonal mediante link_geometry(). editor_value() adapta valores Python al
+  formato que muestra el editor.
+
+serdump/buml_output.py
+  Implementa BumlProjectWriter. open() lee el proyecto JSON, valida la forma
+  general y prepara el índice del diagrama de clases. write() respeta la
+  selección de instancias y convierte cada grafo a un InstanceDiagram.
+  close() advierte sobre objetos omitidos y escribe una copia del proyecto
+  con nuevos diagramas de objetos. Con --buml-split escribe un archivo por
+  instancia; sin esa opción, agrupa los diagramas seleccionados en un
+  proyecto. El archivo de entrada no se modifica.
+
+  instances() expone los diagramas construidos para la fase de conformidad.
+  También conserva el ObjectGraph de cada diagrama, para poder informar
+  resultados con los mismos nombres y valores que la salida de texto.
+
+serdump/bocl.py
+  Es el adaptador a dependencias externas BESSER, ANTLR y bocl. Bocl se
+  construye solo en modo conformidad. _make_besser_importable() busca BESSER
+  ya instalado, en BESSER_HOME o subiendo desde la carpeta del paquete hasta
+  encontrar besser/BUML. Si las importaciones necesarias fallan, presenta un
+  error que indica la dependencia ausente y dónde buscarla.
+
+  El adaptador convierte el diagrama de clases a DomainModel y cada diagrama
+  de objetos a ObjectModel. BESSER crea los objetos; el adaptador crea los
+  links a partir de los roles del diagrama para conservar la orientación
+  correcta de asociaciones. También parsea restricciones, evalúa el AST
+  sobre todos los objetos del contexto o individualmente, y reporta errores
+  de sintaxis B-OCL.
+
+serdump/conformance.py
+  Implementa ConformanceChecker y ConformanceReport. El checker obtiene el
+  modelo de dominio, selecciona expresiones que contienen inv y las ordena
+  por nombre. Para cada instancia, prepara el ObjectModel y evalúa cada
+  invariante:
+
+    PASS          el invariante resulta verdadero;
+    VIOLATED      resulta falso;
+    NOT EVALUATED B-OCL no pudo evaluarlo;
+    NO OBJECTS    no hay objetos de su clase de contexto.
+
+  Cuando hay violación, reevalúa los objetos del contexto por separado para
+  identificar responsables y agrupa instancias con los mismos objetos
+  infractores. Para errores genera explicaciones y mensajes originales.
+  Advierte sobre algunas operaciones OCL que el evaluador no soporta. El
+  reporte agrupa cantidades, instancias, errores y detalles de violaciones;
+  --conformance-groups limita cuántos grupos se imprimen.
+
+Dependencias de ejecución e invocaciones externas
+-------------------------------------------------
+
+Siempre que se lea un .ser:
+
+  - python3 ejecuta el wrapper y los módulos del paquete, todos de la
+    biblioteca estándar de Python;
+  - javac compila serdump/SerDump.java en un directorio temporal;
+  - java ejecuta SerDump con spec.tsv, el archivo .ser y las clases del
+    modelo en el classpath.
+
+Solo con --buml se leen y escriben archivos JSON del editor. Solo con
+--conformance se importan BESSER, su gramática ANTLR y bocl.evaluator; se
+requiere el entorno Python que los proporcione. No se invocan Gradle,
+run-beapi.sh, run-beapi-new.sh, ni abstraction_function_v2.py desde
+ser_dump.py. Esos pasos pertenecen al proceso que prepara las entradas, no a
+este lector.
+
+El directorio temporal con SerDump.class y spec.tsv se elimina al cerrar
+JavaSerReader. Las salidas se escriben en las rutas indicadas; el .ser,
+la abstracción, el classpath y el proyecto B-UML de entrada son solo entradas.
+
+Relación con run-case.sh
+-----------------------
+
+run-case.sh es un orquestador externo al lector. En el flujo habitual prepara
+clases serializables, compila el modelo en CASO/bin, genera o reutiliza la
+función de abstracción, ejecuta BEAPI para crear CASO/serializedObjects/ y
+finalmente llama a ser_dump.py con esa carpeta, la abstracción, bin/ y el
+proyecto del editor. Así se obtienen el .txt, el proyecto B-UML y el reporte
+de conformidad. La opción -k evita volver a ejecutar BEAPI, pero mantiene la
+etapa de ser_dump.py.
+
+Por tanto, el contrato central entre ambos programas es: .ser producidos por
+BEAPI, clases Java compiladas accesibles en el classpath, abstracción
+compatible con los getters del Java y, si se necesita B-UML/conformidad, el
+proyecto JSON original del modelo.

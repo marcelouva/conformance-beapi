@@ -1,6 +1,6 @@
 OCL CONFORMANCE REPORT (B-OCL)
 
-Project:      /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/genealogy.json
+Project:      /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/genealogy.json
 Domain model: Class_Diagram (class diagram 'Class Diagram')
 Checked:      730 instances (one object diagram per BEAPI instance)
 Invariants:   14
@@ -64,7 +64,7 @@ Instances (all invariants together):
         Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
             Adam_1(parents=[], spouse=null)
 
-      Instance 2:
+      Instances 2, 149, 297 (3 instances):
         Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
             Adam_1(parents=[Adam_2], spouse=null)
         Adam_2   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
@@ -88,11 +88,11 @@ Instances (all invariants together):
         Linked objects (instance 5):
             Woman_1(parents=[], spouse=null)
 
-      Instances 6, 115, 157, 230, 459-460 (6 instances):
-        Adam_2   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
-            Adam_2(parents=[], spouse=Adam_1)
+      Instances 6, 115, 157, 230, 313, 458-460, 667-668 (10 instances):
         Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
             Adam_1(parents=[], spouse=Adam_2)
+        Adam_2   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_2(parents=[], spouse=Adam_1)
 
       Instances 7, 65-67, 79, 91, 99, 107, 158, 233-234, 268-270, 314-315, 366, 398, 430, 465-468, 528-530, 595, 619, 635, 651, 671-672 (32 instances):
         Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
@@ -112,15 +112,15 @@ Instances (all invariants together):
         Linked objects (instance 9):
             Woman_1(parents=[], spouse=Adam_1)
 
-      Instances 10, 329 (2 instances):
-        Adam_3   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
-            Adam_3(parents=[], spouse=null)
+      Instances 10, 165, 329 (3 instances):
         Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
             Adam_1(parents=[Adam_2, Adam_3], spouse=null)
         Adam_2   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
             Adam_2(parents=[], spouse=null)
+        Adam_3   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
+            Adam_3(parents=[], spouse=null)
 
-      ... and 83 more groups (198 instances). Use --conformance-groups 0 to see all of them.
+      ... and 55 more groups (191 instances). Use --conformance-groups 0 to see all of them.
 
 [3] eve_has_no_parents
     context Eve inv eve_has_no_parents: self.parents->isEmpty()
@@ -155,7 +155,7 @@ Instances (all invariants together):
         Linked objects (instance 7):
             Adam_1(parents=[], spouse=Eve_1)
 
-      Instances 19, 182, 383-384, 630 (5 instances):
+      Instances 19, 182, 192, 362, 383-384, 630 (7 instances):
         Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 0 == 1))
             Eve_1(parents=[], spouse=null)
         Eve_2   (B-OCL evaluated: ("Person" == "Adam" and 0 == 1))
@@ -178,7 +178,7 @@ Instances (all invariants together):
             Adam_1(parents=[Eve_1], spouse=null)
             Adam_2(parents=[], spouse=Eve_1)
 
-      Instances 49, 80, 485, 487, 682 (5 instances):
+      Instances 49, 80, 243-244, 320, 485, 487-488, 597, 682 (10 instances):
         Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
             Eve_1(parents=[], spouse=Eve_2)
         Eve_2   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
@@ -205,15 +205,15 @@ Instances (all invariants together):
             Adam_1(parents=[], spouse=Eve_1)
             Adam_2(parents=[], spouse=null)
 
-      Instances 65, 528 (2 instances):
-        Eve_2   (B-OCL evaluated: ("Person" == "Adam" and 0 == 1))
-            Eve_2(parents=[], spouse=null)
+      Instances 65, 91, 268, 366, 528, 619 (6 instances):
         Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
             Eve_1(parents=[Eve_2], spouse=Adam_1)
+        Eve_2   (B-OCL evaluated: ("Person" == "Adam" and 0 == 1))
+            Eve_2(parents=[], spouse=null)
         Linked objects (instance 65):
             Adam_1(parents=[], spouse=Eve_1)
 
-      ... and 83 more groups (219 instances). Use --conformance-groups 0 to see all of them.
+      ... and 55 more groups (208 instances). Use --conformance-groups 0 to see all of them.
 
 [5] man_married_to_a_woman
     context Man inv man_married_to_a_woman: self.spouse.oclIsKindOf(Woman)
