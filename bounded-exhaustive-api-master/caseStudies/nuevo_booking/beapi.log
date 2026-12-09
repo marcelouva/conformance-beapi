@@ -1,5 +1,8 @@
+
+Running: /usr/lib/jvm/java-8-openjdk-amd64/bin/java -Xmx4g -cp /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/build/libs/randoop-all-3.0.6.jar:caseStudies/nuevo_booking/bin randoop.main.Main gentests --testclass=Booking --testclass=BookingStatus --testclass=StayStatus --testclass=java.time.LocalDate --testclass=Employee --testclass=Guest --testclass=Invoice --testclass=Person --testclass=Room --builder-methods=Booking.<init>\(int,int,int,BookingStatus,StayStatus,float\)|Employee.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Guest.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Invoice.<init>\(int,int,float,boolean\)|Person.<init>\(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String\)|Room.<init>\(int,int,java.lang.String,float\)|Person.addBooking\(Booking\)|Booking.addRoom\(Room\)|Room.addBooking\(Booking\)|Booking.setInvoice\(Invoice\)|Invoice.setBooking\(Booking\)|Booking.setBooking_contact\(Person\)|Booking.setManaged_by\(Employee\)|Employee.addBooking\(Booking\)|Booking.generate_invoice\(\)|Guest.addBooking\(Booking\)|Booking.addGuest\(Guest\)|BookingStatus:pending_payment|BookingStatus:confirmed|StayStatus:not_arrived|StayStatus:checked_in --literals-file=caseStudies/nuevo_booking/config/literals.txt --canonicalizer-cfg=caseStudies/nuevo_booking/config/scope3.properties --max-BE-iterations=9 --BEmaxsize=27 --timelimit=3600 --serialize-objects=caseStudies/nuevo_booking/objects.ser --junit-output-dir=caseStudies/nuevo_booking/junit --ignore-public-fields=false
+
 policy = sun.security.provider.PolicyFile@3d494fbf
-PUBLIC MEMBERS=83
+PUBLIC MEMBERS=148
 
 USING METHODS:
 Booking.<init>(int,java.time.LocalDate,java.time.LocalDate,BookingStatus,StayStatus,float,java.util.List,java.util.List)
@@ -48,6 +51,71 @@ Room.<init>(int,int,java.lang.String,float)
 StayStatus:not_arrived
 StayStatus:checked_in
 StayStatus:checked_out
+java.time.LocalDate.adjustInto(java.time.temporal.Temporal)
+java.time.LocalDate.atStartOfDay()
+java.time.LocalDate.atStartOfDay(java.time.ZoneId)
+java.time.LocalDate.atTime(java.time.LocalTime)
+java.time.LocalDate.atTime(java.time.OffsetTime)
+java.time.LocalDate.atTime(int,int)
+java.time.LocalDate.atTime(int,int,int)
+java.time.LocalDate.atTime(int,int,int,int)
+java.time.LocalDate.compareTo(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.equals(java.lang.Object)
+java.time.LocalDate.format(java.time.format.DateTimeFormatter)
+java.time.LocalDate.from(java.time.temporal.TemporalAccessor)
+java.time.LocalDate.get(java.time.temporal.TemporalField)
+java.time.LocalDate.getChronology()
+java.time.LocalDate.getDayOfMonth()
+java.time.LocalDate.getDayOfWeek()
+java.time.LocalDate.getDayOfYear()
+java.time.LocalDate.getEra()
+java.time.LocalDate.getLong(java.time.temporal.TemporalField)
+java.time.LocalDate.getMonth()
+java.time.LocalDate.getMonthValue()
+java.time.LocalDate.getYear()
+java.time.LocalDate.isAfter(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.isBefore(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.isEqual(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.isLeapYear()
+java.time.LocalDate.isSupported(java.time.temporal.TemporalField)
+java.time.LocalDate.isSupported(java.time.temporal.TemporalUnit)
+java.time.LocalDate.lengthOfMonth()
+java.time.LocalDate.lengthOfYear()
+java.time.LocalDate.minus(java.time.temporal.TemporalAmount)
+java.time.LocalDate.minus(long,java.time.temporal.TemporalUnit)
+java.time.LocalDate.minusDays(long)
+java.time.LocalDate.minusMonths(long)
+java.time.LocalDate.minusWeeks(long)
+java.time.LocalDate.minusYears(long)
+java.time.LocalDate.now()
+java.time.LocalDate.now(java.time.Clock)
+java.time.LocalDate.now(java.time.ZoneId)
+java.time.LocalDate.of(int,int,int)
+java.time.LocalDate.of(int,java.time.Month,int)
+java.time.LocalDate.ofEpochDay(long)
+java.time.LocalDate.ofYearDay(int,int)
+java.time.LocalDate.parse(java.lang.CharSequence)
+java.time.LocalDate.parse(java.lang.CharSequence,java.time.format.DateTimeFormatter)
+java.time.LocalDate.plus(java.time.temporal.TemporalAmount)
+java.time.LocalDate.plus(long,java.time.temporal.TemporalUnit)
+java.time.LocalDate.plusDays(long)
+java.time.LocalDate.plusMonths(long)
+java.time.LocalDate.plusWeeks(long)
+java.time.LocalDate.plusYears(long)
+java.time.LocalDate.query(java.time.temporal.TemporalQuery)
+java.time.LocalDate.range(java.time.temporal.TemporalField)
+java.time.LocalDate.toEpochDay()
+java.time.LocalDate.toString()
+java.time.LocalDate.until(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.until(java.time.temporal.Temporal,java.time.temporal.TemporalUnit)
+java.time.LocalDate.with(java.time.temporal.TemporalAdjuster)
+java.time.LocalDate.with(java.time.temporal.TemporalField,long)
+java.time.LocalDate.withDayOfMonth(int)
+java.time.LocalDate.withDayOfYear(int)
+java.time.LocalDate.withMonth(int)
+java.time.LocalDate.withYear(int)
+java.time.LocalDate.<get>(MAX)
+java.time.LocalDate.<get>(MIN)
 Employee.addBooking(Booking)
 Person.getBookings()
 Person.getEmail()
@@ -85,274 +153,65 @@ Room.setDescription(java.lang.String)
 Room.setMax_people(int)
 Room.setNumber(int)
 Room.setPrice(float)
-Explorer = randoop.generation.ForwardGeneratorBEAllSeq@6a6824be
+Explorer = randoop.generation.ForwardGeneratorBEAllSeq@61064425
 GENERATION PHASE. USING BUILDERS:
-Booking.<init>(int,java.time.LocalDate,java.time.LocalDate,BookingStatus,StayStatus,float,java.util.List,java.util.List)
-Booking.<init>(int,java.time.LocalDate,java.time.LocalDate,BookingStatus,StayStatus,float)
 Booking.<init>(int,int,int,BookingStatus,StayStatus,float)
 Booking.addGuest(Guest)
 Booking.addRoom(Room)
-Booking.calculate_price()
-Booking.cancel()
 Booking.generate_invoice()
-Booking.getBooking_contact()
-Booking.getBooking_status()
-Booking.getCheck_in()
-Booking.getCheck_out()
-Booking.getGuests()
-Booking.getId()
-Booking.getInvoice()
-Booking.getManaged_by()
-Booking.getPrice()
-Booking.getRooms()
-Booking.getStay_status()
-Booking.register_arrival()
-Booking.register_departure()
 Booking.setBooking_contact(Person)
-Booking.setBooking_status(BookingStatus)
-Booking.setCheck_in(java.time.LocalDate)
-Booking.setCheck_out(java.time.LocalDate)
-Booking.setId(int)
 Booking.setInvoice(Invoice)
 Booking.setManaged_by(Employee)
-Booking.setPrice(float)
-Booking.setStay_status(StayStatus)
 BookingStatus:pending_payment
 BookingStatus:confirmed
-BookingStatus:canceled
-Employee.<init>(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List)
 Employee.<init>(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String)
-Guest.<init>(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List)
 Guest.<init>(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String)
-Invoice.<init>(int,java.time.LocalDate,float,boolean)
 Invoice.<init>(int,int,float,boolean)
-Person.<init>(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List)
 Person.<init>(int,java.lang.String,java.lang.String,java.lang.String,java.lang.String)
-Room.<init>(int,int,java.lang.String,float,java.util.List)
 Room.<init>(int,int,java.lang.String,float)
 StayStatus:not_arrived
 StayStatus:checked_in
-StayStatus:checked_out
 Employee.addBooking(Booking)
-Person.getBookings()
-Person.getEmail()
-Person.getId()
-Person.getLast_name()
-Employee.getManages()
-Person.getName()
-Person.getPhone_number()
-Person.setEmail(java.lang.String)
-Person.setId(int)
-Person.setLast_name(java.lang.String)
-Person.setName(java.lang.String)
-Person.setPhone_number(java.lang.String)
 Guest.addBooking(Booking)
-Guest.getStaying()
-Invoice.getAmount()
-Invoice.getBooking()
-Invoice.getId()
-Invoice.getIssued_date()
-Invoice.getPaid()
-Invoice.pay_invoice()
-Invoice.setAmount(float)
 Invoice.setBooking(Booking)
-Invoice.setId(int)
-Invoice.setIssued_date(java.time.LocalDate)
-Invoice.setPaid(boolean)
 Person.addBooking(Booking)
 Room.addBooking(Booking)
-Room.getBooking()
-Room.getDescription()
-Room.getMax_people()
-Room.getNumber()
-Room.getPrice()
-Room.setDescription(java.lang.String)
-Room.setMax_people(int)
-Room.setNumber(int)
-Room.setPrice(float)
 
-Progress update: test inputs generated=0, failing inputs=0      (Wed Nov 25 09:28:55 ART 2026)
->>> Iteration: 1, Gen: 13, Exec: 13, Build: 11, Excep: 0
+Progress update: test inputs generated=0, failing inputs=0      (Sun Nov 29 23:26:37 ART 2026)
+>>> Iteration: 1, Gen: 11, Exec: 11, Build: 9, Excep: 0
 
->>> Iteration: 2, Gen: 533, Exec: 533, Build: 11, Excep: 0
+>>> Iteration: 2, Gen: 292, Exec: 292, Build: 4, Excep: 0
 
->>> Iteration: 3, Gen: 28708, Exec: 27250, Build: 72, Excep: 0
+>>> Iteration: 3, Gen: 6949, Exec: 6949, Build: 28, Excep: 0
 
->>> Iteration: 4, Gen: 102402, Exec: 96570, Build: 190, Excep: 0
+>>> Iteration: 4, Gen: 24548, Exec: 23908, Build: 52, Excep: 0
 
-Progress update: test inputs generated=235941, failing inputs=0      (Wed Nov 25 09:29:00 ART 2026)
-Progress update: test inputs generated=506749, failing inputs=0      (Wed Nov 25 09:29:05 ART 2026)
->>> Iteration: 5, Gen: 440491, Exec: 346351, Build: 334, Excep: 0
+>>> Iteration: 5, Gen: 70235, Exec: 59483, Build: 36, Excep: 0
 
-Progress update: test inputs generated=839741, failing inputs=0      (Wed Nov 25 09:29:10 ART 2026)
-Progress update: test inputs generated=1402815, failing inputs=0      (Wed Nov 25 09:29:15 ART 2026)
-Progress update: test inputs generated=1685439, failing inputs=0      (Wed Nov 25 09:29:20 ART 2026)
-Progress update: test inputs generated=1944952, failing inputs=0      (Wed Nov 25 09:29:25 ART 2026)
-Progress update: test inputs generated=2096600, failing inputs=0      (Wed Nov 25 09:29:30 ART 2026)
-Progress update: test inputs generated=2246460, failing inputs=0      (Wed Nov 25 09:29:35 ART 2026)
->>> Iteration: 6, Gen: 2041190, Exec: 1478312, Build: 558, Excep: 0
+>>> Iteration: 6, Gen: 149548, Exec: 124740, Build: 8, Excep: 0
 
-Progress update: test inputs generated=2744640, failing inputs=0      (Wed Nov 25 09:29:40 ART 2026)
-Progress update: test inputs generated=3091408, failing inputs=0      (Wed Nov 25 09:29:45 ART 2026)
-Progress update: test inputs generated=3622910, failing inputs=0      (Wed Nov 25 09:29:50 ART 2026)
-Progress update: test inputs generated=4530061, failing inputs=0      (Wed Nov 25 09:29:55 ART 2026)
-Progress update: test inputs generated=4808106, failing inputs=0      (Wed Nov 25 09:30:00 ART 2026)
-Progress update: test inputs generated=5207129, failing inputs=0      (Wed Nov 25 09:30:05 ART 2026)
-Progress update: test inputs generated=5503563, failing inputs=0      (Wed Nov 25 09:30:10 ART 2026)
-Progress update: test inputs generated=5780157, failing inputs=0      (Wed Nov 25 09:30:15 ART 2026)
-Progress update: test inputs generated=6168736, failing inputs=0      (Wed Nov 25 09:30:20 ART 2026)
-Progress update: test inputs generated=6358638, failing inputs=0      (Wed Nov 25 09:30:25 ART 2026)
-Progress update: test inputs generated=6507943, failing inputs=0      (Wed Nov 25 09:30:30 ART 2026)
-Progress update: test inputs generated=6649100, failing inputs=0      (Wed Nov 25 09:30:35 ART 2026)
-Progress update: test inputs generated=6787405, failing inputs=0      (Wed Nov 25 09:30:40 ART 2026)
-Progress update: test inputs generated=7068782, failing inputs=0      (Wed Nov 25 09:30:45 ART 2026)
-Progress update: test inputs generated=7228396, failing inputs=0      (Wed Nov 25 09:30:50 ART 2026)
-Progress update: test inputs generated=7361736, failing inputs=0      (Wed Nov 25 09:30:55 ART 2026)
-Progress update: test inputs generated=8341520, failing inputs=0      (Wed Nov 25 09:31:00 ART 2026)
->>> Iteration: 7, Gen: 5764915, Exec: 3528388, Build: 756, Excep: 0
+Progress update: test inputs generated=257850, failing inputs=0      (Sun Nov 29 23:26:42 ART 2026)
+>>> Iteration: 7, Gen: 264517, Exec: 235817, Build: 0, Excep: 0
 
-Progress update: test inputs generated=8723821, failing inputs=0      (Wed Nov 25 09:31:05 ART 2026)
-Progress update: test inputs generated=9080111, failing inputs=0      (Wed Nov 25 09:31:10 ART 2026)
-Progress update: test inputs generated=9425619, failing inputs=0      (Wed Nov 25 09:31:15 ART 2026)
-Progress update: test inputs generated=10276615, failing inputs=0      (Wed Nov 25 09:31:20 ART 2026)
-Progress update: test inputs generated=12158213, failing inputs=0      (Wed Nov 25 09:31:25 ART 2026)
-Progress update: test inputs generated=12442935, failing inputs=0      (Wed Nov 25 09:31:30 ART 2026)
-Progress update: test inputs generated=12722082, failing inputs=0      (Wed Nov 25 09:31:35 ART 2026)
-Progress update: test inputs generated=12993892, failing inputs=0      (Wed Nov 25 09:31:40 ART 2026)
-Progress update: test inputs generated=13293652, failing inputs=0      (Wed Nov 25 09:31:45 ART 2026)
-Progress update: test inputs generated=13776077, failing inputs=0      (Wed Nov 25 09:31:50 ART 2026)
-Progress update: test inputs generated=14074644, failing inputs=0      (Wed Nov 25 09:31:55 ART 2026)
-Progress update: test inputs generated=14352226, failing inputs=0      (Wed Nov 25 09:32:00 ART 2026)
-Progress update: test inputs generated=14626006, failing inputs=0      (Wed Nov 25 09:32:05 ART 2026)
-Progress update: test inputs generated=14894403, failing inputs=0      (Wed Nov 25 09:32:10 ART 2026)
-Progress update: test inputs generated=15411186, failing inputs=0      (Wed Nov 25 09:32:15 ART 2026)
-Progress update: test inputs generated=15673119, failing inputs=0      (Wed Nov 25 09:32:20 ART 2026)
-Progress update: test inputs generated=15873939, failing inputs=0      (Wed Nov 25 09:32:25 ART 2026)
-Progress update: test inputs generated=16020332, failing inputs=0      (Wed Nov 25 09:32:30 ART 2026)
-Progress update: test inputs generated=16168973, failing inputs=0      (Wed Nov 25 09:32:35 ART 2026)
-Progress update: test inputs generated=16316947, failing inputs=0      (Wed Nov 25 09:32:40 ART 2026)
-Progress update: test inputs generated=16455017, failing inputs=0      (Wed Nov 25 09:32:45 ART 2026)
-Progress update: test inputs generated=16595435, failing inputs=0      (Wed Nov 25 09:32:50 ART 2026)
-Progress update: test inputs generated=16725994, failing inputs=0      (Wed Nov 25 09:32:55 ART 2026)
-Progress update: test inputs generated=16862809, failing inputs=0      (Wed Nov 25 09:33:00 ART 2026)
-Progress update: test inputs generated=17279232, failing inputs=0      (Wed Nov 25 09:33:05 ART 2026)
-Progress update: test inputs generated=17416585, failing inputs=0      (Wed Nov 25 09:33:10 ART 2026)
-Progress update: test inputs generated=17586755, failing inputs=0      (Wed Nov 25 09:33:15 ART 2026)
-Progress update: test inputs generated=17734106, failing inputs=0      (Wed Nov 25 09:33:20 ART 2026)
-Progress update: test inputs generated=17874093, failing inputs=0      (Wed Nov 25 09:33:25 ART 2026)
-Progress update: test inputs generated=18030178, failing inputs=0      (Wed Nov 25 09:33:30 ART 2026)
-Progress update: test inputs generated=20343702, failing inputs=0      (Wed Nov 25 09:33:35 ART 2026)
->>> Iteration: 8, Gen: 12023256, Exec: 6549297, Build: 804, Excep: 0
+Number of sequences explored: 516100
 
-Progress update: test inputs generated=20754243, failing inputs=0      (Wed Nov 25 09:33:40 ART 2026)
-Progress update: test inputs generated=21108704, failing inputs=0      (Wed Nov 25 09:33:45 ART 2026)
-Progress update: test inputs generated=21465879, failing inputs=0      (Wed Nov 25 09:33:50 ART 2026)
-Progress update: test inputs generated=21818490, failing inputs=0      (Wed Nov 25 09:33:55 ART 2026)
-Progress update: test inputs generated=22165786, failing inputs=0      (Wed Nov 25 09:34:00 ART 2026)
-Progress update: test inputs generated=23242247, failing inputs=0      (Wed Nov 25 09:34:05 ART 2026)
-Progress update: test inputs generated=26388909, failing inputs=0      (Wed Nov 25 09:34:10 ART 2026)
-Progress update: test inputs generated=27818774, failing inputs=0      (Wed Nov 25 09:34:15 ART 2026)
-Progress update: test inputs generated=28113295, failing inputs=0      (Wed Nov 25 09:34:20 ART 2026)
-Progress update: test inputs generated=28399734, failing inputs=0      (Wed Nov 25 09:34:25 ART 2026)
-Progress update: test inputs generated=28678546, failing inputs=0      (Wed Nov 25 09:34:30 ART 2026)
-Progress update: test inputs generated=28950464, failing inputs=0      (Wed Nov 25 09:34:35 ART 2026)
-Progress update: test inputs generated=29227902, failing inputs=0      (Wed Nov 25 09:34:40 ART 2026)
-Progress update: test inputs generated=29498544, failing inputs=0      (Wed Nov 25 09:34:45 ART 2026)
-Progress update: test inputs generated=29760477, failing inputs=0      (Wed Nov 25 09:34:50 ART 2026)
-Progress update: test inputs generated=30496843, failing inputs=0      (Wed Nov 25 09:34:55 ART 2026)
-Progress update: test inputs generated=30757430, failing inputs=0      (Wed Nov 25 09:35:00 ART 2026)
-Progress update: test inputs generated=31008627, failing inputs=0      (Wed Nov 25 09:35:05 ART 2026)
-Progress update: test inputs generated=31256957, failing inputs=0      (Wed Nov 25 09:35:10 ART 2026)
-Progress update: test inputs generated=31503927, failing inputs=0      (Wed Nov 25 09:35:15 ART 2026)
-Progress update: test inputs generated=31752251, failing inputs=0      (Wed Nov 25 09:35:20 ART 2026)
-Progress update: test inputs generated=32003124, failing inputs=0      (Wed Nov 25 09:35:25 ART 2026)
-Progress update: test inputs generated=32253852, failing inputs=0      (Wed Nov 25 09:35:30 ART 2026)
-Progress update: test inputs generated=32532928, failing inputs=0      (Wed Nov 25 09:35:35 ART 2026)
-Progress update: test inputs generated=32833844, failing inputs=0      (Wed Nov 25 09:35:40 ART 2026)
-Progress update: test inputs generated=33117352, failing inputs=0      (Wed Nov 25 09:35:45 ART 2026)
-Progress update: test inputs generated=33389682, failing inputs=0      (Wed Nov 25 09:35:50 ART 2026)
-Progress update: test inputs generated=33651777, failing inputs=0      (Wed Nov 25 09:35:55 ART 2026)
-Progress update: test inputs generated=33915347, failing inputs=0      (Wed Nov 25 09:36:00 ART 2026)
-Progress update: test inputs generated=34183309, failing inputs=0      (Wed Nov 25 09:36:05 ART 2026)
-Progress update: test inputs generated=34440247, failing inputs=0      (Wed Nov 25 09:36:10 ART 2026)
-Progress update: test inputs generated=34695862, failing inputs=0      (Wed Nov 25 09:36:15 ART 2026)
-Progress update: test inputs generated=35419154, failing inputs=0      (Wed Nov 25 09:36:20 ART 2026)
-Progress update: test inputs generated=35664093, failing inputs=0      (Wed Nov 25 09:36:25 ART 2026)
-Progress update: test inputs generated=35900682, failing inputs=0      (Wed Nov 25 09:36:30 ART 2026)
-Progress update: test inputs generated=36135363, failing inputs=0      (Wed Nov 25 09:36:35 ART 2026)
-Progress update: test inputs generated=36377823, failing inputs=0      (Wed Nov 25 09:36:40 ART 2026)
-Progress update: test inputs generated=36618720, failing inputs=0      (Wed Nov 25 09:36:45 ART 2026)
-Progress update: test inputs generated=36862431, failing inputs=0      (Wed Nov 25 09:36:50 ART 2026)
-Progress update: test inputs generated=37102007, failing inputs=0      (Wed Nov 25 09:36:55 ART 2026)
-Progress update: test inputs generated=37349804, failing inputs=0      (Wed Nov 25 09:37:00 ART 2026)
-Progress update: test inputs generated=37610098, failing inputs=0      (Wed Nov 25 09:37:05 ART 2026)
-Progress update: test inputs generated=37764907, failing inputs=0      (Wed Nov 25 09:37:10 ART 2026)
-Progress update: test inputs generated=37920650, failing inputs=0      (Wed Nov 25 09:37:15 ART 2026)
-Progress update: test inputs generated=38075253, failing inputs=0      (Wed Nov 25 09:37:20 ART 2026)
-Progress update: test inputs generated=38228200, failing inputs=0      (Wed Nov 25 09:37:25 ART 2026)
-Progress update: test inputs generated=38381240, failing inputs=0      (Wed Nov 25 09:37:30 ART 2026)
-Progress update: test inputs generated=38534303, failing inputs=0      (Wed Nov 25 09:37:35 ART 2026)
-Progress update: test inputs generated=38676697, failing inputs=0      (Wed Nov 25 09:37:40 ART 2026)
-Progress update: test inputs generated=38816743, failing inputs=0      (Wed Nov 25 09:37:45 ART 2026)
-Progress update: test inputs generated=38955838, failing inputs=0      (Wed Nov 25 09:37:50 ART 2026)
-Progress update: test inputs generated=39095013, failing inputs=0      (Wed Nov 25 09:37:55 ART 2026)
-Progress update: test inputs generated=39232469, failing inputs=0      (Wed Nov 25 09:38:00 ART 2026)
-Progress update: test inputs generated=39368825, failing inputs=0      (Wed Nov 25 09:38:05 ART 2026)
-Progress update: test inputs generated=39501414, failing inputs=0      (Wed Nov 25 09:38:10 ART 2026)
-Progress update: test inputs generated=39632533, failing inputs=0      (Wed Nov 25 09:38:15 ART 2026)
-Progress update: test inputs generated=40268724, failing inputs=0      (Wed Nov 25 09:38:20 ART 2026)
-Progress update: test inputs generated=40403628, failing inputs=0      (Wed Nov 25 09:38:25 ART 2026)
-Progress update: test inputs generated=40532496, failing inputs=0      (Wed Nov 25 09:38:30 ART 2026)
-Progress update: test inputs generated=40662262, failing inputs=0      (Wed Nov 25 09:38:35 ART 2026)
-Progress update: test inputs generated=40786844, failing inputs=0      (Wed Nov 25 09:38:40 ART 2026)
-Progress update: test inputs generated=40912895, failing inputs=0      (Wed Nov 25 09:38:45 ART 2026)
-Progress update: test inputs generated=41042594, failing inputs=0      (Wed Nov 25 09:38:50 ART 2026)
-Progress update: test inputs generated=41174282, failing inputs=0      (Wed Nov 25 09:38:55 ART 2026)
-Progress update: test inputs generated=41303055, failing inputs=0      (Wed Nov 25 09:39:00 ART 2026)
-Progress update: test inputs generated=41434537, failing inputs=0      (Wed Nov 25 09:39:05 ART 2026)
-Progress update: test inputs generated=41562393, failing inputs=0      (Wed Nov 25 09:39:10 ART 2026)
-Progress update: test inputs generated=41690677, failing inputs=0      (Wed Nov 25 09:39:15 ART 2026)
-Progress update: test inputs generated=41822843, failing inputs=0      (Wed Nov 25 09:39:20 ART 2026)
-Progress update: test inputs generated=41953137, failing inputs=0      (Wed Nov 25 09:39:25 ART 2026)
-Progress update: test inputs generated=42086621, failing inputs=0      (Wed Nov 25 09:39:30 ART 2026)
-Progress update: test inputs generated=42219339, failing inputs=0      (Wed Nov 25 09:39:35 ART 2026)
-Progress update: test inputs generated=42417230, failing inputs=0      (Wed Nov 25 09:39:40 ART 2026)
-Progress update: test inputs generated=42573593, failing inputs=0      (Wed Nov 25 09:39:45 ART 2026)
-Progress update: test inputs generated=42718560, failing inputs=0      (Wed Nov 25 09:39:50 ART 2026)
-Progress update: test inputs generated=42857821, failing inputs=0      (Wed Nov 25 09:39:55 ART 2026)
-Progress update: test inputs generated=42994096, failing inputs=0      (Wed Nov 25 09:40:00 ART 2026)
-Progress update: test inputs generated=43129951, failing inputs=0      (Wed Nov 25 09:40:05 ART 2026)
-Progress update: test inputs generated=43262215, failing inputs=0      (Wed Nov 25 09:40:10 ART 2026)
-Progress update: test inputs generated=43395224, failing inputs=0      (Wed Nov 25 09:40:15 ART 2026)
-Progress update: test inputs generated=44747685, failing inputs=0      (Wed Nov 25 09:40:20 ART 2026)
-Progress update: test inputs generated=48077832, failing inputs=0      (Wed Nov 25 09:40:25 ART 2026)
->>> Iteration: 9, Gen: 28280237, Exec: 16461902, Build: 459, Excep: 0
-
-Number of sequences explored: 48681745
-
-Number of builder sequences: 3195
+Number of builder sequences: 137
 
 
-Bounded exhaustive generation time: 691176ms
+Bounded exhaustive generation time: 8853ms
 
-Progress update: test inputs generated=48681745, failing inputs=0      (Wed Nov 25 09:40:26 ART 2026)
-Normal method executions:172978151
+Progress update: test inputs generated=516100, failing inputs=0      (Sun Nov 29 23:26:45 ART 2026)
+Normal method executions:949260
 Exceptional method executions:0
 
-Average method execution time (normal termination):      5,98e-05
+Average method execution time (normal termination):      0,000178
 Average method execution time (exceptional termination): NaN
 
 No error-revealing tests to output
 
 Regression test output:
-Regression test count: 3195
+Regression test count: 137
 Writing JUnit tests...
 
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest0.java
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest1.java
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest2.java
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest3.java
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest4.java
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest5.java
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest6.java
-Created file: /home/marcelo/Documentos/unrc/investigación/NuevoBesser/BESSER/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest.java
+Created file: /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest0.java
+Created file: /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/nuevo_booking/junit/RegressionTest.java

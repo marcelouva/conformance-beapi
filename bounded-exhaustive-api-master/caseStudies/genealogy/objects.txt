@@ -1,9 +1,0 @@
-# Objetos de objects.ser  (modelo Class_Diagram)
-# Notación: Clase_n(atributo=valor, ..., rol=Objeto | rol=[Objetos])
-#   Clase_n numera los objetos dentro de cada instancia; null = sin valor; [] = sin enlaces.
-#   ? = la clase no está en la función de abstracción; !error = el getter falló.
-
-## Instancia 1  (raíz Adam_1, 1 objetos)
-Adam_1(parents=[], spouse=null)
-
-# Total: 1 instancias; objetos por clase: Adam=1

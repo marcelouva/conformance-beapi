@@ -1,4 +1,4 @@
-# Objetos de serializedObjects/ (Adam.ser, Eve.ser, Man.ser, Person.ser, Woman.ser)  (modelo Class_Diagram)
+# Objetos de serializedObjects/ (Adam.ser, Eve.ser, Family.ser, Man.ser, Person.ser, Woman.ser)  (modelo Class_Diagram)
 # Notación: Clase_n(atributo=valor, ..., rol=Objeto | rol=[Objetos])
 #   Clase_n numera los objetos dentro de cada instancia; null = sin valor; [] = sin enlaces.
 #   ? = la clase no está en la función de abstracción; !error = el getter falló.
@@ -9,198 +9,3558 @@
 Adam_1(parents=[], spouse=null)
 
 ## Instancia 2  (Adam.ser #2, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 3  (Adam.ser #3, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 4  (Adam.ser #4, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 5  (Adam.ser #5, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 6  (Adam.ser #6, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Adam_2)
 Adam_2(parents=[], spouse=Adam_1)
 
-## Instancia 3  (Adam.ser #3, raíz Adam_1, 2 objetos)
+## Instancia 7  (Adam.ser #7, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Eve_1)
 Eve_1(parents=[], spouse=Adam_1)
 
-## Instancia 4  (Adam.ser #4, raíz Adam_1, 2 objetos)
+## Instancia 8  (Adam.ser #8, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Adam_1)
 
-## Instancia 5  (Adam.ser #5, raíz Adam_1, 2 objetos)
+## Instancia 9  (Adam.ser #9, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 10  (Adam.ser #10, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Adam_3], spouse=null)
+Adam_2(parents=[], spouse=null)
+Adam_3(parents=[], spouse=null)
+
+## Instancia 11  (Adam.ser #11, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Adam_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 12  (Adam.ser #12, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Adam_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 13  (Adam.ser #13, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Adam_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 14  (Adam.ser #14, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Adam_3)
+Adam_2(parents=[], spouse=null)
+Adam_3(parents=[], spouse=Adam_1)
+
+## Instancia 15  (Adam.ser #15, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Eve_1)
+Adam_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 16  (Adam.ser #16, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Man_1)
+Adam_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 17  (Adam.ser #17, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Woman_1)
+Adam_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 18  (Adam.ser #18, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Eve_1], spouse=null)
+Adam_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 19  (Adam.ser #19, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Eve_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 20  (Adam.ser #20, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Eve_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 21  (Adam.ser #21, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Eve_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 22  (Adam.ser #22, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Adam_2)
+Eve_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 23  (Adam.ser #23, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Eve_2)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Adam_1)
+
+## Instancia 24  (Adam.ser #24, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 25  (Adam.ser #25, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 26  (Adam.ser #26, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Man_1], spouse=null)
+Adam_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 27  (Adam.ser #27, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Man_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 28  (Adam.ser #28, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 29  (Adam.ser #29, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Man_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 30  (Adam.ser #30, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Adam_2)
+Man_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 31  (Adam.ser #31, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 32  (Adam.ser #32, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Adam_1)
+
+## Instancia 33  (Adam.ser #33, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 34  (Adam.ser #34, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Woman_1], spouse=null)
+Adam_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 35  (Adam.ser #35, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Woman_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 36  (Adam.ser #36, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Woman_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 37  (Adam.ser #37, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 38  (Adam.ser #38, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Adam_2)
+Woman_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 39  (Adam.ser #39, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 40  (Adam.ser #40, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 41  (Adam.ser #41, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Adam_1)
+
+## Instancia 42  (Adam.ser #42, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Adam_3)
+Adam_3(parents=[], spouse=Adam_2)
+
+## Instancia 43  (Adam.ser #43, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Eve_1)
+
+## Instancia 44  (Adam.ser #44, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Adam_2)
+
+## Instancia 45  (Adam.ser #45, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Man_1)
+
+## Instancia 46  (Adam.ser #46, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_2)
+
+## Instancia 47  (Adam.ser #47, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Woman_1)
+
+## Instancia 48  (Adam.ser #48, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_2)
+
+## Instancia 49  (Adam.ser #49, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 50  (Adam.ser #50, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 51  (Adam.ser #51, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 52  (Adam.ser #52, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 53  (Adam.ser #53, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 54  (Adam.ser #54, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 55  (Adam.ser #55, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 56  (Adam.ser #56, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 57  (Adam.ser #57, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 58  (Adam.ser #58, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Adam_3], spouse=Adam_1)
+Adam_3(parents=[], spouse=null)
+
+## Instancia 59  (Adam.ser #59, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 60  (Adam.ser #60, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 61  (Adam.ser #61, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 62  (Adam.ser #62, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 63  (Adam.ser #63, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 64  (Adam.ser #64, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 65  (Adam.ser #65, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Eve_2], spouse=Adam_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 66  (Adam.ser #66, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 67  (Adam.ser #67, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 68  (Adam.ser #68, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 69  (Adam.ser #69, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 70  (Adam.ser #70, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Adam_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 71  (Adam.ser #71, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 72  (Adam.ser #72, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 73  (Adam.ser #73, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Adam_1)
+Woman_2(parents=[], spouse=null)
 
 # ===== Eve.ser =====
 
-## Instancia 6  (Eve.ser #1, raíz Eve_1, 1 objetos)
+## Instancia 74  (Eve.ser #1, raíz Eve_1, 1 objetos)
 Eve_1(parents=[], spouse=null)
 
-## Instancia 7  (Eve.ser #2, raíz Eve_1, 2 objetos)
+## Instancia 75  (Eve.ser #2, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 76  (Eve.ser #3, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 77  (Eve.ser #4, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 78  (Eve.ser #5, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 79  (Eve.ser #6, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Adam_1)
 Adam_1(parents=[], spouse=Eve_1)
 
-## Instancia 8  (Eve.ser #3, raíz Eve_1, 2 objetos)
+## Instancia 80  (Eve.ser #7, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Eve_2)
 Eve_2(parents=[], spouse=Eve_1)
 
-## Instancia 9  (Eve.ser #4, raíz Eve_1, 2 objetos)
+## Instancia 81  (Eve.ser #8, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Eve_1)
 
-## Instancia 10  (Eve.ser #5, raíz Eve_1, 2 objetos)
+## Instancia 82  (Eve.ser #9, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 83  (Eve.ser #10, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Adam_2)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Eve_1)
+
+## Instancia 84  (Eve.ser #11, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Adam_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 85  (Eve.ser #12, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Adam_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 86  (Eve.ser #13, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Adam_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 87  (Eve.ser #14, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Adam_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 88  (Eve.ser #15, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Eve_2)
+Adam_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 89  (Eve.ser #16, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 90  (Eve.ser #17, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 91  (Eve.ser #18, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Adam_1)
+Eve_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 92  (Eve.ser #19, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Eve_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 93  (Eve.ser #20, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Eve_3], spouse=null)
+Eve_2(parents=[], spouse=null)
+Eve_3(parents=[], spouse=null)
+
+## Instancia 94  (Eve.ser #21, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Eve_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 95  (Eve.ser #22, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Eve_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 96  (Eve.ser #23, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Eve_3)
+Eve_2(parents=[], spouse=null)
+Eve_3(parents=[], spouse=Eve_1)
+
+## Instancia 97  (Eve.ser #24, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Man_1)
+Eve_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 98  (Eve.ser #25, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Woman_1)
+Eve_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 99  (Eve.ser #26, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 100  (Eve.ser #27, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Man_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 101  (Eve.ser #28, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Man_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 102  (Eve.ser #29, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 103  (Eve.ser #30, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Man_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 104  (Eve.ser #31, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Eve_2)
+Man_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 105  (Eve.ser #32, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Eve_1)
+
+## Instancia 106  (Eve.ser #33, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 107  (Eve.ser #34, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 108  (Eve.ser #35, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Woman_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 109  (Eve.ser #36, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Woman_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 110  (Eve.ser #37, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Woman_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 111  (Eve.ser #38, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 112  (Eve.ser #39, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Eve_2)
+Woman_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 113  (Eve.ser #40, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 114  (Eve.ser #41, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Eve_1)
+
+## Instancia 115  (Eve.ser #42, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 116  (Eve.ser #43, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Eve_2)
+
+## Instancia 117  (Eve.ser #44, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Adam_1)
+
+## Instancia 118  (Eve.ser #45, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 119  (Eve.ser #46, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 120  (Eve.ser #47, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 121  (Eve.ser #48, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 122  (Eve.ser #49, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Eve_3)
+Eve_3(parents=[], spouse=Eve_2)
+
+## Instancia 123  (Eve.ser #50, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Man_1)
+
+## Instancia 124  (Eve.ser #51, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_2)
+
+## Instancia 125  (Eve.ser #52, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Woman_1)
+
+## Instancia 126  (Eve.ser #53, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_2)
+
+## Instancia 127  (Eve.ser #54, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 128  (Eve.ser #55, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 129  (Eve.ser #56, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 130  (Eve.ser #57, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 131  (Eve.ser #58, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Adam_2], spouse=Eve_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 132  (Eve.ser #59, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 133  (Eve.ser #60, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 134  (Eve.ser #61, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 135  (Eve.ser #62, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 136  (Eve.ser #63, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 137  (Eve.ser #64, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 138  (Eve.ser #65, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Eve_3], spouse=Eve_1)
+Eve_3(parents=[], spouse=null)
+
+## Instancia 139  (Eve.ser #66, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 140  (Eve.ser #67, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 141  (Eve.ser #68, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 142  (Eve.ser #69, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 143  (Eve.ser #70, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Eve_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 144  (Eve.ser #71, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 145  (Eve.ser #72, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 146  (Eve.ser #73, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Eve_1)
+Woman_2(parents=[], spouse=null)
 
 # ===== Man.ser =====
 
-## Instancia 11  (Man.ser #1, raíz Adam_1, 1 objetos)
+## Instancia 147  (Man.ser #1, raíz Adam_1, 1 objetos)
 Adam_1(parents=[], spouse=null)
 
-## Instancia 12  (Man.ser #2, raíz Man_1, 1 objetos)
+## Instancia 148  (Man.ser #2, raíz Man_1, 1 objetos)
 Man_1(parents=[], spouse=null)
 
-## Instancia 13  (Man.ser #3, raíz Adam_1, 2 objetos)
+## Instancia 149  (Man.ser #3, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 150  (Man.ser #4, raíz Man_1, 2 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 151  (Man.ser #5, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 152  (Man.ser #6, raíz Man_1, 2 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 153  (Man.ser #7, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 154  (Man.ser #8, raíz Man_1, 2 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 155  (Man.ser #9, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 156  (Man.ser #10, raíz Man_1, 2 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 157  (Man.ser #11, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Adam_2)
 Adam_2(parents=[], spouse=Adam_1)
 
-## Instancia 14  (Man.ser #4, raíz Adam_1, 2 objetos)
+## Instancia 158  (Man.ser #12, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Eve_1)
 Eve_1(parents=[], spouse=Adam_1)
 
-## Instancia 15  (Man.ser #5, raíz Man_1, 2 objetos)
+## Instancia 159  (Man.ser #13, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Adam_1)
 Adam_1(parents=[], spouse=Man_1)
 
-## Instancia 16  (Man.ser #6, raíz Adam_1, 2 objetos)
+## Instancia 160  (Man.ser #14, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Adam_1)
 
-## Instancia 17  (Man.ser #7, raíz Adam_1, 2 objetos)
+## Instancia 161  (Man.ser #15, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Adam_1)
 
-## Instancia 18  (Man.ser #8, raíz Man_1, 2 objetos)
+## Instancia 162  (Man.ser #16, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Eve_1)
 Eve_1(parents=[], spouse=Man_1)
 
-## Instancia 19  (Man.ser #9, raíz Man_1, 2 objetos)
+## Instancia 163  (Man.ser #17, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Man_2)
 Man_2(parents=[], spouse=Man_1)
 
-## Instancia 20  (Man.ser #10, raíz Man_1, 2 objetos)
+## Instancia 164  (Man.ser #18, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 165  (Man.ser #19, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Adam_3], spouse=null)
+Adam_2(parents=[], spouse=null)
+Adam_3(parents=[], spouse=null)
+
+## Instancia 166  (Man.ser #20, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Adam_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 167  (Man.ser #21, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Adam_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 168  (Man.ser #22, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Adam_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 169  (Man.ser #23, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Adam_3)
+Adam_2(parents=[], spouse=null)
+Adam_3(parents=[], spouse=Adam_1)
+
+## Instancia 170  (Man.ser #24, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Eve_1)
+Adam_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 171  (Man.ser #25, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Adam_2)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Man_1)
+
+## Instancia 172  (Man.ser #26, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Man_1)
+Adam_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 173  (Man.ser #27, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Woman_1)
+Adam_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 174  (Man.ser #28, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Adam_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 175  (Man.ser #29, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 176  (Man.ser #30, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Adam_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 177  (Man.ser #31, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Adam_1], spouse=null)
+Man_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 178  (Man.ser #32, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Adam_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 179  (Man.ser #33, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Man_2)
+Adam_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 180  (Man.ser #34, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 181  (Man.ser #35, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Eve_1], spouse=null)
+Adam_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 182  (Man.ser #36, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Eve_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 183  (Man.ser #37, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Eve_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 184  (Man.ser #38, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Eve_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 185  (Man.ser #39, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Adam_2)
+Eve_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 186  (Man.ser #40, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Eve_2)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Adam_1)
+
+## Instancia 187  (Man.ser #41, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 188  (Man.ser #42, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 189  (Man.ser #43, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 190  (Man.ser #44, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Eve_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 191  (Man.ser #45, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Eve_2)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Man_1)
+
+## Instancia 192  (Man.ser #46, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Eve_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 193  (Man.ser #47, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Eve_1], spouse=null)
+Man_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 194  (Man.ser #48, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Eve_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 195  (Man.ser #49, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Man_2)
+Eve_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 196  (Man.ser #50, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 197  (Man.ser #51, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Man_1], spouse=null)
+Adam_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 198  (Man.ser #52, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Man_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 199  (Man.ser #53, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 200  (Man.ser #54, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Man_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 201  (Man.ser #55, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Adam_2)
+Man_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 202  (Man.ser #56, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 203  (Man.ser #57, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Adam_1)
+Man_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 204  (Man.ser #58, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Adam_1)
+
+## Instancia 205  (Man.ser #59, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 206  (Man.ser #60, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Man_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 207  (Man.ser #61, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Eve_1)
+Man_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 208  (Man.ser #62, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Man_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 209  (Man.ser #63, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Man_3], spouse=null)
+Man_2(parents=[], spouse=null)
+Man_3(parents=[], spouse=null)
+
+## Instancia 210  (Man.ser #64, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Man_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 211  (Man.ser #65, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Man_3)
+Man_2(parents=[], spouse=null)
+Man_3(parents=[], spouse=Man_1)
+
+## Instancia 212  (Man.ser #66, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Woman_1)
+Man_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 213  (Man.ser #67, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Woman_1], spouse=null)
+Adam_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 214  (Man.ser #68, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Woman_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 215  (Man.ser #69, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Woman_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 216  (Man.ser #70, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 217  (Man.ser #71, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Adam_2)
+Woman_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 218  (Man.ser #72, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 219  (Man.ser #73, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 220  (Man.ser #74, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 221  (Man.ser #75, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Adam_1)
+
+## Instancia 222  (Man.ser #76, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Woman_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 223  (Man.ser #77, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 224  (Man.ser #78, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Woman_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 225  (Man.ser #79, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Woman_1], spouse=null)
+Man_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 226  (Man.ser #80, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 227  (Man.ser #81, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Man_2)
+Woman_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 228  (Man.ser #82, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Man_1)
+
+## Instancia 229  (Man.ser #83, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Adam_3)
+Adam_3(parents=[], spouse=Adam_2)
+
+## Instancia 230  (Man.ser #84, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 231  (Man.ser #85, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Eve_1)
+
+## Instancia 232  (Man.ser #86, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Adam_2)
+
+## Instancia 233  (Man.ser #87, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 234  (Man.ser #88, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 235  (Man.ser #89, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Man_1)
+
+## Instancia 236  (Man.ser #90, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_2)
+
+## Instancia 237  (Man.ser #91, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Man_2)
+
+## Instancia 238  (Man.ser #92, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Adam_1)
+
+## Instancia 239  (Man.ser #93, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Woman_1)
+
+## Instancia 240  (Man.ser #94, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_2)
+
+## Instancia 241  (Man.ser #95, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 242  (Man.ser #96, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 243  (Man.ser #97, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 244  (Man.ser #98, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 245  (Man.ser #99, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 246  (Man.ser #100, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 247  (Man.ser #101, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Man_2)
+
+## Instancia 248  (Man.ser #102, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Eve_1)
+
+## Instancia 249  (Man.ser #103, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 250  (Man.ser #104, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 251  (Man.ser #105, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 252  (Man.ser #106, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 253  (Man.ser #107, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 254  (Man.ser #108, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Man_3)
+Man_3(parents=[], spouse=Man_2)
+
+## Instancia 255  (Man.ser #109, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 256  (Man.ser #110, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 257  (Man.ser #111, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Woman_1)
+
+## Instancia 258  (Man.ser #112, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_2)
+
+## Instancia 259  (Man.ser #113, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 260  (Man.ser #114, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 261  (Man.ser #115, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Adam_3], spouse=Adam_1)
+Adam_3(parents=[], spouse=null)
+
+## Instancia 262  (Man.ser #116, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 263  (Man.ser #117, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 264  (Man.ser #118, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 265  (Man.ser #119, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 266  (Man.ser #120, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 267  (Man.ser #121, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 268  (Man.ser #122, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Eve_2], spouse=Adam_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 269  (Man.ser #123, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 270  (Man.ser #124, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 271  (Man.ser #125, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 272  (Man.ser #126, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 273  (Man.ser #127, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Adam_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 274  (Man.ser #128, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 275  (Man.ser #129, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 276  (Man.ser #130, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Adam_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 277  (Man.ser #131, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Adam_2], spouse=Man_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 278  (Man.ser #132, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 279  (Man.ser #133, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Man_2], spouse=Man_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 280  (Man.ser #134, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 281  (Man.ser #135, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 282  (Man.ser #136, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 283  (Man.ser #137, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 284  (Man.ser #138, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Eve_2], spouse=Man_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 285  (Man.ser #139, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Man_2], spouse=Man_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 286  (Man.ser #140, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 287  (Man.ser #141, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 288  (Man.ser #142, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 289  (Man.ser #143, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Man_3], spouse=Man_1)
+Man_3(parents=[], spouse=null)
+
+## Instancia 290  (Man.ser #144, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 291  (Man.ser #145, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_2], spouse=Man_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 292  (Man.ser #146, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Man_1)
+Woman_2(parents=[], spouse=null)
 
 # ===== Person.ser =====
 
-## Instancia 21  (Person.ser #1, raíz Adam_1, 1 objetos)
+## Instancia 293  (Person.ser #1, raíz Adam_1, 1 objetos)
 Adam_1(parents=[], spouse=null)
 
-## Instancia 22  (Person.ser #2, raíz Eve_1, 1 objetos)
+## Instancia 294  (Person.ser #2, raíz Eve_1, 1 objetos)
 Eve_1(parents=[], spouse=null)
 
-## Instancia 23  (Person.ser #3, raíz Man_1, 1 objetos)
+## Instancia 295  (Person.ser #3, raíz Man_1, 1 objetos)
 Man_1(parents=[], spouse=null)
 
-## Instancia 24  (Person.ser #4, raíz Woman_1, 1 objetos)
+## Instancia 296  (Person.ser #4, raíz Woman_1, 1 objetos)
 Woman_1(parents=[], spouse=null)
 
-## Instancia 25  (Person.ser #5, raíz Adam_1, 2 objetos)
+## Instancia 297  (Person.ser #5, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 298  (Person.ser #6, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 299  (Person.ser #7, raíz Man_1, 2 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 300  (Person.ser #8, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 301  (Person.ser #9, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 302  (Person.ser #10, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 303  (Person.ser #11, raíz Man_1, 2 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 304  (Person.ser #12, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 305  (Person.ser #13, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 306  (Person.ser #14, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 307  (Person.ser #15, raíz Man_1, 2 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 308  (Person.ser #16, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 309  (Person.ser #17, raíz Adam_1, 2 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 310  (Person.ser #18, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 311  (Person.ser #19, raíz Man_1, 2 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 312  (Person.ser #20, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 313  (Person.ser #21, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Adam_2)
 Adam_2(parents=[], spouse=Adam_1)
 
-## Instancia 26  (Person.ser #6, raíz Eve_1, 2 objetos)
+## Instancia 314  (Person.ser #22, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Adam_1)
 Adam_1(parents=[], spouse=Eve_1)
 
-## Instancia 27  (Person.ser #7, raíz Adam_1, 2 objetos)
+## Instancia 315  (Person.ser #23, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Eve_1)
 Eve_1(parents=[], spouse=Adam_1)
 
-## Instancia 28  (Person.ser #8, raíz Man_1, 2 objetos)
+## Instancia 316  (Person.ser #24, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Adam_1)
 Adam_1(parents=[], spouse=Man_1)
 
-## Instancia 29  (Person.ser #9, raíz Adam_1, 2 objetos)
+## Instancia 317  (Person.ser #25, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Adam_1)
 
-## Instancia 30  (Person.ser #10, raíz Woman_1, 2 objetos)
+## Instancia 318  (Person.ser #26, raíz Woman_1, 2 objetos)
 Woman_1(parents=[], spouse=Adam_1)
 Adam_1(parents=[], spouse=Woman_1)
 
-## Instancia 31  (Person.ser #11, raíz Adam_1, 2 objetos)
+## Instancia 319  (Person.ser #27, raíz Adam_1, 2 objetos)
 Adam_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Adam_1)
 
-## Instancia 32  (Person.ser #12, raíz Eve_1, 2 objetos)
+## Instancia 320  (Person.ser #28, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Eve_2)
 Eve_2(parents=[], spouse=Eve_1)
 
-## Instancia 33  (Person.ser #13, raíz Man_1, 2 objetos)
+## Instancia 321  (Person.ser #29, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Eve_1)
 Eve_1(parents=[], spouse=Man_1)
 
-## Instancia 34  (Person.ser #14, raíz Eve_1, 2 objetos)
+## Instancia 322  (Person.ser #30, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Eve_1)
 
-## Instancia 35  (Person.ser #15, raíz Woman_1, 2 objetos)
+## Instancia 323  (Person.ser #31, raíz Woman_1, 2 objetos)
 Woman_1(parents=[], spouse=Eve_1)
 Eve_1(parents=[], spouse=Woman_1)
 
-## Instancia 36  (Person.ser #16, raíz Eve_1, 2 objetos)
+## Instancia 324  (Person.ser #32, raíz Eve_1, 2 objetos)
 Eve_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Eve_1)
 
-## Instancia 37  (Person.ser #17, raíz Man_1, 2 objetos)
+## Instancia 325  (Person.ser #33, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Man_2)
 Man_2(parents=[], spouse=Man_1)
 
-## Instancia 38  (Person.ser #18, raíz Woman_1, 2 objetos)
+## Instancia 326  (Person.ser #34, raíz Woman_1, 2 objetos)
 Woman_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Woman_1)
 
-## Instancia 39  (Person.ser #19, raíz Man_1, 2 objetos)
+## Instancia 327  (Person.ser #35, raíz Man_1, 2 objetos)
 Man_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Man_1)
 
-## Instancia 40  (Person.ser #20, raíz Woman_1, 2 objetos)
+## Instancia 328  (Person.ser #36, raíz Woman_1, 2 objetos)
 Woman_1(parents=[], spouse=Woman_2)
 Woman_2(parents=[], spouse=Woman_1)
 
-# ===== Woman.ser =====
+## Instancia 329  (Person.ser #37, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Adam_3], spouse=null)
+Adam_2(parents=[], spouse=null)
+Adam_3(parents=[], spouse=null)
 
-## Instancia 41  (Woman.ser #1, raíz Eve_1, 1 objetos)
+## Instancia 330  (Person.ser #38, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Adam_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 331  (Person.ser #39, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Adam_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 332  (Person.ser #40, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Adam_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 333  (Person.ser #41, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Adam_3)
+Adam_2(parents=[], spouse=null)
+Adam_3(parents=[], spouse=Adam_1)
+
+## Instancia 334  (Person.ser #42, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Adam_2)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Eve_1)
+
+## Instancia 335  (Person.ser #43, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Eve_1)
+Adam_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 336  (Person.ser #44, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Adam_2)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Man_1)
+
+## Instancia 337  (Person.ser #45, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Man_1)
+Adam_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 338  (Person.ser #46, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Adam_2)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Woman_1)
+
+## Instancia 339  (Person.ser #47, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=Woman_1)
+Adam_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 340  (Person.ser #48, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Adam_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 341  (Person.ser #49, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Adam_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 342  (Person.ser #50, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Adam_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 343  (Person.ser #51, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Adam_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 344  (Person.ser #52, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Adam_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 345  (Person.ser #53, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Adam_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 346  (Person.ser #54, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Eve_2)
+Adam_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 347  (Person.ser #55, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 348  (Person.ser #56, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 349  (Person.ser #57, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 350  (Person.ser #58, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 351  (Person.ser #59, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Adam_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 352  (Person.ser #60, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Adam_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 353  (Person.ser #61, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Adam_1], spouse=null)
+Man_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 354  (Person.ser #62, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Adam_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 355  (Person.ser #63, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Man_2)
+Adam_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 356  (Person.ser #64, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 357  (Person.ser #65, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 358  (Person.ser #66, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Adam_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 359  (Person.ser #67, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Adam_1], spouse=null)
+Woman_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 360  (Person.ser #68, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Woman_2)
+Adam_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 361  (Person.ser #69, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Eve_1], spouse=null)
+Adam_2(parents=[], spouse=null)
 Eve_1(parents=[], spouse=null)
 
-## Instancia 42  (Woman.ser #2, raíz Woman_1, 1 objetos)
+## Instancia 362  (Person.ser #70, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Eve_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 363  (Person.ser #71, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Eve_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 364  (Person.ser #72, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Eve_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 365  (Person.ser #73, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Adam_2)
+Eve_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 366  (Person.ser #74, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Adam_1)
+Eve_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 367  (Person.ser #75, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Eve_2)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Adam_1)
+
+## Instancia 368  (Person.ser #76, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 369  (Person.ser #77, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 370  (Person.ser #78, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 371  (Person.ser #79, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 372  (Person.ser #80, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Eve_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 373  (Person.ser #81, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Eve_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 374  (Person.ser #82, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Eve_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 375  (Person.ser #83, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Eve_3], spouse=null)
+Eve_2(parents=[], spouse=null)
+Eve_3(parents=[], spouse=null)
+
+## Instancia 376  (Person.ser #84, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Eve_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 377  (Person.ser #85, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Eve_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 378  (Person.ser #86, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Eve_3)
+Eve_2(parents=[], spouse=null)
+Eve_3(parents=[], spouse=Eve_1)
+
+## Instancia 379  (Person.ser #87, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Eve_2)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Man_1)
+
+## Instancia 380  (Person.ser #88, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Man_1)
+Eve_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 381  (Person.ser #89, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Eve_2)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Woman_1)
+
+## Instancia 382  (Person.ser #90, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Woman_1)
+Eve_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 383  (Person.ser #91, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Eve_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 384  (Person.ser #92, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Eve_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 385  (Person.ser #93, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Eve_1], spouse=null)
+Man_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 386  (Person.ser #94, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Eve_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 387  (Person.ser #95, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Man_2)
+Eve_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 388  (Person.ser #96, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 389  (Person.ser #97, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 390  (Person.ser #98, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Eve_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 391  (Person.ser #99, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Eve_1], spouse=null)
+Woman_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 392  (Person.ser #100, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Woman_2)
+Eve_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 393  (Person.ser #101, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Man_1], spouse=null)
+Adam_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 394  (Person.ser #102, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Man_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 395  (Person.ser #103, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 396  (Person.ser #104, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Man_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 397  (Person.ser #105, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Adam_2)
+Man_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 398  (Person.ser #106, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 399  (Person.ser #107, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 400  (Person.ser #108, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Adam_1)
+Man_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 401  (Person.ser #109, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Adam_1)
+
+## Instancia 402  (Person.ser #110, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 403  (Person.ser #111, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 404  (Person.ser #112, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Man_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 405  (Person.ser #113, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Man_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 406  (Person.ser #114, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Man_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 407  (Person.ser #115, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Man_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 408  (Person.ser #116, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 409  (Person.ser #117, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Man_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 410  (Person.ser #118, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Eve_2)
+Man_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 411  (Person.ser #119, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Eve_1)
+Man_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 412  (Person.ser #120, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Eve_1)
+
+## Instancia 413  (Person.ser #121, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 414  (Person.ser #122, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 415  (Person.ser #123, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Man_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 416  (Person.ser #124, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Man_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 417  (Person.ser #125, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Man_3], spouse=null)
+Man_2(parents=[], spouse=null)
+Man_3(parents=[], spouse=null)
+
+## Instancia 418  (Person.ser #126, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Man_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 419  (Person.ser #127, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Man_3)
+Man_2(parents=[], spouse=null)
+Man_3(parents=[], spouse=Man_1)
+
+## Instancia 420  (Person.ser #128, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Woman_1)
+
+## Instancia 421  (Person.ser #129, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=Woman_1)
+Man_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 422  (Person.ser #130, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 423  (Person.ser #131, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Man_1], spouse=null)
+Woman_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 424  (Person.ser #132, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Woman_2)
+Man_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 425  (Person.ser #133, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2, Woman_1], spouse=null)
+Adam_2(parents=[], spouse=null)
 Woman_1(parents=[], spouse=null)
 
-## Instancia 43  (Woman.ser #3, raíz Eve_1, 2 objetos)
+## Instancia 426  (Person.ser #134, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1, Woman_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 427  (Person.ser #135, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1, Woman_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 428  (Person.ser #136, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 429  (Person.ser #137, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Adam_2)
+Woman_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 430  (Person.ser #138, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 431  (Person.ser #139, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 432  (Person.ser #140, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 433  (Person.ser #141, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 434  (Person.ser #142, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Adam_1)
+Woman_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 435  (Person.ser #143, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Adam_1)
+
+## Instancia 436  (Person.ser #144, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Woman_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 437  (Person.ser #145, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1, Woman_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 438  (Person.ser #146, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Woman_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 439  (Person.ser #147, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Woman_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 440  (Person.ser #148, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Woman_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 441  (Person.ser #149, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 442  (Person.ser #150, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Eve_2)
+Woman_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 443  (Person.ser #151, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 444  (Person.ser #152, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 445  (Person.ser #153, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Eve_1)
+Woman_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 446  (Person.ser #154, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Eve_1)
+
+## Instancia 447  (Person.ser #155, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1, Woman_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 448  (Person.ser #156, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Woman_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 449  (Person.ser #157, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2, Woman_1], spouse=null)
+Man_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 450  (Person.ser #158, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 451  (Person.ser #159, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Man_2)
+Woman_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 452  (Person.ser #160, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Man_1)
+Woman_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 453  (Person.ser #161, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Man_1)
+
+## Instancia 454  (Person.ser #162, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Woman_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 455  (Person.ser #163, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Woman_3], spouse=null)
+Woman_2(parents=[], spouse=null)
+Woman_3(parents=[], spouse=null)
+
+## Instancia 456  (Person.ser #164, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Woman_3)
+Woman_2(parents=[], spouse=null)
+Woman_3(parents=[], spouse=Woman_1)
+
+## Instancia 457  (Person.ser #165, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Adam_3)
+Adam_3(parents=[], spouse=Adam_2)
+
+## Instancia 458  (Person.ser #166, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 459  (Person.ser #167, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 460  (Person.ser #168, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 461  (Person.ser #169, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Eve_1)
+
+## Instancia 462  (Person.ser #170, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Adam_2)
+
+## Instancia 463  (Person.ser #171, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Eve_2)
+
+## Instancia 464  (Person.ser #172, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Adam_1)
+
+## Instancia 465  (Person.ser #173, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
 Eve_1(parents=[], spouse=Adam_1)
 Adam_1(parents=[], spouse=Eve_1)
 
-## Instancia 44  (Woman.ser #4, raíz Woman_1, 2 objetos)
+## Instancia 466  (Person.ser #174, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 467  (Person.ser #175, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 468  (Person.ser #176, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 469  (Person.ser #177, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Man_1)
+
+## Instancia 470  (Person.ser #178, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_2)
+
+## Instancia 471  (Person.ser #179, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 472  (Person.ser #180, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 473  (Person.ser #181, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Man_2)
+
+## Instancia 474  (Person.ser #182, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Adam_1)
+
+## Instancia 475  (Person.ser #183, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 476  (Person.ser #184, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 477  (Person.ser #185, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Woman_1)
+
+## Instancia 478  (Person.ser #186, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Adam_2], spouse=null)
+Adam_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_2)
+
+## Instancia 479  (Person.ser #187, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
 Woman_1(parents=[], spouse=Adam_1)
 Adam_1(parents=[], spouse=Woman_1)
 
-## Instancia 45  (Woman.ser #5, raíz Eve_1, 2 objetos)
+## Instancia 480  (Person.ser #188, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 481  (Person.ser #189, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 482  (Person.ser #190, raíz Man_1, 3 objetos)
+Man_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 483  (Person.ser #191, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Woman_2)
+
+## Instancia 484  (Person.ser #192, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Adam_1)
+
+## Instancia 485  (Person.ser #193, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
 Eve_1(parents=[], spouse=Eve_2)
 Eve_2(parents=[], spouse=Eve_1)
 
-## Instancia 46  (Woman.ser #6, raíz Eve_1, 2 objetos)
+## Instancia 486  (Person.ser #194, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Eve_3)
+Eve_3(parents=[], spouse=Eve_2)
+
+## Instancia 487  (Person.ser #195, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 488  (Person.ser #196, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 489  (Person.ser #197, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 490  (Person.ser #198, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
 Eve_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Eve_1)
 
-## Instancia 47  (Woman.ser #7, raíz Woman_1, 2 objetos)
+## Instancia 491  (Person.ser #199, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Man_1)
+
+## Instancia 492  (Person.ser #200, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_2)
+
+## Instancia 493  (Person.ser #201, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Man_2)
+
+## Instancia 494  (Person.ser #202, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Eve_1)
+
+## Instancia 495  (Person.ser #203, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 496  (Person.ser #204, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 497  (Person.ser #205, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
 Woman_1(parents=[], spouse=Eve_1)
 Eve_1(parents=[], spouse=Woman_1)
 
-## Instancia 48  (Woman.ser #8, raíz Eve_1, 2 objetos)
+## Instancia 498  (Person.ser #206, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Eve_1], spouse=null)
 Eve_1(parents=[], spouse=Woman_1)
 Woman_1(parents=[], spouse=Eve_1)
 
-## Instancia 49  (Woman.ser #9, raíz Woman_1, 2 objetos)
+## Instancia 499  (Person.ser #207, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Woman_1)
+
+## Instancia 500  (Person.ser #208, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_2)
+
+## Instancia 501  (Person.ser #209, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 502  (Person.ser #210, raíz Man_1, 3 objetos)
+Man_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 503  (Person.ser #211, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Woman_2)
+
+## Instancia 504  (Person.ser #212, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Eve_1)
+
+## Instancia 505  (Person.ser #213, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 506  (Person.ser #214, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 507  (Person.ser #215, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Man_3)
+Man_3(parents=[], spouse=Man_2)
+
+## Instancia 508  (Person.ser #216, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 509  (Person.ser #217, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
 Woman_1(parents=[], spouse=Man_1)
 Man_1(parents=[], spouse=Woman_1)
 
-## Instancia 50  (Woman.ser #10, raíz Woman_1, 2 objetos)
+## Instancia 510  (Person.ser #218, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 511  (Person.ser #219, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 512  (Person.ser #220, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 513  (Person.ser #221, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Woman_1)
+
+## Instancia 514  (Person.ser #222, raíz Man_1, 3 objetos)
+Man_1(parents=[Man_2], spouse=null)
+Man_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_2)
+
+## Instancia 515  (Person.ser #223, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_2)
+
+## Instancia 516  (Person.ser #224, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Man_1)
+
+## Instancia 517  (Person.ser #225, raíz Adam_1, 3 objetos)
+Adam_1(parents=[Woman_1], spouse=null)
 Woman_1(parents=[], spouse=Woman_2)
 Woman_2(parents=[], spouse=Woman_1)
 
-# Total: 50 instancias; objetos por clase: Adam=25, Eve=25, Man=20, Woman=20
+## Instancia 518  (Person.ser #226, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 519  (Person.ser #227, raíz Man_1, 3 objetos)
+Man_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 520  (Person.ser #228, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Woman_3)
+Woman_3(parents=[], spouse=Woman_2)
+
+## Instancia 521  (Person.ser #229, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Adam_3], spouse=Adam_1)
+Adam_3(parents=[], spouse=null)
+
+## Instancia 522  (Person.ser #230, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 523  (Person.ser #231, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 524  (Person.ser #232, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 525  (Person.ser #233, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 526  (Person.ser #234, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 527  (Person.ser #235, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_2], spouse=Adam_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 528  (Person.ser #236, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Eve_2], spouse=Adam_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 529  (Person.ser #237, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 530  (Person.ser #238, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 531  (Person.ser #239, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 532  (Person.ser #240, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 533  (Person.ser #241, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Adam_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 534  (Person.ser #242, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 535  (Person.ser #243, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 536  (Person.ser #244, raíz Adam_1, 3 objetos)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Adam_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 537  (Person.ser #245, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Adam_2], spouse=Eve_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 538  (Person.ser #246, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Adam_2], spouse=Man_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 539  (Person.ser #247, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Adam_2], spouse=Woman_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 540  (Person.ser #248, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 541  (Person.ser #249, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 542  (Person.ser #250, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 543  (Person.ser #251, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 544  (Person.ser #252, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 545  (Person.ser #253, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 546  (Person.ser #254, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 547  (Person.ser #255, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 548  (Person.ser #256, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Eve_3], spouse=Eve_1)
+Eve_3(parents=[], spouse=null)
+
+## Instancia 549  (Person.ser #257, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 550  (Person.ser #258, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 551  (Person.ser #259, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 552  (Person.ser #260, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 553  (Person.ser #261, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Eve_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 554  (Person.ser #262, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 555  (Person.ser #263, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 556  (Person.ser #264, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Eve_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 557  (Person.ser #265, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Man_2], spouse=Man_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 558  (Person.ser #266, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 559  (Person.ser #267, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 560  (Person.ser #268, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 561  (Person.ser #269, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 562  (Person.ser #270, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 563  (Person.ser #271, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Eve_2], spouse=Man_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 564  (Person.ser #272, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Man_2], spouse=Man_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 565  (Person.ser #273, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 566  (Person.ser #274, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 567  (Person.ser #275, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 568  (Person.ser #276, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Man_3], spouse=Man_1)
+Man_3(parents=[], spouse=null)
+
+## Instancia 569  (Person.ser #277, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 570  (Person.ser #278, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_2], spouse=Man_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 571  (Person.ser #279, raíz Man_1, 3 objetos)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Man_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 572  (Person.ser #280, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Woman_2], spouse=Woman_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 573  (Person.ser #281, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 574  (Person.ser #282, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 575  (Person.ser #283, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 576  (Person.ser #284, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Eve_2], spouse=Woman_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 577  (Person.ser #285, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 578  (Person.ser #286, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Woman_2], spouse=Woman_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 579  (Person.ser #287, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 580  (Person.ser #288, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 581  (Person.ser #289, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Woman_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 582  (Person.ser #290, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_2], spouse=Woman_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 583  (Person.ser #291, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 584  (Person.ser #292, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Woman_3], spouse=Woman_1)
+Woman_3(parents=[], spouse=null)
+
+# ===== Woman.ser =====
+
+## Instancia 585  (Woman.ser #1, raíz Eve_1, 1 objetos)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 586  (Woman.ser #2, raíz Woman_1, 1 objetos)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 587  (Woman.ser #3, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 588  (Woman.ser #4, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 589  (Woman.ser #5, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 590  (Woman.ser #6, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 591  (Woman.ser #7, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 592  (Woman.ser #8, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 593  (Woman.ser #9, raíz Eve_1, 2 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 594  (Woman.ser #10, raíz Woman_1, 2 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 595  (Woman.ser #11, raíz Eve_1, 2 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 596  (Woman.ser #12, raíz Woman_1, 2 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 597  (Woman.ser #13, raíz Eve_1, 2 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 598  (Woman.ser #14, raíz Eve_1, 2 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 599  (Woman.ser #15, raíz Woman_1, 2 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 600  (Woman.ser #16, raíz Eve_1, 2 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 601  (Woman.ser #17, raíz Woman_1, 2 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 602  (Woman.ser #18, raíz Woman_1, 2 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 603  (Woman.ser #19, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Adam_2)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Eve_1)
+
+## Instancia 604  (Woman.ser #20, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Adam_2)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=Woman_1)
+
+## Instancia 605  (Woman.ser #21, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Adam_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 606  (Woman.ser #22, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Adam_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 607  (Woman.ser #23, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Adam_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 608  (Woman.ser #24, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Adam_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 609  (Woman.ser #25, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Adam_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 610  (Woman.ser #26, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Eve_2)
+Adam_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 611  (Woman.ser #27, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 612  (Woman.ser #28, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 613  (Woman.ser #29, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 614  (Woman.ser #30, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Adam_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 615  (Woman.ser #31, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Man_1)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 616  (Woman.ser #32, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Adam_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 617  (Woman.ser #33, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Adam_1], spouse=null)
+Woman_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 618  (Woman.ser #34, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=Woman_2)
+Adam_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 619  (Woman.ser #35, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Adam_1)
+Eve_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 620  (Woman.ser #36, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Adam_1)
+Eve_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 621  (Woman.ser #37, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Eve_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 622  (Woman.ser #38, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Eve_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 623  (Woman.ser #39, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Eve_3], spouse=null)
+Eve_2(parents=[], spouse=null)
+Eve_3(parents=[], spouse=null)
+
+## Instancia 624  (Woman.ser #40, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Eve_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 625  (Woman.ser #41, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Eve_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 626  (Woman.ser #42, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Eve_3)
+Eve_2(parents=[], spouse=null)
+Eve_3(parents=[], spouse=Eve_1)
+
+## Instancia 627  (Woman.ser #43, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Man_1)
+Eve_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 628  (Woman.ser #44, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Eve_2)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Woman_1)
+
+## Instancia 629  (Woman.ser #45, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=Woman_1)
+Eve_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 630  (Woman.ser #46, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Eve_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 631  (Woman.ser #47, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Man_1)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 632  (Woman.ser #48, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Eve_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 633  (Woman.ser #49, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Eve_1], spouse=null)
+Woman_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 634  (Woman.ser #50, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=Woman_2)
+Eve_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 635  (Woman.ser #51, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 636  (Woman.ser #52, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Adam_1)
+Man_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 637  (Woman.ser #53, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Man_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 638  (Woman.ser #54, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Man_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 639  (Woman.ser #55, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Man_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 640  (Woman.ser #56, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 641  (Woman.ser #57, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Man_1], spouse=null)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 642  (Woman.ser #58, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Eve_2)
+Man_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 643  (Woman.ser #59, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Eve_1)
+
+## Instancia 644  (Woman.ser #60, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 645  (Woman.ser #61, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=Eve_1)
+
+## Instancia 646  (Woman.ser #62, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Man_1], spouse=null)
+Eve_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 647  (Woman.ser #63, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Man_2)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=Woman_1)
+
+## Instancia 648  (Woman.ser #64, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Man_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Man_2(parents=[], spouse=null)
+
+## Instancia 649  (Woman.ser #65, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Man_1], spouse=null)
+Woman_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=null)
+
+## Instancia 650  (Woman.ser #66, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=Woman_2)
+Man_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 651  (Woman.ser #67, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Adam_1)
+Woman_1(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 652  (Woman.ser #68, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Adam_1)
+Woman_2(parents=[], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 653  (Woman.ser #69, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1, Woman_1], spouse=null)
+Adam_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 654  (Woman.ser #70, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1, Woman_2], spouse=null)
+Adam_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 655  (Woman.ser #71, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2, Woman_1], spouse=null)
+Eve_2(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 656  (Woman.ser #72, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1, Woman_1], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 657  (Woman.ser #73, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1, Woman_2], spouse=null)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 658  (Woman.ser #74, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Eve_2)
+Woman_1(parents=[], spouse=null)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 659  (Woman.ser #75, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Man_1)
+Woman_1(parents=[], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 660  (Woman.ser #76, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Eve_1)
+Woman_2(parents=[], spouse=null)
+Eve_1(parents=[], spouse=Woman_1)
+
+## Instancia 661  (Woman.ser #77, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=Woman_2)
+Woman_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=Eve_1)
+
+## Instancia 662  (Woman.ser #78, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1, Woman_2], spouse=null)
+Eve_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 663  (Woman.ser #79, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Man_1)
+Woman_2(parents=[], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 664  (Woman.ser #80, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1, Woman_2], spouse=null)
+Man_1(parents=[], spouse=null)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 665  (Woman.ser #81, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2, Woman_3], spouse=null)
+Woman_2(parents=[], spouse=null)
+Woman_3(parents=[], spouse=null)
+
+## Instancia 666  (Woman.ser #82, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=Woman_3)
+Woman_2(parents=[], spouse=null)
+Woman_3(parents=[], spouse=Woman_1)
+
+## Instancia 667  (Woman.ser #83, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 668  (Woman.ser #84, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Adam_2)
+Adam_2(parents=[], spouse=Adam_1)
+
+## Instancia 669  (Woman.ser #85, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Eve_2)
+
+## Instancia 670  (Woman.ser #86, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Adam_1)
+
+## Instancia 671  (Woman.ser #87, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Eve_1)
+
+## Instancia 672  (Woman.ser #88, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Adam_1)
+
+## Instancia 673  (Woman.ser #89, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 674  (Woman.ser #90, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 675  (Woman.ser #91, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Man_1)
+
+## Instancia 676  (Woman.ser #92, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Adam_1)
+
+## Instancia 677  (Woman.ser #93, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Woman_1)
+
+## Instancia 678  (Woman.ser #94, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Adam_1)
+
+## Instancia 679  (Woman.ser #95, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Adam_1)
+Adam_1(parents=[], spouse=Woman_2)
+
+## Instancia 680  (Woman.ser #96, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Adam_1], spouse=null)
+Adam_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Adam_1)
+
+## Instancia 681  (Woman.ser #97, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Eve_3)
+Eve_3(parents=[], spouse=Eve_2)
+
+## Instancia 682  (Woman.ser #98, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Eve_1)
+
+## Instancia 683  (Woman.ser #99, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Man_1)
+
+## Instancia 684  (Woman.ser #100, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_2)
+
+## Instancia 685  (Woman.ser #101, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Man_1)
+
+## Instancia 686  (Woman.ser #102, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Eve_1)
+
+## Instancia 687  (Woman.ser #103, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[], spouse=Woman_1)
+
+## Instancia 688  (Woman.ser #104, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Eve_2], spouse=null)
+Eve_2(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Eve_2)
+
+## Instancia 689  (Woman.ser #105, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Eve_1)
+Eve_1(parents=[], spouse=Woman_2)
+
+## Instancia 690  (Woman.ser #106, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Eve_1], spouse=null)
+Eve_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Eve_1)
+
+## Instancia 691  (Woman.ser #107, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 692  (Woman.ser #108, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Man_2)
+Man_2(parents=[], spouse=Man_1)
+
+## Instancia 693  (Woman.ser #109, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_1)
+
+## Instancia 694  (Woman.ser #110, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[], spouse=Man_1)
+
+## Instancia 695  (Woman.ser #111, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Man_1)
+Man_1(parents=[], spouse=Woman_2)
+
+## Instancia 696  (Woman.ser #112, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Man_1], spouse=null)
+Man_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Man_1)
+
+## Instancia 697  (Woman.ser #113, raíz Eve_1, 3 objetos)
+Eve_1(parents=[Woman_1], spouse=null)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[], spouse=Woman_1)
+
+## Instancia 698  (Woman.ser #114, raíz Woman_1, 3 objetos)
+Woman_1(parents=[Woman_2], spouse=null)
+Woman_2(parents=[], spouse=Woman_3)
+Woman_3(parents=[], spouse=Woman_2)
+
+## Instancia 699  (Woman.ser #115, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Adam_2], spouse=Eve_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 700  (Woman.ser #116, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Adam_2], spouse=Woman_1)
+Adam_2(parents=[], spouse=null)
+
+## Instancia 701  (Woman.ser #117, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 702  (Woman.ser #118, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 703  (Woman.ser #119, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 704  (Woman.ser #120, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 705  (Woman.ser #121, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 706  (Woman.ser #122, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 707  (Woman.ser #123, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Adam_1], spouse=Eve_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 708  (Woman.ser #124, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Eve_3], spouse=Eve_1)
+Eve_3(parents=[], spouse=null)
+
+## Instancia 709  (Woman.ser #125, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 710  (Woman.ser #126, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Eve_2)
+Eve_2(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 711  (Woman.ser #127, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 712  (Woman.ser #128, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Eve_2], spouse=Eve_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 713  (Woman.ser #129, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Eve_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 714  (Woman.ser #130, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_1], spouse=Eve_1)
+Woman_1(parents=[], spouse=null)
+
+## Instancia 715  (Woman.ser #131, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Man_1], spouse=Eve_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 716  (Woman.ser #132, raíz Eve_1, 3 objetos)
+Eve_1(parents=[], spouse=Woman_1)
+Woman_1(parents=[Woman_2], spouse=Eve_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 717  (Woman.ser #133, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 718  (Woman.ser #134, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Adam_1)
+Adam_1(parents=[Woman_2], spouse=Woman_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 719  (Woman.ser #135, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 720  (Woman.ser #136, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 721  (Woman.ser #137, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Adam_1], spouse=Woman_1)
+Adam_1(parents=[], spouse=null)
+
+## Instancia 722  (Woman.ser #138, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Eve_2], spouse=Woman_1)
+Eve_2(parents=[], spouse=null)
+
+## Instancia 723  (Woman.ser #139, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 724  (Woman.ser #140, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Eve_1)
+Eve_1(parents=[Woman_2], spouse=Woman_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 725  (Woman.ser #141, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 726  (Woman.ser #142, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Eve_1], spouse=Woman_1)
+Eve_1(parents=[], spouse=null)
+
+## Instancia 727  (Woman.ser #143, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Man_2], spouse=Woman_1)
+Man_2(parents=[], spouse=null)
+
+## Instancia 728  (Woman.ser #144, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Man_1)
+Man_1(parents=[Woman_2], spouse=Woman_1)
+Woman_2(parents=[], spouse=null)
+
+## Instancia 729  (Woman.ser #145, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Man_1], spouse=Woman_1)
+Man_1(parents=[], spouse=null)
+
+## Instancia 730  (Woman.ser #146, raíz Woman_1, 3 objetos)
+Woman_1(parents=[], spouse=Woman_2)
+Woman_2(parents=[Woman_3], spouse=Woman_1)
+Woman_3(parents=[], spouse=null)
+
+# Total: 730 instancias; objetos por clase: Adam=559, Eve=559, Man=486, Woman=486
