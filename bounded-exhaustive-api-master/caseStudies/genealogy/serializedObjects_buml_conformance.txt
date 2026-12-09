@@ -1,0 +1,212 @@
+OCL CONFORMANCE REPORT (B-OCL)
+
+Project:      /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/genealogy.json
+Domain model: Class_Diagram (class diagram 'Class Diagram')
+Checked:      50 instances (one object diagram per BEAPI instance)
+Invariants:   14
+
+What the results mean:
+  PASS           the invariant is true in the instance.
+  VIOLATED       the invariant is false in the instance.
+  NOT EVALUATED  B-OCL could not evaluate the invariant, so the result is unknown.
+                 It is not counted as a violation.
+  NO OBJECTS     the instance has no object of the context class,
+                 so the invariant is true.
+
+=== SUMMARY ===
+
+Invariant                            PASS  VIOLATED  NOT EVALUATED  NO OBJECTS
+-----------------------------------  ----  --------  -------------  ----------
+adam_has_no_parents                     0         0             22          28
+adam_married_to_eve                     0        22              0          28
+eve_has_no_parents                      0         0             22          28
+eve_married_to_adam                     0        22              0          28
+man_married_to_a_woman                  0         0             18          32
+marriage_is_symmetric                   0         0              0          50
+not_married_to_a_parent                 0         0              0          50
+not_own_ancestor                        0         0              0          50
+one_adam                                0         0             22          28
+one_eve                                 0         0             22          28
+spouses_share_no_parent                 0         0              0          50
+two_parents_are_a_woman_and_a_man       0         0              0          50
+two_parents_except_adam_and_eve         0         0              0          50
+woman_married_to_a_man                  0         0             18          32
+
+Instances (all invariants together):
+  0 of 50 pass every invariant.
+  38 of 50 violate at least one invariant.
+  12 of 50 have no violation, but some invariant could not be evaluated.
+
+=== DETAILS BY INVARIANT ===
+
+[1] adam_has_no_parents
+    context Adam inv adam_has_no_parents: self.parents->isEmpty()
+    Result:
+      NOT EVALUATED    22 instances: 1-5, 7, 11, 13-17, 21, 25-31, 43-44
+      NO OBJECTS       28 instances: 6, 8-10, 12, 18-20, 22-24, 32-42, 45-50
+
+    Why it could not be evaluated (instances 1-5, 7, 11, 13-17, 21, 25-31, 43-44):
+      The B-OCL interpreter could not parse this constraint correctly.
+      It translated the constraint into an incomplete Python expression.
+      It uses OCL operations that B-OCL does not support: isEmpty().
+      Tip: write '->size() = 0' instead of '->isEmpty()'.
+      B-OCL message: SyntaxError: invalid syntax (<string>, line 0)
+
+[2] adam_married_to_eve
+    context Adam inv adam_married_to_eve: self.spouse.oclIsTypeOf(Eve) and self.spouse->size() = 1
+    Result:
+      VIOLATED         22 instances: 1-5, 7, 11, 13-17, 21, 25-31, 43-44
+      NO OBJECTS       28 instances: 6, 8-10, 12, 18-20, 22-24, 32-42, 45-50
+
+    Objects that violate it (instances with the same objects are shown together):
+
+      Instances 1, 11, 21 (3 instances):
+        Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 0 == 1))
+            Adam_1(parents=[], spouse=null)
+
+      Instances 2, 25 (2 instances):
+        Adam_2   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_2(parents=[], spouse=Adam_1)
+        Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_1(parents=[], spouse=Adam_2)
+
+      Instances 3, 7, 14, 26-27, 43 (6 instances):
+        Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_1(parents=[], spouse=Eve_1)
+        Linked objects (instance 3):
+            Eve_1(parents=[], spouse=Adam_1)
+
+      Instances 4, 15-16, 28-29 (5 instances):
+        Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_1(parents=[], spouse=Man_1)
+        Linked objects (instance 4):
+            Man_1(parents=[], spouse=Adam_1)
+
+      Instances 5, 17, 30-31, 44 (5 instances):
+        Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_1(parents=[], spouse=Woman_1)
+        Linked objects (instance 5):
+            Woman_1(parents=[], spouse=Adam_1)
+
+      Instance 13:
+        Adam_1   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_1(parents=[], spouse=Adam_2)
+        Adam_2   (B-OCL evaluated: ("Person" == "Eve" and 1 == 1))
+            Adam_2(parents=[], spouse=Adam_1)
+
+[3] eve_has_no_parents
+    context Eve inv eve_has_no_parents: self.parents->isEmpty()
+    Result:
+      NOT EVALUATED    22 instances: 3, 6-10, 14, 18, 22, 26-27, 32-36, 41, 43, 45-48
+      NO OBJECTS       28 instances: 1-2, 4-5, 11-13, 15-17, 19-21, 23-25, 28-31, 37-40, 42, 44, 49-50
+
+    Why it could not be evaluated (instances 3, 6-10, 14, 18, 22, 26-27, 32-36, 41, 43, 45-48):
+      The B-OCL interpreter could not parse this constraint correctly.
+      It translated the constraint into an incomplete Python expression.
+      It uses OCL operations that B-OCL does not support: isEmpty().
+      Tip: write '->size() = 0' instead of '->isEmpty()'.
+      B-OCL message: SyntaxError: invalid syntax (<string>, line 0)
+
+[4] eve_married_to_adam
+    context Eve inv eve_married_to_adam: self.spouse.oclIsTypeOf(Adam) and self.spouse->size() = 1
+    Result:
+      VIOLATED         22 instances: 3, 6-10, 14, 18, 22, 26-27, 32-36, 41, 43, 45-48
+      NO OBJECTS       28 instances: 1-2, 4-5, 11-13, 15-17, 19-21, 23-25, 28-31, 37-40, 42, 44, 49-50
+
+    Objects that violate it (instances with the same objects are shown together):
+
+      Instances 3, 7, 14, 26-27, 43 (6 instances):
+        Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
+            Eve_1(parents=[], spouse=Adam_1)
+        Linked objects (instance 3):
+            Adam_1(parents=[], spouse=Eve_1)
+
+      Instances 6, 22, 41 (3 instances):
+        Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 0 == 1))
+            Eve_1(parents=[], spouse=null)
+
+      Instances 8, 32, 45 (3 instances):
+        Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
+            Eve_1(parents=[], spouse=Eve_2)
+        Eve_2   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
+            Eve_2(parents=[], spouse=Eve_1)
+
+      Instances 9, 18, 33-34, 46 (5 instances):
+        Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
+            Eve_1(parents=[], spouse=Man_1)
+        Linked objects (instance 9):
+            Man_1(parents=[], spouse=Eve_1)
+
+      Instances 10, 35-36, 47-48 (5 instances):
+        Eve_1   (B-OCL evaluated: ("Person" == "Adam" and 1 == 1))
+            Eve_1(parents=[], spouse=Woman_1)
+        Linked objects (instance 10):
+            Woman_1(parents=[], spouse=Eve_1)
+
+[5] man_married_to_a_woman
+    context Man inv man_married_to_a_woman: self.spouse.oclIsKindOf(Woman)
+    Result:
+      NOT EVALUATED    18 instances: 4, 9, 12, 15-16, 18-20, 23, 28-29, 33-34, 37-39, 46, 49
+      NO OBJECTS       32 instances: 1-3, 5-8, 10-11, 13-14, 17, 21-22, 24-27, 30-32, 35-36, 40-45, 47-48, 50
+
+    Why it could not be evaluated (instances 4, 9, 12, 15-16, 18-20, 23, 28-29, 33-34, 37-39, 46, 49):
+      The B-OCL interpreter could not evaluate this constraint correctly.
+      It uses OCL operations that B-OCL does not support: oclIsKindOf().
+      B-OCL message: TypeError: __str__ returned non-string (type NoneType)
+
+[6] marriage_is_symmetric
+    context Person inv marriage_is_symmetric: (self.spouse <> null) implies (self = self.spouse.spouse)
+    Result: NO OBJECTS in all 50 instances.
+
+[7] not_married_to_a_parent
+    context Person inv not_married_to_a_parent: self.parents->intersection(self.spouse)->isEmpty()
+    Result: NO OBJECTS in all 50 instances.
+
+[8] not_own_ancestor
+    context Person inv not_own_ancestor: self.parents->closure(parents)->excludes(self)
+    Result: NO OBJECTS in all 50 instances.
+
+[9] one_adam
+    context Adam inv one_adam: Adam::allInstances()->size() = 1
+    Result:
+      NOT EVALUATED    22 instances: 1-5, 7, 11, 13-17, 21, 25-31, 43-44
+      NO OBJECTS       28 instances: 6, 8-10, 12, 18-20, 22-24, 32-42, 45-50
+
+    Why it could not be evaluated (instances 1-5, 7, 11, 13-17, 21, 25-31, 43-44):
+      The B-OCL interpreter could not parse this constraint correctly.
+      It translated the constraint into an incomplete Python expression.
+      B-OCL message: SyntaxError: invalid syntax (<string>, line 1)
+
+[10] one_eve
+    context Eve inv one_eve: Eve::allInstances()->size() = 1
+    Result:
+      NOT EVALUATED    22 instances: 3, 6-10, 14, 18, 22, 26-27, 32-36, 41, 43, 45-48
+      NO OBJECTS       28 instances: 1-2, 4-5, 11-13, 15-17, 19-21, 23-25, 28-31, 37-40, 42, 44, 49-50
+
+    Why it could not be evaluated (instances 3, 6-10, 14, 18, 22, 26-27, 32-36, 41, 43, 45-48):
+      The B-OCL interpreter could not parse this constraint correctly.
+      It translated the constraint into an incomplete Python expression.
+      B-OCL message: SyntaxError: invalid syntax (<string>, line 1)
+
+[11] spouses_share_no_parent
+    context Person inv spouses_share_no_parent: self.spouse.parents->intersection(self.parents)->isEmpty()
+    Result: NO OBJECTS in all 50 instances.
+
+[12] two_parents_are_a_woman_and_a_man
+    context Person inv two_parents_are_a_woman_and_a_man: self.parents->size() = 2 implies self.parents->exists(p, q: Person | p.oclIsKindOf(Woman) and q.oclIsKindOf(Man))
+    Result: NO OBJECTS in all 50 instances.
+
+[13] two_parents_except_adam_and_eve
+    context Person inv two_parents_except_adam_and_eve: not (self.oclIsTypeOf(Adam) or self.oclIsTypeOf(Eve)) implies (self.parents->size() = 2)
+    Result: NO OBJECTS in all 50 instances.
+
+[14] woman_married_to_a_man
+    context Woman inv woman_married_to_a_man: self.spouse.oclIsKindOf(Man)
+    Result:
+      NOT EVALUATED    18 instances: 5, 10, 17, 20, 24, 30-31, 35-36, 38-40, 42, 44, 47-50
+      NO OBJECTS       32 instances: 1-4, 6-9, 11-16, 18-19, 21-23, 25-29, 32-34, 37, 41, 43, 45-46
+
+    Why it could not be evaluated (instances 5, 10, 17, 20, 24, 30-31, 35-36, 38-40, 42, 44, 47-50):
+      The B-OCL interpreter could not evaluate this constraint correctly.
+      It uses OCL operations that B-OCL does not support: oclIsKindOf().
+      B-OCL message: TypeError: __str__ returned non-string (type NoneType)

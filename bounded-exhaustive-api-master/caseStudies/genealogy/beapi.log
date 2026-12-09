@@ -1,0 +1,57 @@
+policy = sun.security.provider.PolicyFile@7cc355be
+Ignoring abstract class Person specified via --classlist or --testclass.
+PUBLIC MEMBERS=13
+
+USING METHODS:
+Adam.<init>()
+Eve.<init>()
+Man.<init>(java.util.List)
+Man.<init>()
+Person.addToParents(Person)
+Person.getId()
+Person.getParents()
+Person.getSpouse()
+Person.removeFromParents(Person)
+Person.setSpouse(Person)
+Person.validatePopulation(java.util.List)
+Woman.<init>(java.util.List)
+Woman.<init>()
+Serializing objects to folder: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/serializedObjects
+Explorer = randoop.generation.ForwardGeneratorBEAllSeq@69222c14
+GENERATION PHASE. USING BUILDERS:
+Adam.<init>()
+Eve.<init>()
+Man.<init>()
+Person.addToParents(Person)
+Person.setSpouse(Person)
+Woman.<init>()
+
+Progress update: test inputs generated=0, failing inputs=0      (Tue Dec 08 12:15:40 ART 2026)
+>>> Iteration: 1, Gen: 4, Exec: 4, Build: 4, Excep: 0
+
+>>> Iteration: 2, Gen: 36, Exec: 36, Build: 10, Excep: 0
+
+>>> Iteration: 3, Gen: 3876, Exec: 3876, Build: 0, Excep: 0
+
+Number of sequences explored: 3916
+
+Number of builder sequences: 14
+
+
+Bounded exhaustive generation time: 418ms
+
+Progress update: test inputs generated=3916, failing inputs=0      (Tue Dec 08 12:15:41 ART 2026)
+Normal method executions:25804
+Exceptional method executions:0
+
+Average method execution time (normal termination):      0,000519
+Average method execution time (exceptional termination): NaN
+
+No error-revealing tests to output
+
+Regression test output:
+Regression test count: 14
+Writing JUnit tests...
+
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/junit/RegressionTest0.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/junit/RegressionTest.java

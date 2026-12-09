@@ -9,11 +9,15 @@ la JVM, así que el código Java del modelo (.class) tiene que estar en el class
 Uso:
     python3 ser_dump.py SER -a ABSTRACCION [-cp CLASSPATH] [-o SALIDA] [--max N] [--java-home DIR]
 
-    SER          archivo escrito por BEAPI con --serialize-objects
+    SER          archivo .ser escrito por BEAPI, o la carpeta donde BEAPI deja un .ser por clase
+                 (la carpeta que recibe --serialize-objects, p.ej. serializedObjects/). Con una carpeta se leen
+                 todos sus .ser en orden alfabético y se escribe un solo .txt: una sección por archivo
+                 ("# ===== Adam.ser =====") y las instancias numeradas de corrido
+                 ("## Instancia 12  (Adam.ser #3, raíz ...)").
     -a           función de abstracción (.txt o .json de abstraction_function_v2.py)
-    -cp          clases Java compiladas del modelo (por defecto, la carpeta bin/ junto al .ser)
-    -o           archivo de salida (por defecto, el .ser con extensión .txt)
-    --max        escribir solo las primeras N instancias
+    -cp          clases Java compiladas del modelo (por defecto, la carpeta bin/ junto al .ser o a la carpeta)
+    -o           archivo de salida (por defecto, el .ser con extensión .txt; con una carpeta, <carpeta>.txt)
+    --max        escribir solo las primeras N instancias (en total)
     --java-home  JDK a usar (por defecto JAVA_HOME, o java/javac del PATH)
 
   Salida B-UML (como beapi_gen.py --buml):
@@ -31,6 +35,9 @@ Uso:
     --conformance-groups N grupos de objetos violadores que se muestran por invariante (10; 0 = todos)
 
 Ejemplos (desde bounded-exhaustive-api-master):
+    python3 ser_dump.py caseStudies/genealogy/serializedObjects \\
+        -a caseStudies/genealogy/genealogy.abstraction.txt      # -> caseStudies/genealogy/serializedObjects.txt
+
     python3 ser_dump.py caseStudies/nuevo_booking/booking_obj.ser \\
         -a caseStudies/nuevo_booking/nuevo_booking.abstraction.txt
 
@@ -224,9 +231,11 @@ class ObjectInstance:
 @dataclass
 class ObjectGraph:
     """Un objeto raíz del .ser y todo lo alcanzable desde él por las asociaciones."""
-    index: int                              # posición en el .ser (desde 1)
+    index: int                              # número de instancia (desde 1); con una carpeta, sigue entre archivos
     root: str                               # oid del objeto raíz
     objects: Dict[str, ObjectInstance]      # en orden de recorrido (el raíz primero)
+    source: str = ""                        # con una carpeta: nombre del .ser del que se leyó
+    source_index: int = 0                   # con una carpeta: posición dentro de ese .ser (desde 1)
 
 
 # ============================================================== lectura del .ser (Java)
@@ -621,6 +630,7 @@ class TextWriter(ObjectGraphWriter):
         self.file = None
         self.instances = 0
         self.per_class = Counter()
+        self.current_source = None
 
     def open(self, abstraction: Abstraction, source: str = ""):
         self.formatter = TextFormatter(abstraction)
@@ -633,7 +643,13 @@ class TextWriter(ObjectGraphWriter):
 
     def write(self, graph: ObjectGraph):
         self.instances += 1
-        self.file.write(f"## Instancia {graph.index}  (raíz {graph.root}, {len(graph.objects)} objetos)\n")
+        origin = ""
+        if graph.source:
+            if graph.source != self.current_source:
+                self.current_source = graph.source
+                self.file.write(f"# ===== {graph.source} =====\n\n")
+            origin = f"{graph.source} #{graph.source_index}, "
+        self.file.write(f"## Instancia {graph.index}  ({origin}raíz {graph.root}, {len(graph.objects)} objetos)\n")
         for obj in graph.objects.values():
             self.per_class[obj.class_name] += 1
         self.file.write("\n".join(self.formatter.format_graph(graph)) + "\n\n")
@@ -1011,6 +1027,7 @@ def import_besser():
         from besser.BUML.notations.ocl.visitor import BOCLVisitorImpl
         from besser.utilities.web_modeling_editor.backend.services.converters import (
             process_class_diagram, process_object_diagram)
+        from besser.BUML.metamodel.object import Link, LinkEnd
         from bocl.evaluator import Evaluator
     except ModuleNotFoundError as e:
         raise SystemExit(f"--conformance: falta el módulo '{e.name}'. Use el python del entorno virtual de "
@@ -1019,7 +1036,8 @@ def import_besser():
     return dict(CommonTokenStream=CommonTokenStream, InputStream=InputStream, BOCLLexer=BOCLLexer,
                 BOCLParser=BOCLParser, BOCLErrorListener=BOCLErrorListener, BOCLSyntaxError=BOCLSyntaxError,
                 BOCLVisitorImpl=BOCLVisitorImpl, process_class_diagram=process_class_diagram,
-                process_object_diagram=process_object_diagram, Evaluator=Evaluator)
+                process_object_diagram=process_object_diagram, Link=Link, LinkEnd=LinkEnd,
+                Evaluator=Evaluator)
 
 
 def compact_ranges(numbers: List[int]) -> str:
@@ -1083,6 +1101,36 @@ class ConformanceChecker:
         ev._preprocess(expression)
         return bool(eval(expression[0])), expression[0].strip()
 
+    def object_model(self, class_diagram: dict, diagram: dict, domain):
+        """Modelo de objetos B-UML del diagrama del editor. Los objetos los crea BESSER
+        (process_object_diagram); los links los crea este método, porque BESSER elige el extremo de la
+        asociación por el tipo del objeto y falla cuando la herencia tiene más de un nivel
+        (Adam -> Man -> Person: 'Expected 2 link ends but got 0') y, en asociaciones reflexivas
+        (Person - Person), conecta ambos extremos al objeto origen. Acá el extremo se elige por rol: el
+        origen del ObjectLink corresponde al rol 'source' de la relación del diagrama de clases."""
+        m = self.m
+        model = diagram["model"]
+        is_link = lambda r: r.get("type") == "ObjectLink"
+        objects_only = dict(model, referenceDiagramData=class_diagram["model"],
+                            relationships={k: r for k, r in model["relationships"].items() if not is_link(r)})
+        om = m["process_object_diagram"](dict(diagram, model=objects_only), domain)
+        objects = {o.name: o for o in om.objects}
+        element_name = {k: e["name"] for k, e in model["elements"].items()}
+        class_relationships = class_diagram["model"]["relationships"]
+        class_name = {k: e.get("name") for k, e in class_diagram["model"]["elements"].items()}
+        for r in filter(is_link, model["relationships"].values()):
+            rel = class_relationships[r["associationId"]]
+            association = next(a for a in domain.associations if a.name == rel.get("name"))
+            ends = {e.name: e for e in association.ends}
+            connections = []
+            for side in ("source", "target"):
+                role = rel[side].get("role") or class_name[rel[side]["element"]].lower()
+                end = ends[role]
+                obj = objects[element_name[r[side]["element"]]]
+                connections.append(m["LinkEnd"](name=f"{role}_end", association_end=end, object=obj))
+            m["Link"](name=r.get("name") or association.name, association=association, connections=connections)
+        return om
+
     def check(self, class_diagram: dict, items, report_path: str, project_path: str = "",
               max_groups: int = 10) -> dict:
         """items: [(índice de instancia, ObjectGraph, diagrama de objetos del editor)]. Escribe el informe en
@@ -1102,8 +1150,7 @@ class ConformanceChecker:
                    for c in constraints}
         instances = {PASS: 0, VIOLATED: 0, NOT_EVALUATED: 0}
         for index, graph, diagram in items:
-            od = dict(diagram, model=dict(diagram["model"], referenceDiagramData=class_diagram["model"]))
-            om = m["process_object_diagram"](od, domain)
+            om = self.object_model(class_diagram, diagram, domain)
             violated = not_evaluated = False
             for c in constraints:
                 r = results[c.name]
@@ -1294,15 +1341,46 @@ class ConformanceChecker:
 
 
 # ========================================================================= programa
+def ser_files(path: str) -> List[str]:
+    """El .ser indicado o, si es una carpeta, todos sus .ser en orden alfabético."""
+    if not os.path.isdir(path):
+        return [path]
+    files = sorted(os.path.join(path, name) for name in os.listdir(path) if name.endswith(".ser"))
+    if not files:
+        raise SystemExit(f"no hay archivos .ser en {path}")
+    return files
+
+
+def read_ser_files(reader: "JavaSerReader", files: List[str], limit: Optional[int],
+                   counts: Counter, tag_source: bool) -> Iterator[ObjectGraph]:
+    """Lee los .ser uno tras otro numerando las instancias de corrido; counts: instancias por archivo.
+    tag_source: anotar en cada grafo de qué .ser salió (al leer una carpeta)."""
+    index = 0
+    for path in files:
+        remaining = None if limit is None else limit - index
+        if remaining is not None and remaining <= 0:
+            return
+        name = os.path.basename(path)
+        counts[name] += 0                             # que figuren también los .ser sin instancias
+        for graph in reader.read(path, remaining):
+            index += 1
+            counts[name] += 1
+            if tag_source:
+                graph.source, graph.source_index, graph.index = name, graph.index, index
+            yield graph
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("ser", help="archivo .ser escrito por BEAPI (--serialize-objects)")
+    parser.add_argument("ser", help="archivo .ser escrito por BEAPI, o la carpeta con los .ser "
+                                    "(p.ej. serializedObjects/): se leen todos y se escribe un solo .txt")
     parser.add_argument("-a", "--abstraction", required=True,
                         help="función de abstracción (.txt o .json de abstraction_function_v2.py)")
-    parser.add_argument("-cp", "--classpath", help="clases Java del modelo (por defecto <carpeta del .ser>/bin)")
-    parser.add_argument("-o", "--output", help="archivo de salida (por defecto <ser>.txt)")
-    parser.add_argument("--max", type=int, help="escribir solo las primeras N instancias")
+    parser.add_argument("-cp", "--classpath", help="clases Java del modelo (por defecto bin/ junto al .ser "
+                                                   "o junto a la carpeta)")
+    parser.add_argument("-o", "--output", help="archivo de salida (por defecto <ser>.txt, o <carpeta>.txt)")
+    parser.add_argument("--max", type=int, help="escribir solo las primeras N instancias (en total)")
     parser.add_argument("--java-home", help="JDK a usar (por defecto JAVA_HOME o el del PATH)")
     buml = parser.add_argument_group("salida B-UML (proyecto del editor web con diagramas de objetos)")
     buml.add_argument("--buml", metavar="PROYECTO.json",
@@ -1325,14 +1403,17 @@ def main():
     if args.conformance and not args.buml:
         raise SystemExit("--conformance necesita --buml PROYECTO.json (los invariantes están en su diagrama de clases)")
 
-    classpath = args.classpath or os.path.join(os.path.dirname(os.path.abspath(args.ser)), "bin")
+    from_folder = os.path.isdir(args.ser)
+    files = ser_files(args.ser)
+    # .ser suelto: bin/ en su carpeta; carpeta de .ser: bin/ junto a ella (ambos casos: el padre de args.ser)
+    classpath = args.classpath or os.path.join(os.path.dirname(os.path.abspath(args.ser.rstrip(os.sep))), "bin")
     if not args.classpath and not os.path.isdir(classpath):
         raise SystemExit(f"no existe {classpath}: indique con -cp dónde están los .class del modelo")
     if (args.buml_output or args.buml_instances or args.buml_split) and not args.buml:
         raise SystemExit("--buml-output, --buml-instances y --buml-split necesitan --buml PROYECTO.json")
     if args.no_txt and not args.buml:
         raise SystemExit("--no-txt solo tiene sentido con --buml")
-    base = os.path.splitext(args.ser)[0]
+    base = args.ser.rstrip(os.sep) if from_folder else os.path.splitext(args.ser)[0]
 
     writers = []
     if not args.no_txt:
@@ -1346,10 +1427,14 @@ def main():
     checker = ConformanceChecker(TextFormatter(abstraction)) if args.conformance else None
     reader = JavaSerReader(abstraction, classpath, args.java_home)
     count = 0
+    per_file = Counter()
+    source = os.path.basename(args.ser.rstrip(os.sep))
+    if from_folder:
+        source += "/ (" + ", ".join(os.path.basename(f) for f in files) + ")"
     try:
         for writer in writers:
-            writer.open(abstraction, os.path.basename(args.ser))
-        for graph in reader.read(args.ser, args.max):
+            writer.open(abstraction, source)
+        for graph in read_ser_files(reader, files, args.max, per_file, from_folder):
             count += 1
             for writer in writers:
                 writer.write(graph)
@@ -1358,6 +1443,9 @@ def main():
             writer.close()
 
     print(f"{count} instancias leídas de {args.ser}", file=sys.stderr)
+    if from_folder:
+        for name, n in per_file.items():
+            print(f"  {name}: {n}", file=sys.stderr)
     for writer in writers:
         if isinstance(writer, TextWriter):
             print(f"  texto -> {writer.path}", file=sys.stderr)

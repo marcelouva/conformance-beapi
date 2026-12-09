@@ -1,5 +1,6 @@
 package randoop.fieldextensions;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.LinkedHashMap;
@@ -36,7 +37,7 @@ public class CanonicalStringsRedundancy extends GlobalExtensionsRedundancy {
 	
 	BFHeapCanonicalizer unboundedCanonicalizer;
 	
-	ObjectSerializer serializer;
+	PerClassObjectSerializer serializer;
 	
 	// classesUnderTest = null to consider all classes as relevant
 	public CanonicalStringsRedundancy(int maxStoppingObjs, int maxStoppingArr,
@@ -64,8 +65,9 @@ public class CanonicalStringsRedundancy extends GlobalExtensionsRedundancy {
 		}
 		
 		if (GenInputsAbstract.serialize_objects != null) {
-			serializer = new ObjectSerializer(GenInputsAbstract.serialize_objects);
-			serializer.open();
+			File folder = new File(GenInputsAbstract.serialize_objects);
+			serializer = new PerClassObjectSerializer(folder, GenInputsAbstract.getClassnamesFromArgs());
+			System.out.println("Serializing objects to folder: " + folder);
 		}
 	}
 
@@ -139,10 +141,8 @@ public class CanonicalStringsRedundancy extends GlobalExtensionsRedundancy {
 					}
 					String objCanStr = col.toString();
 					if (addString(cls, objCanStr, sequence)) {
-						if (GenInputsAbstract.serialize_objects != null) {
-							if (GenInputsAbstract.testclass.get(0).equals(cls))
-								serializer.serialize(t.getFirst());
-						}
+						if (serializer != null)
+							serializer.serialize(t.getFirst());
 						indices.add(t.getSecond());
 
 						if (debugWriter != null) {
@@ -209,7 +209,8 @@ public class CanonicalStringsRedundancy extends GlobalExtensionsRedundancy {
 	}
 
 	public void closeSerializer() {
-		serializer.close();
+		if (serializer != null)
+			serializer.close();
 	}
 
 }

@@ -62,12 +62,12 @@ docker run -it beapi:latest /bin/bash
 2. Run **BEAPI** to generate tests for the ```NodeCachingLinkedList``` class, using a scope of 3:
 
     ```
-    ./run-beapi.sh -cp=./examples/bin/ -c=org.apache.commons.collections4.list.NodeCachingLinkedList -l=literals/literals3.txt -b=properties/scope3.all.canonicalizer.properties -m=examples/config_builders/org.apache.commons.collections4.list.NodeCachingLinkedList -s=objects.ser
+    ./run-beapi.sh -cp=./examples/bin/ -c=org.apache.commons.collections4.list.NodeCachingLinkedList -l=literals/literals3.txt -b=properties/scope3.all.canonicalizer.properties -m=examples/config_builders/org.apache.commons.collections4.list.NodeCachingLinkedList -s=serializedObjects
     ```
 
     where, `-cp` defines the classpath, `-c` the target class for test generation, `-l` and `-b` define the scopes (a scope of 3 is defined via the two provided configuration files above), `-m` is a file containing regular expressions for the methods used in the generation, and `-s` is the file where the generated objects will be stored.
 
-    The generated tests will be saved in files `RegressionTest0.java` and `RegressionTest.java`, and the objects in `objects.ser`, within the current directory.
+    The generated tests will be saved in files `RegressionTest0.java` and `RegressionTest.java`, and the objects in the folder `serializedObjects/` (one `<class>.ser` per class under test), within the current directory.
 
     See the [tutorial](TUTORIAL.md) for an in depth explanation of how to use **BEAPI**, and [this section](OPTIONS.md) for the available configuration options.
 

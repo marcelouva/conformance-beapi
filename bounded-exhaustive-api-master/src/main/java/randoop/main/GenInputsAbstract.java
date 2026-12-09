@@ -95,7 +95,7 @@ public abstract class GenInputsAbstract extends CommandHandler {
   @Option("Use new id triples extensions instead of strings as canonical objects representations") 
   public static boolean id_triples_extensions = false;
 
-  @Option("Filename to serialize generated objects") 
+  @Option("Folder (created if missing) where objects are serialized, with one <class>.ser per class under test (objects are written to the file of every listed class they are an instance of)") 
   public static String serialize_objects = null;
   
   @Option("Discard BE sequences that are syntatically redundant. Saves all generated sequences and might consume a lot of RAM")

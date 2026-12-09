@@ -11,7 +11,7 @@
 
 * ``-m=<file>`` / ``--methods=<file>``: A file containing the signatures of the (builder) methods of the target classes that will be used for generation. See the [tutorial](TUTORIAL.md) for details. [**Default**: All public API methods of the target classes.]
 
-* ``-s=<file>`` / ``--serialize=<file>``: Seralize the generated objects to the specified file. [**Default**: no] 
+* ``-s=<folder>`` / ``--serialize=<folder>``: Serialize the generated objects into ``<folder>`` (created if missing). It holds one ``<class>.ser`` per class under test; an object is written to the file of every listed class it is an instance of (e.g. an ``Adam`` that extends ``Man`` goes to ``Adam.ser``, ``Man.ser`` and ``Person.ser``). [**Default**: no] 
 
 * ``-d=<folder>`` / ``--output-dir=<folder>``: Directory name to store the generated JUnit test suites. [**Default**: current directory] 
 
