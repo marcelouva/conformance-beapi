@@ -1,0 +1,185 @@
+policy = sun.security.provider.PolicyFile@7cc355be
+PUBLIC MEMBERS=121
+
+USING METHODS:
+Genre:Adventure
+Author.<init>(java.lang.String,java.time.LocalDate,java.util.List)
+Author.<init>(java.lang.String,java.time.LocalDate)
+Author.addBook(Book)
+Author.book_count()
+Author.getBirth()
+Author.getBooks()
+Author.getName()
+Author.has_books()
+Author.setBirth(java.time.LocalDate)
+Author.setName(java.lang.String)
+Book.<init>(java.lang.String,int,int,float,java.time.LocalDate,Genre,java.util.List,java.util.List)
+Book.<init>(java.lang.String,int,int,float,java.time.LocalDate,Genre)
+Book.addAuthor(Author)
+Book.addLibrary(Library)
+Book.decrease_stock(int)
+Book.getAuthors()
+Book.getGenre()
+Book.getLibrary()
+Book.getPages()
+Book.getPrice()
+Book.getRelease()
+Book.getStock()
+Book.getTitle()
+Book.increase_stock(int)
+Book.is_available()
+Book.setGenre(Genre)
+Book.setPages(int)
+Book.setPrice(float)
+Book.setRelease(java.time.LocalDate)
+Book.setStock(int)
+Book.setTitle(java.lang.String)
+Genre:Fantasy
+Genre:Cookbooks
+Genre:History
+Genre:Horror
+Library.<init>(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List)
+Library.<init>(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+Library.addBook(Book)
+Library.book_count()
+Library.cheapest_book_by(Author)
+Library.getAddress()
+Library.getBooks()
+Library.getName()
+Library.getTelephone()
+Library.getWeb_page()
+Library.has_books()
+Library.setAddress(java.lang.String)
+Library.setName(java.lang.String)
+Library.setTelephone(java.lang.String)
+Library.setWeb_page(java.lang.String)
+Genre:Poetry
+Genre:Thriller
+Genre:Technology
+Genre:Romance
+Genre:Philosophy
+java.time.LocalDate.adjustInto(java.time.temporal.Temporal)
+java.time.LocalDate.atStartOfDay()
+java.time.LocalDate.atStartOfDay(java.time.ZoneId)
+java.time.LocalDate.atTime(java.time.LocalTime)
+java.time.LocalDate.atTime(java.time.OffsetTime)
+java.time.LocalDate.atTime(int,int)
+java.time.LocalDate.atTime(int,int,int)
+java.time.LocalDate.atTime(int,int,int,int)
+java.time.LocalDate.compareTo(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.equals(java.lang.Object)
+java.time.LocalDate.format(java.time.format.DateTimeFormatter)
+java.time.LocalDate.from(java.time.temporal.TemporalAccessor)
+java.time.LocalDate.get(java.time.temporal.TemporalField)
+java.time.LocalDate.getChronology()
+java.time.LocalDate.getDayOfMonth()
+java.time.LocalDate.getDayOfWeek()
+java.time.LocalDate.getDayOfYear()
+java.time.LocalDate.getEra()
+java.time.LocalDate.getLong(java.time.temporal.TemporalField)
+java.time.LocalDate.getMonth()
+java.time.LocalDate.getMonthValue()
+java.time.LocalDate.getYear()
+java.time.LocalDate.isAfter(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.isBefore(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.isEqual(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.isLeapYear()
+java.time.LocalDate.isSupported(java.time.temporal.TemporalField)
+java.time.LocalDate.isSupported(java.time.temporal.TemporalUnit)
+java.time.LocalDate.lengthOfMonth()
+java.time.LocalDate.lengthOfYear()
+java.time.LocalDate.minus(java.time.temporal.TemporalAmount)
+java.time.LocalDate.minus(long,java.time.temporal.TemporalUnit)
+java.time.LocalDate.minusDays(long)
+java.time.LocalDate.minusMonths(long)
+java.time.LocalDate.minusWeeks(long)
+java.time.LocalDate.minusYears(long)
+java.time.LocalDate.now()
+java.time.LocalDate.now(java.time.Clock)
+java.time.LocalDate.now(java.time.ZoneId)
+java.time.LocalDate.of(int,int,int)
+java.time.LocalDate.of(int,java.time.Month,int)
+java.time.LocalDate.ofEpochDay(long)
+java.time.LocalDate.ofYearDay(int,int)
+java.time.LocalDate.parse(java.lang.CharSequence)
+java.time.LocalDate.parse(java.lang.CharSequence,java.time.format.DateTimeFormatter)
+java.time.LocalDate.plus(java.time.temporal.TemporalAmount)
+java.time.LocalDate.plus(long,java.time.temporal.TemporalUnit)
+java.time.LocalDate.plusDays(long)
+java.time.LocalDate.plusMonths(long)
+java.time.LocalDate.plusWeeks(long)
+java.time.LocalDate.plusYears(long)
+java.time.LocalDate.query(java.time.temporal.TemporalQuery)
+java.time.LocalDate.range(java.time.temporal.TemporalField)
+java.time.LocalDate.toEpochDay()
+java.time.LocalDate.toString()
+java.time.LocalDate.until(java.time.chrono.ChronoLocalDate)
+java.time.LocalDate.until(java.time.temporal.Temporal,java.time.temporal.TemporalUnit)
+java.time.LocalDate.with(java.time.temporal.TemporalAdjuster)
+java.time.LocalDate.with(java.time.temporal.TemporalField,long)
+java.time.LocalDate.withDayOfMonth(int)
+java.time.LocalDate.withDayOfYear(int)
+java.time.LocalDate.withMonth(int)
+java.time.LocalDate.withYear(int)
+java.time.LocalDate.<get>(MAX)
+java.time.LocalDate.<get>(MIN)
+Serializing objects to folder: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/library_with_ocl/serializedObjects
+Explorer = randoop.generation.ForwardGeneratorBEAllSeq@2aae9190
+GENERATION PHASE. USING BUILDERS:
+Author.<init>(java.lang.String,java.time.LocalDate)
+Author.addBook(Book)
+Book.<init>(java.lang.String,int,int,float,java.time.LocalDate,Genre)
+Book.addAuthor(Author)
+Book.addLibrary(Library)
+Library.<init>(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+Library.addBook(Book)
+Genre:Poetry
+Genre:Thriller
+java.time.LocalDate.of(int,int,int)
+
+Progress update: test inputs generated=0, failing inputs=0      (Thu Dec 10 09:55:53 ART 2026)
+>>> Iteration: 1, Gen: 11, Exec: 11, Build: 5, Excep: 6
+
+>>> Iteration: 2, Gen: 598, Exec: 598, Build: 34, Excep: 48
+
+Progress update: test inputs generated=176533, failing inputs=0      (Thu Dec 10 09:55:58 ART 2026)
+Progress update: test inputs generated=400502, failing inputs=0      (Thu Dec 10 09:56:03 ART 2026)
+Progress update: test inputs generated=618314, failing inputs=0      (Thu Dec 10 09:56:08 ART 2026)
+>>> Iteration: 3, Gen: 793751, Exec: 793751, Build: 192, Excep: 162
+
+Progress update: test inputs generated=861082, failing inputs=0      (Thu Dec 10 09:56:13 ART 2026)
+Progress update: test inputs generated=1096122, failing inputs=0      (Thu Dec 10 09:56:18 ART 2026)
+Progress update: test inputs generated=1315502, failing inputs=0      (Thu Dec 10 09:56:23 ART 2026)
+Progress update: test inputs generated=1536572, failing inputs=0      (Thu Dec 10 09:56:28 ART 2026)
+Progress update: test inputs generated=1755792, failing inputs=0      (Thu Dec 10 09:56:33 ART 2026)
+Progress update: test inputs generated=1973970, failing inputs=0      (Thu Dec 10 09:56:38 ART 2026)
+Progress update: test inputs generated=2192860, failing inputs=0      (Thu Dec 10 09:56:43 ART 2026)
+Progress update: test inputs generated=2409862, failing inputs=0      (Thu Dec 10 09:56:48 ART 2026)
+Progress update: test inputs generated=2627058, failing inputs=0      (Thu Dec 10 09:56:53 ART 2026)
+Progress update: test inputs generated=2842830, failing inputs=0      (Thu Dec 10 09:56:58 ART 2026)
+Progress update: test inputs generated=3058204, failing inputs=0      (Thu Dec 10 09:57:03 ART 2026)
+Progress update: test inputs generated=3276642, failing inputs=0      (Thu Dec 10 09:57:08 ART 2026)
+>>> Iteration: 4, Gen: 2595026, Exec: 2513106, Build: 0, Excep: 384
+
+Number of sequences explored: 3389386
+
+Number of builder sequences: 231
+
+
+Bounded exhaustive generation time: 76598ms
+
+Progress update: test inputs generated=3389386, failing inputs=0      (Thu Dec 10 09:57:09 ART 2026)
+Normal method executions:15969208
+Exceptional method executions:600
+
+Average method execution time (normal termination):      3,99e-05
+Average method execution time (exceptional termination): 0,103
+
+No error-revealing tests to output
+
+Regression test output:
+Regression test count: 231
+Writing JUnit tests...
+
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/library_with_ocl/junit/RegressionTest0.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/library_with_ocl/junit/RegressionTest.java

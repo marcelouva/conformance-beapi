@@ -1,0 +1,340 @@
+OCL CONFORMANCE REPORT (B-OCL)
+
+Project:      /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/library_with_ocl/library_with_ocl.json
+Domain model: Library_with_OCL (class diagram 'Library with OCL')
+Checked:      227 instances (one object diagram per BEAPI instance)
+Invariants:   7
+
+What the results mean:
+  PASS           the invariant is true in the instance.
+  VIOLATED       the invariant is false in the instance.
+  NOT EVALUATED  B-OCL could not evaluate the invariant, so the result is unknown.
+                 It is not counted as a violation.
+  NO OBJECTS     the instance has no object of the context class,
+                 so the invariant is true.
+
+=== SUMMARY ===
+
+Invariant              PASS  VIOLATED  NOT EVALUATED  NO OBJECTS
+---------------------  ----  --------  -------------  ----------
+author_named             33         0            145          49
+book_has_title           80         0            145           2
+book_nonneg_price        40        40            145           2
+book_nonneg_stock        40        40            145           2
+book_positive_pages      40        40            145           2
+library_has_books        32         1            145          49
+library_named            33         0            145          49
+
+Instances (all invariants together):
+  11 of 227 pass every invariant.
+  71 of 227 violate at least one invariant.
+  145 of 227 have no violation, but some invariant could not be evaluated.
+
+=== DETAILS BY INVARIANT ===
+
+[1] author_named
+    context Author inv author_named: self.name.size() > 0
+    Result:
+      PASS             33 instances: 1, 3, 5, 7, 9, 11, 13, 15, 17, 35, 37, 39, 41, 43, 45, 47, 49, 99-106, 115-122
+      NOT EVALUATED   145 instances: 2, 4, 6, 8, 10, 12, 14, 16, 18-34, 36, 38, 40, 42, 44, 46, 48, 50-66, 75-82, 91-98, 107-114, 123-162, 171-178, 187-194, 204-211, 220-227
+      NO OBJECTS       49 instances: 67-74, 83-90, 163-170, 179-186, 195-203, 212-219
+
+    Why it could not be evaluated (instances 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 131-138, 147-154):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Author_1' (class 'Author'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Why it could not be evaluated (instances 19, 21, 23, 25, 27, 29, 31, 33, 51, 53, 55, 57, 59, 61, 63, 65, 75-82, 91-98, 107-114, 123-130, 139-146, 155-162, 171-178, 187-194, 204-211, 220-227):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Book_1' (class 'Book'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+[2] book_has_title
+    context Book inv book_has_title: self.title.size() > 0
+    Result:
+      PASS             80 instances: 3, 5, 7, 9, 11, 13, 15, 17, 35, 37, 39, 41, 43, 45, 47, 49, 67-74, 83-90, 99-106, 115-122, 163-170, 179-186, 196-203, 212-219
+      NOT EVALUATED   145 instances: 2, 4, 6, 8, 10, 12, 14, 16, 18-34, 36, 38, 40, 42, 44, 46, 48, 50-66, 75-82, 91-98, 107-114, 123-162, 171-178, 187-194, 204-211, 220-227
+      NO OBJECTS        2 instances: 1, 195
+
+    Why it could not be evaluated (instances 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 131-138, 147-154):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Author_1' (class 'Author'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Why it could not be evaluated (instances 19, 21, 23, 25, 27, 29, 31, 33, 51, 53, 55, 57, 59, 61, 63, 65, 75-82, 91-98, 107-114, 123-130, 139-146, 155-162, 171-178, 187-194, 204-211, 220-227):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Book_1' (class 'Book'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+[3] book_nonneg_price
+    context Book inv book_nonneg_price: self.price >= 0
+    Result:
+      PASS             40 instances: 3, 5, 7, 9, 35, 37, 39, 41, 67-70, 83-86, 99-102, 115-118, 163-166, 179-182, 196-199, 212-215
+      VIOLATED         40 instances: 11, 13, 15, 17, 43, 45, 47, 49, 71-74, 87-90, 103-106, 119-122, 167-170, 183-186, 200-203, 216-219
+      NOT EVALUATED   145 instances: 2, 4, 6, 8, 10, 12, 14, 16, 18-34, 36, 38, 40, 42, 44, 46, 48, 50-66, 75-82, 91-98, 107-114, 123-162, 171-178, 187-194, 204-211, 220-227
+      NO OBJECTS        2 instances: 1, 195
+
+    Why it could not be evaluated (instances 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 131-138, 147-154):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Author_1' (class 'Author'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Why it could not be evaluated (instances 19, 21, 23, 25, 27, 29, 31, 33, 51, 53, 55, 57, 59, 61, 63, 65, 75-82, 91-98, 107-114, 123-130, 139-146, 155-162, 171-178, 187-194, 204-211, 220-227):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Book_1' (class 'Book'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Objects that violate it (instances with the same objects are shown together):
+
+      Instances 11, 71, 200 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 11):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 13, 72, 201 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 13):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 15, 73, 202 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 15):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 17, 74, 203 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 17):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 43, 87, 216 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 43):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 45, 88, 217 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 45):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 47, 89, 218 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 47):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 49, 90, 219 (3 instances):
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 49):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instance 103:
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+        Linked objects (instance 103):
+            Author_1(birth=0001-01-01, name="Messi", books=[])
+
+      Instance 104:
+        Book_1   (B-OCL evaluated: -1.0 >= 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+        Linked objects (instance 104):
+            Author_1(birth=0001-01-01, name="Messi", books=[])
+
+      ... and 14 more groups (14 instances). Use --conformance-groups 0 to see all of them.
+
+[4] book_nonneg_stock
+    context Book inv book_nonneg_stock: self.stock >= 0
+    Result:
+      PASS             40 instances: 3, 5, 11, 13, 35, 37, 43, 45, 67-68, 71-72, 83-84, 87-88, 99-100, 103-104, 115-116, 119-120, 163-164, 167-168, 179-180, 183-184, 196-197, 200-201, 212-213, 216-217
+      VIOLATED         40 instances: 7, 9, 15, 17, 39, 41, 47, 49, 69-70, 73-74, 85-86, 89-90, 101-102, 105-106, 117-118, 121-122, 165-166, 169-170, 181-182, 185-186, 198-199, 202-203, 214-215, 218-219
+      NOT EVALUATED   145 instances: 2, 4, 6, 8, 10, 12, 14, 16, 18-34, 36, 38, 40, 42, 44, 46, 48, 50-66, 75-82, 91-98, 107-114, 123-162, 171-178, 187-194, 204-211, 220-227
+      NO OBJECTS        2 instances: 1, 195
+
+    Why it could not be evaluated (instances 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 131-138, 147-154):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Author_1' (class 'Author'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Why it could not be evaluated (instances 19, 21, 23, 25, 27, 29, 31, 33, 51, 53, 55, 57, 59, 61, 63, 65, 75-82, 91-98, 107-114, 123-130, 139-146, 155-162, 171-178, 187-194, 204-211, 220-227):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Book_1' (class 'Book'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Objects that violate it (instances with the same objects are shown together):
+
+      Instances 7, 69, 198 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 7):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 9, 70, 199 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 9):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 15, 73, 202 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 15):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 17, 74, 203 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 17):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 39, 85, 214 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 39):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 41, 86, 215 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 41):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 47, 89, 218 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 47):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 49, 90, 219 (3 instances):
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 49):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instance 101:
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+        Linked objects (instance 101):
+            Author_1(birth=0001-01-01, name="Messi", books=[])
+
+      Instance 102:
+        Book_1   (B-OCL evaluated: -1 >= 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+        Linked objects (instance 102):
+            Author_1(birth=0001-01-01, name="Messi", books=[])
+
+      ... and 14 more groups (14 instances). Use --conformance-groups 0 to see all of them.
+
+[5] book_positive_pages
+    context Book inv book_positive_pages: self.pages > 0
+    Result:
+      PASS             40 instances: 3, 7, 11, 15, 35, 39, 43, 47, 67, 69, 71, 73, 83, 85, 87, 89, 99, 101, 103, 105, 115, 117, 119, 121, 163, 165, 167, 169, 179, 181, 183, 185, 196, 198, 200, 202, 212, 214, 216, 218
+      VIOLATED         40 instances: 5, 9, 13, 17, 37, 41, 45, 49, 68, 70, 72, 74, 84, 86, 88, 90, 100, 102, 104, 106, 116, 118, 120, 122, 164, 166, 168, 170, 180, 182, 184, 186, 197, 199, 201, 203, 213, 215, 217, 219
+      NOT EVALUATED   145 instances: 2, 4, 6, 8, 10, 12, 14, 16, 18-34, 36, 38, 40, 42, 44, 46, 48, 50-66, 75-82, 91-98, 107-114, 123-162, 171-178, 187-194, 204-211, 220-227
+      NO OBJECTS        2 instances: 1, 195
+
+    Why it could not be evaluated (instances 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 131-138, 147-154):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Author_1' (class 'Author'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Why it could not be evaluated (instances 19, 21, 23, 25, 27, 29, 31, 33, 51, 53, 55, 57, 59, 61, 63, 65, 75-82, 91-98, 107-114, 123-130, 139-146, 155-162, 171-178, 187-194, 204-211, 220-227):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Book_1' (class 'Book'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Objects that violate it (instances with the same objects are shown together):
+
+      Instances 5, 68, 197 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 5):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 9, 70, 199 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 9):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 13, 72, 201 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 13):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 17, 74, 203 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 17):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 37, 84, 213 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 37):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 41, 86, 215 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 41):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 45, 88, 217 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+        Linked objects (instance 45):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instances 49, 90, 219 (3 instances):
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+        Linked objects (instance 49):
+            Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+
+      Instance 100:
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+        Linked objects (instance 100):
+            Author_1(birth=0001-01-01, name="Messi", books=[])
+
+      Instance 102:
+        Book_1   (B-OCL evaluated: -1 > 0)
+            Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+        Linked objects (instance 102):
+            Author_1(birth=0001-01-01, name="Messi", books=[])
+
+      ... and 14 more groups (14 instances). Use --conformance-groups 0 to see all of them.
+
+[6] library_has_books
+    context Library inv library_has_books: self.books->size() > 0
+    Result:
+      PASS             32 instances: 163-170, 179-186, 196-203, 212-219
+      VIOLATED          1 instances: 195
+      NOT EVALUATED   145 instances: 2, 4, 6, 8, 10, 12, 14, 16, 18-34, 36, 38, 40, 42, 44, 46, 48, 50-66, 75-82, 91-98, 107-114, 123-162, 171-178, 187-194, 204-211, 220-227
+      NO OBJECTS       49 instances: 1, 3, 5, 7, 9, 11, 13, 15, 17, 35, 37, 39, 41, 43, 45, 47, 49, 67-74, 83-90, 99-106, 115-122
+
+    Why it could not be evaluated (instances 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 131-138, 147-154):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Author_1' (class 'Author'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Why it could not be evaluated (instances 19, 21, 23, 25, 27, 29, 31, 33, 51, 53, 55, 57, 59, 61, 63, 65, 75-82, 91-98, 107-114, 123-130, 139-146, 155-162, 171-178, 187-194, 204-211, 220-227):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Book_1' (class 'Book'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Objects that violate it (instances with the same objects are shown together):
+
+      Instance 195:
+        Library_1   (B-OCL evaluated: 0 > 0)
+            Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+[7] library_named
+    context Library inv library_named: self.name.size() > 0
+    Result:
+      PASS             33 instances: 163-170, 179-186, 195-203, 212-219
+      NOT EVALUATED   145 instances: 2, 4, 6, 8, 10, 12, 14, 16, 18-34, 36, 38, 40, 42, 44, 46, 48, 50-66, 75-82, 91-98, 107-114, 123-162, 171-178, 187-194, 204-211, 220-227
+      NO OBJECTS       49 instances: 1, 3, 5, 7, 9, 11, 13, 15, 17, 35, 37, 39, 41, 43, 45, 47, 49, 67-74, 83-90, 99-106, 115-122
+
+    Why it could not be evaluated (instances 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 131-138, 147-154):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Author_1' (class 'Author'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.
+
+    Why it could not be evaluated (instances 19, 21, 23, 25, 27, 29, 31, 33, 51, 53, 55, 57, 59, 61, 63, 65, 75-82, 91-98, 107-114, 123-130, 139-146, 155-162, 171-178, 187-194, 204-211, 220-227):
+      BESSER could not convert this instance into a B-UML object model.
+      BESSER message: Object 'Book_1' (class 'Book'): Invalid value type: expected a value of type 'date', but received a value of type 'str' with value '-0001-01-01'.

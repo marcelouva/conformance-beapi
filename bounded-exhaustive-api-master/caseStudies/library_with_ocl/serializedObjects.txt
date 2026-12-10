@@ -1,0 +1,885 @@
+# Objetos de serializedObjects/ (Author.ser, Book.ser, Library.ser)  (modelo Library_with_OCL)
+# Notación: Clase_n(atributo=valor, ..., rol=Objeto | rol=[Objetos])
+#   Clase_n numera los objetos dentro de cada instancia; null = sin valor; [] = sin enlaces.
+#   ? = la clase no está en la función de abstracción; !error = el getter falló.
+
+# ===== Author.ser =====
+
+## Instancia 1  (Author.ser #1, raíz Author_1, 1 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 2  (Author.ser #2, raíz Author_1, 1 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 3  (Author.ser #3, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 4  (Author.ser #4, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 5  (Author.ser #5, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 6  (Author.ser #6, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 7  (Author.ser #7, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 8  (Author.ser #8, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 9  (Author.ser #9, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 10  (Author.ser #10, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 11  (Author.ser #11, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 12  (Author.ser #12, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 13  (Author.ser #13, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 14  (Author.ser #14, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 15  (Author.ser #15, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 16  (Author.ser #16, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 17  (Author.ser #17, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 18  (Author.ser #18, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 19  (Author.ser #19, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 20  (Author.ser #20, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 21  (Author.ser #21, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 22  (Author.ser #22, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 23  (Author.ser #23, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 24  (Author.ser #24, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 25  (Author.ser #25, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 26  (Author.ser #26, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 27  (Author.ser #27, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 28  (Author.ser #28, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 29  (Author.ser #29, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 30  (Author.ser #30, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 31  (Author.ser #31, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 32  (Author.ser #32, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 33  (Author.ser #33, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 34  (Author.ser #34, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 35  (Author.ser #35, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 36  (Author.ser #36, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 37  (Author.ser #37, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 38  (Author.ser #38, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 39  (Author.ser #39, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 40  (Author.ser #40, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 41  (Author.ser #41, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 42  (Author.ser #42, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 43  (Author.ser #43, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 44  (Author.ser #44, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 45  (Author.ser #45, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 46  (Author.ser #46, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 47  (Author.ser #47, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 48  (Author.ser #48, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 49  (Author.ser #49, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 50  (Author.ser #50, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 51  (Author.ser #51, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 52  (Author.ser #52, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 53  (Author.ser #53, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 54  (Author.ser #54, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 55  (Author.ser #55, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 56  (Author.ser #56, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 57  (Author.ser #57, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 58  (Author.ser #58, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 59  (Author.ser #59, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 60  (Author.ser #60, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 61  (Author.ser #61, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 62  (Author.ser #62, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 63  (Author.ser #63, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 64  (Author.ser #64, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 65  (Author.ser #65, raíz Author_1, 2 objetos)
+Author_1(birth=0001-01-01, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 66  (Author.ser #66, raíz Author_1, 2 objetos)
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+# ===== Book.ser =====
+
+## Instancia 67  (Book.ser #1, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 68  (Book.ser #2, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 69  (Book.ser #3, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 70  (Book.ser #4, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 71  (Book.ser #5, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 72  (Book.ser #6, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 73  (Book.ser #7, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 74  (Book.ser #8, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 75  (Book.ser #9, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 76  (Book.ser #10, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 77  (Book.ser #11, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 78  (Book.ser #12, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 79  (Book.ser #13, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 80  (Book.ser #14, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 81  (Book.ser #15, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 82  (Book.ser #16, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 83  (Book.ser #17, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 84  (Book.ser #18, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 85  (Book.ser #19, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 86  (Book.ser #20, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 87  (Book.ser #21, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 88  (Book.ser #22, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 89  (Book.ser #23, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 90  (Book.ser #24, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 91  (Book.ser #25, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 92  (Book.ser #26, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 93  (Book.ser #27, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 94  (Book.ser #28, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 95  (Book.ser #29, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 96  (Book.ser #30, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 97  (Book.ser #31, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 98  (Book.ser #32, raíz Book_1, 1 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 99  (Book.ser #33, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 100  (Book.ser #34, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 101  (Book.ser #35, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 102  (Book.ser #36, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 103  (Book.ser #37, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 104  (Book.ser #38, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 105  (Book.ser #39, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 106  (Book.ser #40, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 107  (Book.ser #41, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 108  (Book.ser #42, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 109  (Book.ser #43, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 110  (Book.ser #44, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 111  (Book.ser #45, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 112  (Book.ser #46, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 113  (Book.ser #47, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 114  (Book.ser #48, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 115  (Book.ser #49, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 116  (Book.ser #50, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 117  (Book.ser #51, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 118  (Book.ser #52, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 119  (Book.ser #53, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 120  (Book.ser #54, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 121  (Book.ser #55, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 122  (Book.ser #56, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 123  (Book.ser #57, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 124  (Book.ser #58, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 125  (Book.ser #59, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 126  (Book.ser #60, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 127  (Book.ser #61, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 128  (Book.ser #62, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 129  (Book.ser #63, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 130  (Book.ser #64, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=0001-01-01, name="Messi", books=[])
+
+## Instancia 131  (Book.ser #65, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 132  (Book.ser #66, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 133  (Book.ser #67, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 134  (Book.ser #68, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 135  (Book.ser #69, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 136  (Book.ser #70, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 137  (Book.ser #71, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 138  (Book.ser #72, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 139  (Book.ser #73, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 140  (Book.ser #74, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 141  (Book.ser #75, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 142  (Book.ser #76, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 143  (Book.ser #77, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 144  (Book.ser #78, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 145  (Book.ser #79, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 146  (Book.ser #80, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 147  (Book.ser #81, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 148  (Book.ser #82, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 149  (Book.ser #83, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 150  (Book.ser #84, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 151  (Book.ser #85, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 152  (Book.ser #86, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 153  (Book.ser #87, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 154  (Book.ser #88, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 155  (Book.ser #89, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 156  (Book.ser #90, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 157  (Book.ser #91, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 158  (Book.ser #92, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 159  (Book.ser #93, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 160  (Book.ser #94, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 161  (Book.ser #95, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 162  (Book.ser #96, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[Author_1], library=[])
+Author_1(birth=<java.time.LocalDate: -0001-01-01>, name="Messi", books=[])
+
+## Instancia 163  (Book.ser #97, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 164  (Book.ser #98, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 165  (Book.ser #99, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 166  (Book.ser #100, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 167  (Book.ser #101, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 168  (Book.ser #102, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 169  (Book.ser #103, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 170  (Book.ser #104, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 171  (Book.ser #105, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 172  (Book.ser #106, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 173  (Book.ser #107, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 174  (Book.ser #108, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 175  (Book.ser #109, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 176  (Book.ser #110, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 177  (Book.ser #111, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 178  (Book.ser #112, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 179  (Book.ser #113, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 180  (Book.ser #114, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 181  (Book.ser #115, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 182  (Book.ser #116, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 183  (Book.ser #117, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 184  (Book.ser #118, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 185  (Book.ser #119, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 186  (Book.ser #120, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 187  (Book.ser #121, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 188  (Book.ser #122, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 189  (Book.ser #123, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 190  (Book.ser #124, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 191  (Book.ser #125, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 192  (Book.ser #126, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 193  (Book.ser #127, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 194  (Book.ser #128, raíz Book_1, 2 objetos)
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[Library_1])
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+# ===== Library.ser =====
+
+## Instancia 195  (Library.ser #1, raíz Library_1, 1 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[])
+
+## Instancia 196  (Library.ser #2, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 197  (Library.ser #3, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 198  (Library.ser #4, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 199  (Library.ser #5, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 200  (Library.ser #6, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 201  (Library.ser #7, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 202  (Library.ser #8, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 203  (Library.ser #9, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 204  (Library.ser #10, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 205  (Library.ser #11, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 206  (Library.ser #12, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 207  (Library.ser #13, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 208  (Library.ser #14, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 209  (Library.ser #15, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 210  (Library.ser #16, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 211  (Library.ser #17, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Poetry, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 212  (Library.ser #18, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 213  (Library.ser #19, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 214  (Library.ser #20, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 215  (Library.ser #21, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 216  (Library.ser #22, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 217  (Library.ser #23, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 218  (Library.ser #24, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 219  (Library.ser #25, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=0001-01-01, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 220  (Library.ser #26, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 221  (Library.ser #27, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 222  (Library.ser #28, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 223  (Library.ser #29, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 224  (Library.ser #30, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 225  (Library.ser #31, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=1, title="Messi", authors=[], library=[])
+
+## Instancia 226  (Library.ser #32, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+## Instancia 227  (Library.ser #33, raíz Library_1, 2 objetos)
+Library_1(address="Messi", name="Messi", telephone="Messi", web_page="Messi", books=[Book_1])
+Book_1(genre=Genre.Thriller, pages=-1, price=-1.0, release=<java.time.LocalDate: -0001-01-01>, stock=-1, title="Messi", authors=[], library=[])
+
+# Total: 227 instancias; objetos por clase: Author=130, Book=224, Library=65

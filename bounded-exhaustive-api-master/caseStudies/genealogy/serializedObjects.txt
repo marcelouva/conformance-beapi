@@ -1,4 +1,4 @@
-# Objetos de serializedObjects/ (Adam.ser, Eve.ser, Family.ser, Man.ser, Person.ser, Woman.ser)  (modelo Class_Diagram)
+# Objetos de serializedObjects/ (Adam.ser, Eve.ser, Man.ser, Person.ser, Woman.ser)  (modelo Class_Diagram)
 # Notación: Clase_n(atributo=valor, ..., rol=Objeto | rol=[Objetos])
 #   Clase_n numera los objetos dentro de cada instancia; null = sin valor; [] = sin enlaces.
 #   ? = la clase no está en la función de abstracción; !error = el getter falló.

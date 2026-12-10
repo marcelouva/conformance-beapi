@@ -1,0 +1,25 @@
+# constructores (sin las listas: las asociaciones se arman con los add*)
+Author.<init>\(java.lang.String,java.time.LocalDate\)
+Book.<init>\(java.lang.String,int,int,float,java.time.LocalDate,Genre\)
+Library.<init>\(java.lang.String,java.lang.String,java.lang.String,java.lang.String\)
+java.time.LocalDate.of\(int,int,int\)
+# Variantes con listas: requieren construir java.util.List, que no es clase bajo prueba
+# Author.<init>\(java.lang.String,java.time.LocalDate,java.util.List\)
+# Book.<init>\(java.lang.String,int,int,float,java.time.LocalDate,Genre,java.util.List,java.util.List\)
+# Library.<init>\(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List\)
+# links (cada add agrega un solo extremo de la asociacion)
+Author.addBook\(Book\)
+Book.addAuthor\(Author\)
+Book.addLibrary\(Library\)
+Library.addBook\(Book\)
+# constantes de enum (subconjunto: las invariantes OCL no restringen genre)
+Genre:Poetry
+Genre:Thriller
+# Genre:History
+# Genre:Technology
+# Genre:Romance
+# Genre:Horror
+# Genre:Adventure
+# Genre:Philosophy
+# Genre:Cookbooks
+# Genre:Fantasy

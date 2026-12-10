@@ -1,0 +1,34 @@
+# Función de abstracción del modelo Library_with_OCL  (besser-abstraction-simple/1.0)
+#   atributo     tipo       getter
+#   rol          tipo[mult] getter       opposite: rol del otro extremo  (asociación)
+
+Enumeration Genre
+    literals: Adventure, Cookbooks, Fantasy, History, Horror, Philosophy, Poetry, Romance, Technology, Thriller
+
+Class Author
+    getters:
+        birth  date  getBirth
+        name   str   getName
+    associations:
+        books  Book[0..*]  getBooks  opposite: authors   (books_1)
+
+Class Book
+    getters:
+        genre    Genre  getGenre
+        pages    int    getPages
+        price    float  getPrice
+        release  date   getRelease
+        stock    int    getStock
+        title    str    getTitle
+    associations:
+        authors  Author[1..*]   getAuthors  opposite: books   (books_1)
+        library  Library[1..*]  getLibrary  opposite: books   (books)
+
+Class Library
+    getters:
+        address    str  getAddress
+        name       str  getName
+        telephone  str  getTelephone
+        web_page   str  getWeb_page
+    associations:
+        books  Book[0..*]  getBooks  opposite: library   (books)

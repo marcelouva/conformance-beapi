@@ -15,7 +15,7 @@ import os
 import re
 import sys
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable, List, Optional
 
 from .abstraction import Abstraction, load_abstraction
@@ -59,6 +59,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 def run(options: Options):
     abstraction = load_abstraction(options.abstraction)
+    if options.from_folder:
+        options = replace(options, ser_files=model_class_files(options.ser_files, abstraction))
     checker = None
     if options.conformance:
         from .conformance import ConformanceChecker      # sólo con --conformance se necesita BESSER
@@ -137,6 +139,23 @@ def ser_files(path: str) -> List[str]:
     if not files:
         raise SerDumpError(f"no hay archivos .ser en {path}")
     return files
+
+
+def model_class_files(files: List[str], abstraction: Abstraction) -> List[str]:
+    """De una carpeta de BEAPI, sólo los <Clase>.ser de clases de la función de abstracción.
+
+    BEAPI escribe un .ser por cada clase de prueba, y algunas se agregan sólo para construir valores
+    (enumeraciones como Genre, java.time.LocalDate): sus objetos raíz son valores, no instancias del
+    modelo, y se omiten."""
+    kept, skipped = [], []
+    for path in files:
+        name = os.path.splitext(os.path.basename(path))[0].rsplit(".", 1)[-1]
+        (kept if name in abstraction.classes else skipped).append(os.path.basename(path))
+    if skipped:
+        print(f"se omiten {', '.join(skipped)}: no son clases de la función de abstracción", file=sys.stderr)
+    if not kept:
+        raise SerDumpError("ningún .ser corresponde a una clase de la función de abstracción")
+    return [p for p in files if os.path.basename(p) not in skipped]
 
 
 def parse_selection(spec: Optional[str]) -> Optional[List[int]]:

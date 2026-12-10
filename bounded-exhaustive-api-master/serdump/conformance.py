@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple
 
-from .bocl import Bocl
+from .bocl import Bocl, is_kind_of
 from .buml_editor import InstanceDiagram
 from .graph import ObjectGraph, ReadError
 from .text_output import TextFormatter
@@ -75,7 +75,18 @@ class ConformanceChecker:
         results = [InvariantResult(c) for c in constraints]
         totals = {PASS: 0, VIOLATED: 0, NOT_EVALUATED: 0}
         for item in instances:
-            om = self.bocl.object_model(class_diagram, item.diagram, domain)
+            try:
+                om = self.bocl.object_model(class_diagram, item.diagram, domain)
+            except Exception as e:
+                # BESSER no puede representar la instancia (p.ej. una fecha de año <= 0, que Java admite y
+                # el tipo date de Python no): ningún invariante se puede evaluar en ella.
+                reason = ("BESSER could not convert this instance into a B-UML object model.",
+                          f"BESSER message: {getattr(e, 'message', None) or e}")
+                for r in results:
+                    r.instances[NOT_EVALUATED].append(item.index)
+                    r.errors.setdefault(reason, []).append(item.index)
+                totals[NOT_EVALUATED] += 1
+                continue
             outcomes = [self._check_one(r, item, domain, om) for r in results]
             if VIOLATED in outcomes:
                 totals[VIOLATED] += 1
@@ -112,7 +123,7 @@ class ConformanceChecker:
         """Objetos de la clase de contexto, en el orden del grafo (om.objects es un set: su orden depende
         de la memoria y cambiaría el informe de una corrida a otra)."""
         order = {oid: i for i, oid in enumerate(graph.objects)}
-        return sorted((o for o in om.objects if o.classifier.name == class_name),
+        return sorted((o for o in om.objects if is_kind_of(o.classifier, class_name)),
                       key=lambda o: order.get(object_name(o), len(order)))
 
     def violation_detail(self, graph: ObjectGraph, ast, om, context_name, context_objects):

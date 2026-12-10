@@ -1,0 +1,8 @@
+# clases de prueba de BEAPI (una por línea; '#' comenta)
+Author
+Book
+Library
+# Genre: sin ella BEAPI no tiene las constantes Genre:Poetry, ...
+Genre
+# LocalDate: sin ella no existe el builder LocalDate.of y no se construyen Author ni Book
+java.time.LocalDate

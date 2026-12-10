@@ -37,7 +37,7 @@ class Bocl:
         self._BOCLLexer, self._BOCLParser, self._BOCLVisitorImpl = BOCLLexer, BOCLParser, BOCLVisitorImpl
         self._BOCLErrorListener, self._BOCLSyntaxError = BOCLErrorListener, BOCLSyntaxError
         self._process_class_diagram, self._process_object_diagram = process_class_diagram, process_object_diagram
-        self._Link, self._LinkEnd, self._Evaluator = Link, LinkEnd, Evaluator
+        self._Link, self._LinkEnd, self._Evaluator = Link, LinkEnd, _kind_of_evaluator(Evaluator)
 
     # ------------------------------------------------------------------------------ modelos
     def domain_model(self, class_diagram: dict):
@@ -60,17 +60,19 @@ class Bocl:
         objects_only = dict(model, referenceDiagramData=class_diagram["model"],
                             relationships={k: r for k, r in model["relationships"].items() if not is_link(r)})
         om = self._process_object_diagram(dict(diagram, model=objects_only), domain)
-        objects = {o.name: o for o in om.objects}
+        # name_ y no name: si la clase tiene un atributo 'name' (Author, Library), Object.name devuelve su valor
+        objects = {(getattr(o, "name_", None) or o.name): o for o in om.objects}
         element_name = {k: e["name"] for k, e in model["elements"].items()}
         class_relationships = class_diagram["model"]["relationships"]
         class_name = {k: e.get("name") for k, e in class_diagram["model"]["elements"].items()}
         for r in filter(is_link, model["relationships"].values()):
             rel = class_relationships[r["associationId"]]
-            association = next(a for a in domain.associations if a.name == rel.get("name"))
+            sides = {side: (rel[side].get("role") or class_name[rel[side]["element"]].lower(),
+                            class_name[rel[side]["element"]]) for side in ("source", "target")}
+            association = find_association(domain, rel.get("name"), sides.values())
             ends = {e.name: e for e in association.ends}
             connections = []
-            for side in ("source", "target"):
-                role = rel[side].get("role") or class_name[rel[side]["element"]].lower()
+            for side, (role, _) in sides.items():
                 obj = objects[element_name[r[side]["element"]]]
                 connections.append(self._LinkEnd(name=f"{role}_end", association_end=ends[role], object=obj))
             self._Link(name=r.get("name") or association.name, association=association, connections=connections)
@@ -108,6 +110,49 @@ class Bocl:
 
     def is_syntax_error(self, exc: Exception) -> bool:
         return isinstance(exc, self._BOCLSyntaxError)
+
+
+def is_kind_of(classifier, class_name: str) -> bool:
+    """El objeto de esta clase es instancia de class_name (ella misma o una superclase), como en OCL."""
+    if classifier.name == class_name:
+        return True
+    parents = getattr(classifier, "all_parents", None)          # los tipos primitivos no tienen herencia
+    return parents is not None and any(p.name == class_name for p in parents())
+
+
+def _kind_of_evaluator(Evaluator):
+    """Evaluator de B-OCL que elige los objetos por 'es de la clase o de una subclase'.
+
+    B-OCL compara el nombre exacto de la clase al elegir los objetos de contexto, en allInstances() y
+    en los iteradores (closure, forAll, ...). Con herencia (Person <- Man <- Adam) un invariante de
+    Person no veía a ningún Man ni Woman."""
+    from bocl.evaluator import LoopExp
+
+    class KindOfEvaluator(Evaluator):
+        def get_valid_objects(self, context_name, objs):
+            return [o for o in objs.instances if is_kind_of(o.classifier, context_name)]
+
+        def update_logical_exp(self, tree, logical_exp, obj):
+            if isinstance(tree, LoopExp) and obj is not None and hasattr(obj, "classifier") \
+                    and obj.classifier.name != self.context_name and is_kind_of(obj.classifier, self.context_name):
+                self._handle_loop(tree, obj, logical_exp, tree.source)
+                return
+            super().update_logical_exp(tree, logical_exp, obj)
+
+    return KindOfEvaluator
+
+
+def find_association(domain, name: str, ends):
+    """La asociación de B-UML de una relación del diagrama de clases: la que tiene esos extremos (rol, clase).
+
+    No alcanza con el nombre: si dos relaciones se llaman igual (Library-Book y Author-Book, ambas
+    'books'), BESSER renombra la segunda ('books_1'). El nombre sólo desempata."""
+    wanted = set(ends)
+    candidates = [a for a in domain.associations if {(e.name, e.type.name) for e in a.ends} == wanted]
+    if not candidates:
+        raise SerDumpError(f"no hay en el modelo B-UML una asociación con los extremos "
+                           f"{', '.join(f'{r}: {c}' for r, c in sorted(wanted))}")
+    return next((a for a in candidates if a.name == name), candidates[0])
 
 
 def _make_besser_importable():
