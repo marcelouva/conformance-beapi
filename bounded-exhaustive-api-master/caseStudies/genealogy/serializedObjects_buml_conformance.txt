@@ -49,11 +49,8 @@ Instances (all invariants together):
       NO OBJECTS      301 instances: 74, 76-78, 80-82, 93-98, 101-106, 109-114, 122-130, 138-146, 148, 152, 154, 156, 162-164, 191-196, 207-212, 223-228, 244, 247-248, 251-252, 254, 257-258, 260, 284-292, 294-296, 302-304, 306-308, 310-312, 320-328, 375-392, 407-424, 439-456, 486-488, 491-496, 499-504, 506-508, 511-516, 518-520, 548-556, 563-571, 576-586, 589-594, 597-602, 623-634, 639-650, 655-666, 681-698, 708-716, 722-730
 
     Why it could not be evaluated (instances 1-73, 75, 79, 83-92, 99-100, 107-108, 115-121, 131-137, 147, 149-151, 153, 155, 157-161, 165-190, 197-206, 213-222, 229-243, 245-246, 249-250, 253, 255-256, 259, 261-283, 293, 297-301, 305, 309, 313-319, 329-374, 393-406, 425-438, 457-485, 489-490, 497-498, 505, 509-510, 517, 521-547, 557-562, 572-575, 587-588, 595-596, 603-622, 635-638, 651-654, 667-680, 699-707, 717-721):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      It uses OCL operations that B-OCL does not support: isEmpty().
-      Tip: write '->size() = 0' instead of '->isEmpty()'.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 0)
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 0)
 
 [2] adam_married_to_eve
     context Adam inv adam_married_to_eve: self.spouse.oclIsTypeOf(Eve) and self.spouse->size() = 1
@@ -132,11 +129,8 @@ Instances (all invariants together):
       NO OBJECTS      301 instances: 1-2, 4-6, 8-10, 12-14, 16-17, 26, 28-30, 32-34, 36-38, 40-42, 45-48, 54-58, 60-61, 63-64, 70-73, 147-150, 153-157, 159-161, 163-165, 167-169, 171-174, 177-180, 197, 199-201, 203-206, 209-213, 215-217, 219-222, 225-230, 235-242, 253-261, 263-264, 266-267, 273-277, 279-280, 282-283, 289-293, 295-297, 299-300, 305, 307-309, 311-313, 316-319, 325-329, 331-333, 336-339, 341-342, 353-360, 393, 395-397, 400-403, 405-406, 417-425, 427-429, 432-435, 437-438, 449-457, 459-460, 469-470, 473-478, 481-484, 505, 507-510, 513-517, 519-521, 523-524, 526-527, 533-536, 538-539, 557-559, 561-562, 568-572, 574-575, 581-584, 586, 588, 592, 594, 596, 601-602, 604, 606, 615-618, 636, 638, 647-650, 652, 654, 663-666, 668, 675-676, 679-680, 692, 695-696, 698, 700, 717-718, 720-721, 727-730
 
     Why it could not be evaluated (instances 3, 7, 11, 15, 18-25, 27, 31, 35, 39, 43-44, 49-53, 59, 62, 65-69, 74-146, 151-152, 158, 162, 166, 170, 175-176, 181-196, 198, 202, 207-208, 214, 218, 223-224, 231-234, 243-252, 262, 265, 268-272, 278, 281, 284-288, 294, 298, 301-304, 306, 310, 314-315, 320-324, 330, 334-335, 340, 343-352, 361-392, 394, 398-399, 404, 407-416, 426, 430-431, 436, 439-448, 458, 461-468, 471-472, 479-480, 485-504, 506, 511-512, 518, 522, 525, 528-532, 537, 540-556, 560, 563-567, 573, 576-580, 585, 587, 589-591, 593, 595, 597-600, 603, 605, 607-614, 619-635, 637, 639-646, 651, 653, 655-662, 667, 669-674, 677-678, 681-691, 693-694, 697, 699, 701-716, 719, 722-726):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      It uses OCL operations that B-OCL does not support: isEmpty().
-      Tip: write '->size() = 0' instead of '->isEmpty()'.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 0)
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 0)
 
 [4] eve_married_to_adam
     context Eve inv eve_married_to_adam: self.spouse.oclIsTypeOf(Adam) and self.spouse->size() = 1
@@ -225,34 +219,24 @@ Instances (all invariants together):
       NO OBJECTS      105 instances: 74, 76, 78, 80, 82, 93, 95-96, 98, 109, 111-112, 114, 122, 125-126, 130, 138, 140, 142, 146, 294, 296, 302, 304, 310, 312, 320, 323-324, 328, 375, 377-378, 381-382, 384, 391-392, 439, 441-442, 445-446, 448, 455-456, 486, 488, 499-500, 503-504, 518, 520, 548, 550, 552, 556, 576, 578, 580, 584-586, 589-590, 593-594, 597, 599-600, 602, 623, 625-626, 628-630, 633-634, 655, 657-658, 660-662, 665-666, 681-682, 687-690, 697-698, 708, 710, 712, 716, 722, 724, 726, 730
 
     Why it could not be evaluated (instances 1-73, 75, 77, 79, 81, 83-92, 94, 97, 99-108, 110, 113, 115-121, 123-124, 127-129, 131-137, 139, 141, 143-145, 147-293, 295, 297-301, 303, 305-309, 311, 313-319, 321-322, 325-327, 329-374, 376, 379-380, 383, 385-390, 393-438, 440, 443-444, 447, 449-454, 457-485, 487, 489-498, 501-502, 505-517, 519, 521-547, 549, 551, 553-555, 557-575, 577, 579, 581-583, 587-588, 591-592, 595-596, 598, 601, 603-622, 624, 627, 631-632, 635-654, 656, 659, 663-664, 667-680, 683-686, 691-696, 699-707, 709, 711, 713-715, 717-721, 723, 725, 727-729):
-      The B-OCL interpreter could not evaluate this constraint correctly.
-      It uses OCL operations that B-OCL does not support: oclIsKindOf().
-      B-OCL message: TypeError: __str__ returned non-string (type NoneType)
+      Error while evaluating the constraint (B-OCL):
+      TypeError: __str__ returned non-string (type NoneType)
 
 [6] marriage_is_symmetric
     context Person inv marriage_is_symmetric: (self.spouse <> null) implies (self = self.spouse.spouse)
     Result: NOT EVALUATED in all 730 instances.
 
-    Why it could not be evaluated (instances 1-5, 10-13, 18-21, 26-29, 34-37, 74-78, 84-87, 92-95, 100-103, 108-111, 147-156, 165-168, 174, 176-178, 181-184, 190, 192-194, 197-200, 206, 208-210, 213-216, 222, 224-226, 293-312, 329-332, 340-345, 351-354, 358-359, 361-364, 372-377, 383-386, 390-391, 393-396, 404-409, 415-418, 422-423, 425-428, 436-441, 447-450, 454-455, 585-594, 605-609, 614, 616-617, 621-625, 630, 632-633, 637-641, 646, 648-649, 653-657, 662, 664-665):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 1)
-
-    Why it could not be evaluated (instances 6-9, 14-17, 22-25, 30-33, 38-73, 79-83, 88-91, 96-99, 104-107, 112-146, 157-164, 169-173, 175, 179-180, 185-189, 191, 195-196, 201-205, 207, 211-212, 217-221, 223, 227-292, 313-328, 333-339, 346-350, 355-357, 360, 365-371, 378-382, 387-389, 392, 397-403, 410-414, 419-421, 424, 429-435, 442-446, 451-453, 456-584, 595-604, 610-613, 615, 618-620, 626-629, 631, 634-636, 642-645, 647, 650-652, 658-661, 663, 666-730):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      B-OCL message: SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<string>, line 1)
+    Why it could not be evaluated (all instances):
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 1)
 
 [7] not_married_to_a_parent
     context Person inv not_married_to_a_parent: self.parents->intersection(self.spouse)->isEmpty()
     Result: NOT EVALUATED in all 730 instances.
 
     Why it could not be evaluated (all instances):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      It uses OCL operations that B-OCL does not support: intersection(), isEmpty().
-      Tip: write '->size() = 0' instead of '->isEmpty()'.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 0)
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 0)
 
 [8] not_own_ancestor
     context Person inv not_own_ancestor: self.parents->closure(parents)->excludes(self)
@@ -268,9 +252,8 @@ Instances (all invariants together):
       NO OBJECTS      301 instances: 74, 76-78, 80-82, 93-98, 101-106, 109-114, 122-130, 138-146, 148, 152, 154, 156, 162-164, 191-196, 207-212, 223-228, 244, 247-248, 251-252, 254, 257-258, 260, 284-292, 294-296, 302-304, 306-308, 310-312, 320-328, 375-392, 407-424, 439-456, 486-488, 491-496, 499-504, 506-508, 511-516, 518-520, 548-556, 563-571, 576-586, 589-594, 597-602, 623-634, 639-650, 655-666, 681-698, 708-716, 722-730
 
     Why it could not be evaluated (instances 1-73, 75, 79, 83-92, 99-100, 107-108, 115-121, 131-137, 147, 149-151, 153, 155, 157-161, 165-190, 197-206, 213-222, 229-243, 245-246, 249-250, 253, 255-256, 259, 261-283, 293, 297-301, 305, 309, 313-319, 329-374, 393-406, 425-438, 457-485, 489-490, 497-498, 505, 509-510, 517, 521-547, 557-562, 572-575, 587-588, 595-596, 603-622, 635-638, 651-654, 667-680, 699-707, 717-721):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 1)
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 1)
 
 [10] one_eve
     context Eve inv one_eve: Eve::allInstances()->size() = 1
@@ -279,20 +262,16 @@ Instances (all invariants together):
       NO OBJECTS      301 instances: 1-2, 4-6, 8-10, 12-14, 16-17, 26, 28-30, 32-34, 36-38, 40-42, 45-48, 54-58, 60-61, 63-64, 70-73, 147-150, 153-157, 159-161, 163-165, 167-169, 171-174, 177-180, 197, 199-201, 203-206, 209-213, 215-217, 219-222, 225-230, 235-242, 253-261, 263-264, 266-267, 273-277, 279-280, 282-283, 289-293, 295-297, 299-300, 305, 307-309, 311-313, 316-319, 325-329, 331-333, 336-339, 341-342, 353-360, 393, 395-397, 400-403, 405-406, 417-425, 427-429, 432-435, 437-438, 449-457, 459-460, 469-470, 473-478, 481-484, 505, 507-510, 513-517, 519-521, 523-524, 526-527, 533-536, 538-539, 557-559, 561-562, 568-572, 574-575, 581-584, 586, 588, 592, 594, 596, 601-602, 604, 606, 615-618, 636, 638, 647-650, 652, 654, 663-666, 668, 675-676, 679-680, 692, 695-696, 698, 700, 717-718, 720-721, 727-730
 
     Why it could not be evaluated (instances 3, 7, 11, 15, 18-25, 27, 31, 35, 39, 43-44, 49-53, 59, 62, 65-69, 74-146, 151-152, 158, 162, 166, 170, 175-176, 181-196, 198, 202, 207-208, 214, 218, 223-224, 231-234, 243-252, 262, 265, 268-272, 278, 281, 284-288, 294, 298, 301-304, 306, 310, 314-315, 320-324, 330, 334-335, 340, 343-352, 361-392, 394, 398-399, 404, 407-416, 426, 430-431, 436, 439-448, 458, 461-468, 471-472, 479-480, 485-504, 506, 511-512, 518, 522, 525, 528-532, 537, 540-556, 560, 563-567, 573, 576-580, 585, 587, 589-591, 593, 595, 597-600, 603, 605, 607-614, 619-635, 637, 639-646, 651, 653, 655-662, 667, 669-674, 677-678, 681-691, 693-694, 697, 699, 701-716, 719, 722-726):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 1)
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 1)
 
 [11] spouses_share_no_parent
     context Person inv spouses_share_no_parent: self.spouse.parents->intersection(self.parents)->isEmpty()
     Result: NOT EVALUATED in all 730 instances.
 
     Why it could not be evaluated (all instances):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      It uses OCL operations that B-OCL does not support: intersection(), isEmpty().
-      Tip: write '->size() = 0' instead of '->isEmpty()'.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 0)
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 0)
 
 [12] two_parents_are_a_woman_and_a_man
     context Person inv two_parents_are_a_woman_and_a_man: self.parents->size() = 2 implies self.parents->exists(p, q: Person | p.oclIsKindOf(Woman) and q.oclIsKindOf(Man))
@@ -304,18 +283,16 @@ Instances (all invariants together):
     It uses OCL operations that B-OCL does not support: oclIsKindOf().
 
     Why it could not be evaluated (instances 2-5, 10-73, 75-78, 83-146, 149-156, 165-292, 297-312, 329-584, 587-594, 603-730):
-      The B-OCL interpreter could not evaluate this constraint correctly.
-      It uses OCL operations that B-OCL does not support: oclIsKindOf().
-      B-OCL message: TypeError: __str__ returned non-string (type NoneType)
+      Error while evaluating the constraint (B-OCL):
+      TypeError: __str__ returned non-string (type NoneType)
 
 [13] two_parents_except_adam_and_eve
     context Person inv two_parents_except_adam_and_eve: not (self.oclIsTypeOf(Adam) or self.oclIsTypeOf(Eve)) implies (self.parents->size() = 2)
     Result: NOT EVALUATED in all 730 instances.
 
     Why it could not be evaluated (all instances):
-      The B-OCL interpreter could not parse this constraint correctly.
-      It translated the constraint into an incomplete Python expression.
-      B-OCL message: SyntaxError: invalid syntax (<string>, line 1)
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: invalid syntax (<string>, line 1)
 
 [14] woman_married_to_a_man
     context Woman inv woman_married_to_a_man: self.spouse.oclIsKindOf(Man)
@@ -324,6 +301,5 @@ Instances (all invariants together):
       NO OBJECTS      105 instances: 1-2, 4, 6, 8, 10, 12, 14, 16, 26, 28, 30, 32, 42, 45-46, 54, 58, 60, 63, 70, 147-150, 153-154, 157, 159-160, 163, 165, 167, 169, 171-172, 174, 177, 179, 197, 199, 201, 203-204, 206, 209, 211, 229-230, 235-238, 253-254, 261, 263, 266, 273, 277, 279, 282, 289, 293, 295, 297, 299, 305, 307, 313, 316-317, 325, 329, 331, 333, 336-337, 341, 353, 355, 393, 395, 397, 400-401, 405, 417, 419, 457, 459, 469-470, 473-474, 505, 507, 521, 523, 526, 533, 538, 557, 561, 568
 
     Why it could not be evaluated (instances 3, 5, 7, 9, 11, 13, 15, 17-25, 27, 29, 31, 33-41, 43-44, 47-53, 55-57, 59, 61-62, 64-69, 71-146, 151-152, 155-156, 158, 161-162, 164, 166, 168, 170, 173, 175-176, 178, 180-196, 198, 200, 202, 205, 207-208, 210, 212-228, 231-234, 239-252, 255-260, 262, 264-265, 267-272, 274-276, 278, 280-281, 283-288, 290-292, 294, 296, 298, 300-304, 306, 308-312, 314-315, 318-324, 326-328, 330, 332, 334-335, 338-340, 342-352, 354, 356-392, 394, 396, 398-399, 402-404, 406-416, 418, 420-456, 458, 460-468, 471-472, 475-504, 506, 508-520, 522, 524-525, 527-532, 534-537, 539-556, 558-560, 562-567, 569-730):
-      The B-OCL interpreter could not evaluate this constraint correctly.
-      It uses OCL operations that B-OCL does not support: oclIsKindOf().
-      B-OCL message: TypeError: __str__ returned non-string (type NoneType)
+      Error while evaluating the constraint (B-OCL):
+      TypeError: __str__ returned non-string (type NoneType)
