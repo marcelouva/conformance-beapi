@@ -27,7 +27,6 @@ BOCL_CALL_HINTS = {
     "notEmpty": "write '->size() > 0' instead of '->notEmpty()'",
     "matches": "B-OCL ignores matches(): it always takes it as true",
 }
-PARSE_FAILED = "The B-OCL interpreter could not parse this constraint correctly."
 
 
 # ===================================================================================== resultados
@@ -42,7 +41,7 @@ class ViolationGroup:
 class InvariantResult:
     constraint: Any                         # restricción de B-UML (name, expression, context)
     instances: Dict[str, List[int]] = field(default_factory=lambda: {r: [] for r in RESULTS})
-    errors: Dict[Tuple[str, ...], List[int]] = field(default_factory=dict)       # explicación -> instancias
+    errors: Dict[Tuple[str, ...], List[int]] = field(default_factory=dict)       # error (líneas) -> instancias
     violations: Dict[Tuple[str, ...], ViolationGroup] = field(default_factory=dict)  # culpables -> grupo
 
     @property
@@ -80,8 +79,7 @@ class ConformanceChecker:
             except Exception as e:
                 # BESSER no puede representar la instancia (p.ej. una fecha de año <= 0, que Java admite y
                 # el tipo date de Python no): ningún invariante se puede evaluar en ella.
-                reason = ("BESSER could not convert this instance into a B-UML object model.",
-                          f"BESSER message: {getattr(e, 'message', None) or e}")
+                reason = error_lines("converting the instance to a B-UML object model (BESSER)", e)
                 for r in results:
                     r.instances[NOT_EVALUATED].append(item.index)
                     r.errors.setdefault(reason, []).append(item.index)
@@ -103,12 +101,14 @@ class ConformanceChecker:
         if not context_objects:
             r.instances[NO_OBJECTS].append(item.index)
             return NO_OBJECTS
+        stage = "parsing the constraint (B-OCL)"
         try:
             ast, context_name = self.bocl.parse(c, domain, om)
+            stage = "evaluating the constraint (B-OCL)"
             ok = self.bocl.evaluate(ast, om, context_name)
         except Exception as e:
             r.instances[NOT_EVALUATED].append(item.index)
-            r.errors.setdefault(tuple(self.explain_error(e, c, domain)), []).append(item.index)
+            r.errors.setdefault(error_lines(stage, e), []).append(item.index)
             return NOT_EVALUATED
         if ok:
             r.instances[PASS].append(item.index)
@@ -148,30 +148,6 @@ class ConformanceChecker:
         linked = [self.formatter.format_object(graph.objects[name]) for name in linked_objects(graph, culprits)]
         return tuple(lines), linked
 
-    def explain_error(self, exc: Exception, constraint, domain) -> List[str]:
-        """Explicación en inglés básico de por qué B-OCL no pudo evaluar el invariante, con el mensaje original."""
-        calls = unsupported_calls(constraint.expression)
-        raw = f"B-OCL message: {type(exc).__name__}: {' '.join(str(exc).split())}"
-        if self.bocl.is_syntax_error(exc):
-            return [PARSE_FAILED, "The OCL text has a syntax error that the B-OCL grammar does not accept.", raw]
-        missing = re.match(r"Property '(\w+)' not found in context '(\w+)'", str(exc))
-        if missing:
-            prop, context = missing.groups()
-            lines = [PARSE_FAILED, f"It looked for '{prop}' in class '{context}' and did not find it."]
-            owners = classes_with_property(domain, prop)
-            if owners:
-                lines.append(f"'{prop}' belongs to class {', '.join(owners)}. If you read it through an iterator "
-                             f"variable, write the type of the variable, for example '(x : {owners[0]} | x.{prop})'.")
-            if calls:
-                lines.append("Even with that fix, B-OCL may still fail:")
-                lines += unsupported_note(calls)
-            return lines + [raw]
-        if isinstance(exc, SyntaxError):
-            lines = [PARSE_FAILED, "It translated the constraint into an incomplete Python expression."]
-            return lines + unsupported_note(calls) + [raw]
-        lines = ["The B-OCL interpreter could not evaluate this constraint correctly."]
-        return lines + unsupported_note(calls) + [raw]
-
 
 def object_name(obj) -> str:
     """Nombre del objeto B-UML (Booking_1, Person_1, ...). Object.name devuelve el atributo 'name' si la
@@ -194,17 +170,10 @@ def linked_objects(graph: ObjectGraph, names: List[str]) -> List[str]:
     return [oid for oid in graph.objects if oid in linked and oid not in wanted]
 
 
-def classes_with_property(domain, name: str) -> List[str]:
-    """Clases del modelo que tienen un atributo o un extremo de asociación con ese nombre."""
-    owners = []
-    for cls in domain.get_classes():
-        try:
-            props = set(cls.all_attributes()) | set(cls.all_association_ends())
-        except Exception:
-            props = set(getattr(cls, "attributes", set()))
-        if any(p.name == name for p in props):
-            owners.append(cls.name)
-    return sorted(owners)
+def error_lines(stage: str, exc: Exception) -> Tuple[str, ...]:
+    """El error tal como lo lanzó BESSER/B-OCL, sin interpretarlo: en qué paso ocurrió, tipo y mensaje.
+    Es la clave que agrupa instancias: no lleva datos de los objetos para que el mismo error no se parta."""
+    return f"Error while {stage}:", f"{type(exc).__name__}: {' '.join(str(exc).split())}"
 
 
 def unsupported_calls(expression: str) -> List[str]:

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Lee los objetos serializados por BEAPI (.ser) y los escribe en forma legible.
-
-Qué leer de cada objeto lo dice la función de abstracción (el .txt o el .json que
-escribe abstraction_function_v2.py): para cada clase, qué getter devuelve cada
-atributo y cada extremo de asociación. Los getters se invocan por reflection en
-la JVM, así que el código Java del modelo (.class) tiene que estar en el classpath.
+De cada objeto se lee qué atributos y asociaciones se quieren mostrar, según la función de abstracción.
+La función de abstracción define qué información de cada objeto se desea visualizar.El script
+abstraction_function_v2.py es el encargado de definir la función de abstracción, el .txt o el .json que
+allí se define, qué getter devuelve cada atributo y cada extremo de asociación. 
+Los getters se invocan por reflection en la JVM, así que el código Java del modelo (.class) tiene que 
+estar en el classpath.
 
 Uso:
     python3 ser_dump.py SER -a ABSTRACCION [-cp CLASSPATH] [-o SALIDA] [--max N] [--java-home DIR]
@@ -20,7 +21,7 @@ Uso:
     --max        escribir solo las primeras N instancias (en total)
     --java-home  JDK a usar (por defecto JAVA_HOME, o java/javac del PATH)
 
-  Salida B-UML (como beapi_gen.py --buml):
+  Salida:
     --buml PROYECTO.json   proyecto del editor web con el modelo de clases (el .json exportado del editor);
                            escribe una copia del proyecto con un diagrama de objetos por instancia
     --buml-output ARCHIVO  proyecto de salida (por defecto <ser>_buml.json)
@@ -28,10 +29,10 @@ Uso:
     --buml-split           un proyecto por instancia (<salida>_<n>.json)
     --no-txt               no escribir el .txt
     --conformance          evalúa con B-OCL los invariantes OCL del modelo sobre cada diagrama de objetos y
-                           escribe <salida B-UML>_conformance.txt (en inglés): por invariante, cuántas
-                           instancias dan PASS / VIOLATED / NOT EVALUATED / NO OBJECTS, por qué B-OCL no
-                           pudo evaluarlo y qué objetos lo violan (instancias con los mismos objetos juntas).
-                           Necesita BESSER y B-OCL: ejecutar con el python del entorno virtual de BESSER.
+                           escribe <salida B-UML>_conformance.txt: por invariante, cuántas
+                           instancias dan PASS / VIOLATED / NOT EVALUATED / NO OBJECTS, el error de B-OCL
+                           cuando no pudo evaluarlo y qué objetos lo violan.
+                           Requiere BESSER y B-OCL: ejecutar con el python del entorno virtual de BESSER.
     --conformance-groups N grupos de objetos violadores que se muestran por invariante (10; 0 = todos)
 
 Ejemplos (desde bounded-exhaustive-api-master):
