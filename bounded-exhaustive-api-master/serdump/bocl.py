@@ -156,14 +156,21 @@ def find_association(domain, name: str, ends):
 
 
 def _make_besser_importable():
-    """Si besser no está instalado, lo busca en BESSER_HOME o subiendo desde la carpeta de este archivo
-    hasta un directorio que contenga besser/BUML, y lo agrega a sys.path."""
+    """BESSER_HOME, si está definido, elige qué BESSER usar aunque haya otro instalado (p.ej. para
+    comparar versiones). Si no, se usa el instalado o se lo busca subiendo desde la carpeta de este
+    archivo hasta un directorio que contenga besser/BUML."""
+    home = os.environ.get("BESSER_HOME")
+    if home:
+        if not os.path.isdir(os.path.join(home, "besser", "BUML")):
+            raise SerDumpError(f"BESSER_HOME={home} no contiene besser/BUML")
+        sys.path.insert(0, home)
+        return
     try:
         import besser  # noqa: F401
         return
     except ImportError:
         pass
-    candidates = [os.environ["BESSER_HOME"]] if os.environ.get("BESSER_HOME") else []
+    candidates = []
     folder = os.path.dirname(os.path.abspath(__file__))
     while os.path.dirname(folder) != folder:
         candidates.append(folder)

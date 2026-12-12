@@ -228,6 +228,8 @@ def run_conformance(checker, buml: BumlProjectWriter, options: Options):
     if not instances:
         raise SerDumpError("--conformance: no hay diagramas de objetos para evaluar")
     report_path = os.path.splitext(buml.output_path)[0] + "_conformance.txt"
+    import besser                                         # ya importado por ConformanceChecker
+    print(f"  BESSER: {os.path.dirname(os.path.dirname(os.path.abspath(besser.__file__)))}", file=sys.stderr)
     print(f"  evaluando los invariantes OCL en {len(instances)} instancias...", file=sys.stderr)
     result = checker.check(buml.class_diagram, instances)
     report = ConformanceReport(result, options.buml_project, options.conformance_groups)
