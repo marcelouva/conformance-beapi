@@ -1,6 +1,6 @@
 OCL CONFORMANCE REPORT (B-OCL)
 
-Project:      /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/genealogy.json
+Project:      /home/marcelo/Documentos/unrc/investigación/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogy/genealogy.json
 Domain model: Class_Diagram (class diagram 'Class Diagram')
 Checked:      730 instances (one object diagram per BEAPI instance)
 Invariants:   14
@@ -226,9 +226,13 @@ Instances (all invariants together):
     context Person inv marriage_is_symmetric: (self.spouse <> null) implies (self = self.spouse.spouse)
     Result: NOT EVALUATED in all 730 instances.
 
-    Why it could not be evaluated (all instances):
+    Why it could not be evaluated (instances 1-5, 10-13, 18-21, 26-29, 34-37, 74-78, 84-87, 92-95, 100-103, 108-111, 147-156, 165-168, 174, 176-178, 181-184, 190, 192-194, 197-200, 206, 208-210, 213-216, 222, 224-226, 293-312, 329-332, 340-345, 351-354, 358-359, 361-364, 372-377, 383-386, 390-391, 393-396, 404-409, 415-418, 422-423, 425-428, 436-441, 447-450, 454-455, 585-594, 605-609, 614, 616-617, 621-625, 630, 632-633, 637-641, 646, 648-649, 653-657, 662, 664-665):
       Error while evaluating the constraint (B-OCL):
       SyntaxError: invalid syntax (<string>, line 1)
+
+    Why it could not be evaluated (instances 6-9, 14-17, 22-25, 30-33, 38-73, 79-83, 88-91, 96-99, 104-107, 112-146, 157-164, 169-173, 175, 179-180, 185-189, 191, 195-196, 201-205, 207, 211-212, 217-221, 223, 227-292, 313-328, 333-339, 346-350, 355-357, 360, 365-371, 378-382, 387-389, 392, 397-403, 410-414, 419-421, 424, 429-435, 442-446, 451-453, 456-584, 595-604, 610-613, 615, 618-620, 626-629, 631, 634-636, 642-645, 647, 650-652, 658-661, 663, 666-730):
+      Error while evaluating the constraint (B-OCL):
+      SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<string>, line 1)
 
 [7] not_married_to_a_parent
     context Person inv not_married_to_a_parent: self.parents->intersection(self.spouse)->isEmpty()
