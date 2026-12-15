@@ -1,0 +1,290 @@
+{
+  "project": {
+    "id": "project_genealogy_v2",
+    "type": "Project",
+    "schemaVersion": 6,
+    "name": "Genealogy v2",
+    "description": "Simplified genealogy class diagram",
+    "owner": "Unknown",
+    "createdAt": "2026-12-15T00:00:00.000Z",
+    "currentDiagramType": "ClassDiagram",
+    "currentDiagramIndices": {
+      "ClassDiagram": 0,
+      "ObjectDiagram": 0,
+      "StateMachineDiagram": 0,
+      "AgentDiagram": 0,
+      "ComponentDiagram": 0,
+      "DeploymentDiagram": 0,
+      "NNDiagram": 0,
+      "UserDiagram": 0,
+      "GUINoCodeDiagram": 0,
+      "QuantumCircuitDiagram": 0,
+      "BPMN": 0,
+      "KnowledgeGraphDiagram": 0
+    },
+    "diagrams": {
+      "ClassDiagram": [
+        {
+          "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9000",
+          "title": "Genealogy v2",
+          "model": {
+            "version": "3.0.0",
+            "type": "ClassDiagram",
+            "size": { "width": 1800, "height": 1100 },
+            "interactive": { "elements": {}, "relationships": {} },
+            "elements": {
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9001": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9001",
+                "name": "Person",
+                "type": "AbstractClass",
+                "owner": null,
+                "bounds": { "x": 690, "y": 260, "width": 200, "height": 110 },
+                "attributes": [
+                  "b7b2c944-4181-47b2-9dc0-e6d121dd9002",
+                  "b7b2c944-4181-47b2-9dc0-e6d121dd9003"
+                ],
+                "methods": []
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9002": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9002",
+                "name": "id",
+                "type": "ClassAttribute",
+                "owner": "b7b2c944-4181-47b2-9dc0-e6d121dd9001",
+                "bounds": { "x": 690.5, "y": 310.5, "width": 199, "height": 30 },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "int",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9003": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9003",
+                "name": "name",
+                "type": "ClassAttribute",
+                "owner": "b7b2c944-4181-47b2-9dc0-e6d121dd9001",
+                "bounds": { "x": 690.5, "y": 340.5, "width": 199, "height": 30 },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9004": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9004",
+                "name": "Woman",
+                "type": "Class",
+                "owner": null,
+                "bounds": { "x": 530, "y": 530, "width": 160, "height": 40 },
+                "attributes": [],
+                "methods": []
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9005": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9005",
+                "name": "Man",
+                "type": "Class",
+                "owner": null,
+                "bounds": { "x": 890, "y": 530, "width": 160, "height": 40 },
+                "attributes": [],
+                "methods": []
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9010": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9010",
+                "name": "adam_name",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": { "x": 30, "y": 40, "width": 370, "height": 90 },
+                "description": "",
+                "constraint": "context Person inv adam_name: self.id = 0 implies self.name = 'Adam'"
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9011": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9011",
+                "name": "eve_name",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": { "x": 30, "y": 150, "width": 370, "height": 90 },
+                "description": "",
+                "constraint": "context Person inv eve_name: self.id = 1 implies self.name = 'Eve'"
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9012": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9012",
+                "name": "woman_not_adam",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": { "x": 30, "y": 610, "width": 370, "height": 90 },
+                "description": "",
+                "constraint": "context Woman inv woman_not_adam: self.id <> 0"
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9013": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9013",
+                "name": "man_not_eve",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": { "x": 1190, "y": 610, "width": 370, "height": 90 },
+                "description": "",
+                "constraint": "context Man inv man_not_eve: self.id <> 1"
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9014": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9014",
+                "name": "spouse_not_ancestor_or_descendant",
+                "type": "ClassOCLConstraint",
+                "owner": null,
+                "bounds": { "x": 1120, "y": 40, "width": 600, "height": 150 },
+                "description": "",
+                "constraint": "context Person inv spouse_not_ancestor_or_descendant: self.spouse->forAll(s : Person | self.parents->closure(parents)->excludes(s) and s.parents->closure(parents)->excludes(self))"
+              }
+            },
+            "relationships": {
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9020": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9020",
+                "name": "parents",
+                "type": "ClassUnidirectional",
+                "owner": null,
+                "bounds": { "x": 570, "y": 220, "width": 170, "height": 190 },
+                "path": [{ "x": 170, "y": 40 }, { "x": 170, "y": 0 }, { "x": 0, "y": 0 }, { "x": 0, "y": 190 }, { "x": 170, "y": 190 }, { "x": 170, "y": 150 }],
+                "source": { "direction": "Up", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "0..*", "role": "children", "navigable": false },
+                "target": { "direction": "Down", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "0..*", "role": "parents", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9021": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9021",
+                "name": "spouse",
+                "type": "ClassUnidirectional",
+                "owner": null,
+                "bounds": { "x": 840, "y": 220, "width": 170, "height": 190 },
+                "path": [{ "x": 0, "y": 40 }, { "x": 0, "y": 0 }, { "x": 170, "y": 0 }, { "x": 170, "y": 190 }, { "x": 0, "y": 190 }, { "x": 0, "y": 150 }],
+                "source": { "direction": "Up", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "0..*", "role": "spouse_of", "navigable": false },
+                "target": { "direction": "Down", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "0..1", "role": "spouse", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9022": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9022",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": { "x": 610, "y": 370, "width": 180, "height": 160 },
+                "path": [{ "x": 0, "y": 160 }, { "x": 0, "y": 80 }, { "x": 180, "y": 80 }, { "x": 180, "y": 0 }],
+                "source": { "direction": "Up", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9004", "multiplicity": "", "role": "", "navigable": true },
+                "target": { "direction": "Down", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "", "role": "", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9023": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9023",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": { "x": 790, "y": 370, "width": 180, "height": 160 },
+                "path": [{ "x": 180, "y": 160 }, { "x": 180, "y": 80 }, { "x": 0, "y": 80 }, { "x": 0, "y": 0 }],
+                "source": { "direction": "Up", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9005", "multiplicity": "", "role": "", "navigable": true },
+                "target": { "direction": "Down", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "", "role": "", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9030": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9030",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": { "x": 400, "y": 85, "width": 290, "height": 215 },
+                "path": [{ "x": 0, "y": 0 }, { "x": 145, "y": 0 }, { "x": 145, "y": 215 }, { "x": 290, "y": 215 }],
+                "source": { "direction": "Right", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9010", "multiplicity": "", "role": "", "navigable": true },
+                "target": { "direction": "Left", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "", "role": "", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9031": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9031",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": { "x": 400, "y": 195, "width": 290, "height": 125 },
+                "path": [{ "x": 0, "y": 0 }, { "x": 125, "y": 0 }, { "x": 125, "y": 125 }, { "x": 290, "y": 125 }],
+                "source": { "direction": "Right", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9011", "multiplicity": "", "role": "", "navigable": true },
+                "target": { "direction": "Left", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "", "role": "", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9032": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9032",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": { "x": 400, "y": 550, "width": 130, "height": 105 },
+                "path": [{ "x": 0, "y": 105 }, { "x": 65, "y": 105 }, { "x": 65, "y": 0 }, { "x": 130, "y": 0 }],
+                "source": { "direction": "Right", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9012", "multiplicity": "", "role": "", "navigable": true },
+                "target": { "direction": "Left", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9004", "multiplicity": "", "role": "", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9033": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9033",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": { "x": 1050, "y": 550, "width": 140, "height": 105 },
+                "path": [{ "x": 140, "y": 105 }, { "x": 70, "y": 105 }, { "x": 70, "y": 0 }, { "x": 0, "y": 0 }],
+                "source": { "direction": "Left", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9013", "multiplicity": "", "role": "", "navigable": true },
+                "target": { "direction": "Right", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9005", "multiplicity": "", "role": "", "navigable": true },
+                "isManuallyLayouted": false
+              },
+              "b7b2c944-4181-47b2-9dc0-e6d121dd9034": {
+                "id": "b7b2c944-4181-47b2-9dc0-e6d121dd9034",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": { "x": 890, "y": 115, "width": 230, "height": 200 },
+                "path": [{ "x": 230, "y": 0 }, { "x": 115, "y": 0 }, { "x": 115, "y": 200 }, { "x": 0, "y": 200 }],
+                "source": { "direction": "Left", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9014", "multiplicity": "", "role": "", "navigable": true },
+                "target": { "direction": "Right", "element": "b7b2c944-4181-47b2-9dc0-e6d121dd9001", "multiplicity": "", "role": "", "navigable": true },
+                "isManuallyLayouted": false
+              }
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-15T00:00:00.000Z"
+        }
+      ],
+      "ObjectDiagram": [],
+      "StateMachineDiagram": [],
+      "AgentDiagram": [],
+      "ComponentDiagram": [],
+      "DeploymentDiagram": [],
+      "NNDiagram": [],
+      "UserDiagram": [],
+      "GUINoCodeDiagram": [],
+      "QuantumCircuitDiagram": [],
+      "BPMN": [],
+      "KnowledgeGraphDiagram": []
+    },
+    "settings": {
+      "defaultDiagramType": "ClassDiagram",
+      "autoSave": true,
+      "collaborationEnabled": false,
+      "perspectives": {
+        "ClassDiagram": true,
+        "ObjectDiagram": true,
+        "StateMachineDiagram": true,
+        "AgentDiagram": true,
+        "UserDiagram": true,
+        "GUINoCodeDiagram": true,
+        "QuantumCircuitDiagram": true,
+        "NNDiagram": true,
+        "BPMN": true,
+        "ComponentDiagram": true,
+        "DeploymentDiagram": true,
+        "KnowledgeGraphDiagram": true
+      }
+    }
+  },
+  "exportedAt": "2026-12-15T00:00:00.000Z",
+  "version": "2.0.0",
+  "besserVersion": "8.11.0",
+  "editorVersion": "8.11.0"
+}
