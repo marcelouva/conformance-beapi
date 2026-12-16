@@ -1,12 +1,12 @@
 {
   "project": {
-    "id": "project_1796399667844_xt6cgc3px",
+    "id": "project_1797366542149_ziiri38gt",
     "type": "Project",
     "schemaVersion": 6,
     "name": "Imported_Project",
     "description": "Imported from single-diagram BUML file",
     "owner": "Unknown",
-    "createdAt": "2026-12-04T15:54:27.844Z",
+    "createdAt": "2026-12-15T20:29:02.149Z",
     "currentDiagramType": "ClassDiagram",
     "currentDiagramIndices": {
       "ClassDiagram": 0,
@@ -31,7 +31,7 @@
             "version": "3.0.0",
             "type": "ClassDiagram",
             "size": {
-              "width": 1320,
+              "width": 1440,
               "height": 2040
             },
             "interactive": {
@@ -45,8 +45,8 @@
                 "type": "Class",
                 "owner": null,
                 "bounds": {
-                  "x": -630,
-                  "y": -630,
+                  "x": -560,
+                  "y": -450,
                   "width": 160,
                   "height": 40
                 },
@@ -73,8 +73,8 @@
                 "type": "Class",
                 "owner": null,
                 "bounds": {
-                  "x": -580,
-                  "y": -750,
+                  "x": -130,
+                  "y": -310,
                   "width": 160,
                   "height": 40
                 },
@@ -87,78 +87,30 @@
                 "type": "AbstractClass",
                 "owner": null,
                 "bounds": {
-                  "x": -340,
-                  "y": -930,
+                  "x": -660,
+                  "y": -600,
                   "width": 160,
-                  "height": 140
+                  "height": 80
                 },
                 "attributes": [
-                  "7850cbad-13dd-4a5e-b4db-262513f76722",
-                  "c72e197c-bf66-408b-acb8-2743487036bd",
-                  "676c7222-d126-49b6-95ee-902349c96761"
+                  "1e0706b7-8cc2-425f-a7e9-bcc12f18ee02"
                 ],
                 "methods": []
               },
-              "7850cbad-13dd-4a5e-b4db-262513f76722": {
-                "id": "7850cbad-13dd-4a5e-b4db-262513f76722",
+              "1e0706b7-8cc2-425f-a7e9-bcc12f18ee02": {
+                "id": "1e0706b7-8cc2-425f-a7e9-bcc12f18ee02",
                 "name": "id",
                 "type": "ClassAttribute",
                 "owner": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
                 "bounds": {
-                  "x": -339.5,
-                  "y": -879.5,
+                  "x": -659.5,
+                  "y": -549.5,
                   "width": 159,
                   "height": 30
                 },
                 "code": "",
                 "visibility": "public",
                 "attributeType": "int",
-                "implementationType": "none",
-                "stateMachineId": "",
-                "quantumCircuitId": "",
-                "neuralNetworkId": "",
-                "isOptional": false,
-                "isDerived": false,
-                "isId": false,
-                "isExternalId": false
-              },
-              "c72e197c-bf66-408b-acb8-2743487036bd": {
-                "id": "c72e197c-bf66-408b-acb8-2743487036bd",
-                "name": "gender",
-                "type": "ClassAttribute",
-                "owner": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
-                "bounds": {
-                  "x": -339.5,
-                  "y": -849.5,
-                  "width": 159,
-                  "height": 30
-                },
-                "code": "",
-                "visibility": "public",
-                "attributeType": "Gender",
-                "implementationType": "none",
-                "stateMachineId": "",
-                "quantumCircuitId": "",
-                "neuralNetworkId": "",
-                "isOptional": false,
-                "isDerived": false,
-                "isId": false,
-                "isExternalId": false
-              },
-              "676c7222-d126-49b6-95ee-902349c96761": {
-                "id": "676c7222-d126-49b6-95ee-902349c96761",
-                "name": "name",
-                "type": "ClassAttribute",
-                "owner": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
-                "bounds": {
-                  "x": -339.5,
-                  "y": -819.5,
-                  "width": 159,
-                  "height": 30
-                },
-                "code": "",
-                "visibility": "public",
-                "attributeType": "str",
                 "implementationType": "none",
                 "stateMachineId": "",
                 "quantumCircuitId": "",
@@ -188,13 +140,13 @@
                 "type": "ClassOCLConstraint",
                 "owner": null,
                 "bounds": {
-                  "x": 0,
-                  "y": -100,
+                  "x": 140,
+                  "y": -140,
                   "width": 160,
                   "height": 100
                 },
                 "description": "",
-                "constraint": "context Adam inv adam_has_no_parents: self.parents->isEmpty()"
+                "constraint": "context Adam inv adam_has_no_parents: self.parents->size()=0"
               },
               "947b88b0-eb53-4a1c-badb-710c5dbd302a": {
                 "id": "947b88b0-eb53-4a1c-badb-710c5dbd302a",
@@ -208,7 +160,7 @@
                   "height": 100
                 },
                 "description": "",
-                "constraint": "context Adam inv adam_married_to_eve: self.spouse.oclIsTypeOf(Eve) and self.spouse->size() = 1"
+                "constraint": "context Adam inv adam_married_to_eve: self.spouse->forAll(p | p.id=1 ) and self.spouse->size() = 1"
               },
               "86a49b56-2d45-4189-914c-8da36f38de12": {
                 "id": "86a49b56-2d45-4189-914c-8da36f38de12",
@@ -222,7 +174,7 @@
                   "height": 150
                 },
                 "description": "",
-                "constraint": "context Eve inv eve_has_no_parents: self.parents->isEmpty()"
+                "constraint": "context Eve inv eve_has_no_parents: self.parents->size()=0"
               },
               "afce7eb6-acec-4e33-863c-294b52f6731b": {
                 "id": "afce7eb6-acec-4e33-863c-294b52f6731b",
@@ -236,7 +188,7 @@
                   "height": 180
                 },
                 "description": "",
-                "constraint": "context Eve inv eve_married_to_adam: self.spouse.oclIsTypeOf(Adam) and self.spouse->size() = 1"
+                "constraint": "context Eve inv eve_married_to_adam: self.spouse->forAll(p | p.id=0 ) and self.spouse->size() = 1"
               },
               "69bb2c51-f5b3-4bea-95d7-a67f025d4c85": {
                 "id": "69bb2c51-f5b3-4bea-95d7-a67f025d4c85",
@@ -278,7 +230,7 @@
                   "height": 100
                 },
                 "description": "",
-                "constraint": "context Person inv not_married_to_a_parent: self.parents->intersection(self.spouse)->isEmpty()"
+                "constraint": "context Person inv not_married_to_a_parent: self.parents->intersection(self.spouse)->size()=0"
               },
               "b488cbff-0d72-45bf-9abe-6ad46290db28": {
                 "id": "b488cbff-0d72-45bf-9abe-6ad46290db28",
@@ -378,68 +330,33 @@
                 "description": "",
                 "constraint": "context Woman inv woman_married_to_a_man: self.spouse.oclIsKindOf(Man)"
               },
-              "15752fa6-de60-4492-9713-dc3c5b4266d2": {
-                "id": "15752fa6-de60-4492-9713-dc3c5b4266d2",
-                "name": "Gender",
-                "type": "Enumeration",
+              "d518573a-7801-48f1-b583-db8435e04a5e": {
+                "id": "d518573a-7801-48f1-b583-db8435e04a5e",
+                "name": "",
+                "type": "ClassOCLConstraint",
                 "owner": null,
                 "bounds": {
-                  "x": 110,
-                  "y": -740,
+                  "x": -660,
+                  "y": -320,
                   "width": 160,
-                  "height": 110
+                  "height": 100
                 },
-                "attributes": [
-                  "91ca0881-3a0d-48cd-9d70-692c5ba404b0",
-                  "4d10efbc-05f6-4ef3-aab9-b813af1cb8cc"
-                ],
-                "methods": []
+                "description": "",
+                "constraint": "context Adam inv : self.id=0"
               },
-              "91ca0881-3a0d-48cd-9d70-692c5ba404b0": {
-                "id": "91ca0881-3a0d-48cd-9d70-692c5ba404b0",
-                "name": "Male",
-                "type": "ClassAttribute",
-                "owner": "15752fa6-de60-4492-9713-dc3c5b4266d2",
+              "aec9eb9c-48f3-48cb-9397-86ba7c33cda8": {
+                "id": "aec9eb9c-48f3-48cb-9397-86ba7c33cda8",
+                "name": "",
+                "type": "ClassOCLConstraint",
+                "owner": null,
                 "bounds": {
-                  "x": 110.5,
-                  "y": -689.5,
-                  "width": 159,
-                  "height": 30
+                  "x": 100,
+                  "y": -340,
+                  "width": 160,
+                  "height": 100
                 },
-                "code": "",
-                "visibility": "public",
-                "attributeType": "str",
-                "implementationType": "none",
-                "stateMachineId": "",
-                "quantumCircuitId": "",
-                "neuralNetworkId": "",
-                "isOptional": false,
-                "isDerived": false,
-                "isId": false,
-                "isExternalId": false
-              },
-              "4d10efbc-05f6-4ef3-aab9-b813af1cb8cc": {
-                "id": "4d10efbc-05f6-4ef3-aab9-b813af1cb8cc",
-                "name": "Female",
-                "type": "ClassAttribute",
-                "owner": "15752fa6-de60-4492-9713-dc3c5b4266d2",
-                "bounds": {
-                  "x": 110.5,
-                  "y": -659.5,
-                  "width": 159,
-                  "height": 30
-                },
-                "code": "",
-                "visibility": "public",
-                "attributeType": "str",
-                "implementationType": "none",
-                "stateMachineId": "",
-                "quantumCircuitId": "",
-                "neuralNetworkId": "",
-                "isOptional": false,
-                "isDerived": false,
-                "isId": false,
-                "isExternalId": false
+                "description": "",
+                "constraint": "context Eve inv : self.id=1"
               }
             },
             "relationships": {
@@ -449,35 +366,35 @@
                 "type": "ClassBidirectional",
                 "owner": null,
                 "bounds": {
-                  "x": -321.0227241516113,
-                  "y": -970,
-                  "width": 181.02272415161133,
-                  "height": 239.18181800842285
+                  "x": -700,
+                  "y": -640,
+                  "width": 148.4296875,
+                  "height": 179.5
                 },
                 "path": [
                   {
-                    "x": 61.02272415161133,
+                    "x": 120,
                     "y": 40
                   },
                   {
-                    "x": 61.02272415161133,
+                    "x": 120,
                     "y": 0
                   },
                   {
-                    "x": 181.02272415161133,
+                    "x": 0,
                     "y": 0
                   },
                   {
-                    "x": 181.02272415161133,
-                    "y": 220
+                    "x": 0,
+                    "y": 160
                   },
                   {
-                    "x": 61.02272415161133,
-                    "y": 220
+                    "x": 80,
+                    "y": 160
                   },
                   {
-                    "x": 61.02272415161133,
-                    "y": 180
+                    "x": 80,
+                    "y": 120
                   }
                 ],
                 "source": {
@@ -494,7 +411,7 @@
                   }
                 },
                 "target": {
-                  "direction": "Down",
+                  "direction": "Bottomleft",
                   "element": "edf4e4ad-cfc6-45b9-a958-5cc3103905bc",
                   "multiplicity": "0..*",
                   "role": "parents",
@@ -514,35 +431,35 @@
                 "type": "ClassBidirectional",
                 "owner": null,
                 "bounds": {
-                  "x": -338.91143798828125,
-                  "y": -970,
-                  "width": 198.91143798828125,
-                  "height": 239.18181800842285
+                  "x": -659.0959854125977,
+                  "y": -640,
+                  "width": 199.09598541259766,
+                  "height": 179.5
                 },
                 "path": [
                   {
-                    "x": 78.91143798828125,
+                    "x": 79.09598541259766,
                     "y": 40
                   },
                   {
-                    "x": 78.91143798828125,
+                    "x": 79.09598541259766,
                     "y": 0
                   },
                   {
-                    "x": 198.91143798828125,
+                    "x": 199.09598541259766,
                     "y": 0
                   },
                   {
-                    "x": 198.91143798828125,
-                    "y": 220
+                    "x": 199.09598541259766,
+                    "y": 160
                   },
                   {
-                    "x": 78.91143798828125,
-                    "y": 220
+                    "x": 79.09598541259766,
+                    "y": 160
                   },
                   {
-                    "x": 78.91143798828125,
-                    "y": 180
+                    "x": 79.09598541259766,
+                    "y": 120
                   }
                 ],
                 "source": {
@@ -579,35 +496,27 @@
                 "type": "ClassInheritance",
                 "owner": null,
                 "bounds": {
-                  "x": -555,
-                  "y": -790,
-                  "width": 175,
-                  "height": 160
+                  "x": -485,
+                  "y": -490,
+                  "width": 440,
+                  "height": 180
                 },
                 "path": [
                   {
                     "x": 5,
-                    "y": 160
+                    "y": 40
                   },
                   {
                     "x": 5,
-                    "y": 120
-                  },
-                  {
-                    "x": 175,
-                    "y": 120
-                  },
-                  {
-                    "x": 175,
                     "y": 0
                   },
                   {
-                    "x": 55,
+                    "x": 435,
                     "y": 0
                   },
                   {
-                    "x": 55,
-                    "y": 40
+                    "x": 435,
+                    "y": 180
                   }
                 ],
                 "source": {
@@ -701,26 +610,26 @@
                 "type": "ClassInheritance",
                 "owner": null,
                 "bounds": {
-                  "x": -505,
-                  "y": -970,
-                  "width": 250,
-                  "height": 220
+                  "x": -585,
+                  "y": -640,
+                  "width": 540,
+                  "height": 330
                 },
                 "path": [
                   {
-                    "x": 5,
-                    "y": 220
+                    "x": 535,
+                    "y": 330
+                  },
+                  {
+                    "x": 535,
+                    "y": 0
                   },
                   {
                     "x": 5,
                     "y": 0
                   },
                   {
-                    "x": 245,
-                    "y": 0
-                  },
-                  {
-                    "x": 245,
+                    "x": 5,
                     "y": 40
                   }
                 ],
@@ -758,34 +667,26 @@
                 "type": "ClassInheritance",
                 "owner": null,
                 "bounds": {
-                  "x": -380,
-                  "y": -970,
-                  "width": 165,
-                  "height": 870
+                  "x": -585,
+                  "y": -640,
+                  "width": 370,
+                  "height": 540
                 },
                 "path": [
                   {
-                    "x": 160,
-                    "y": 870
+                    "x": 365,
+                    "y": 540
                   },
                   {
-                    "x": 160,
-                    "y": 830
-                  },
-                  {
-                    "x": 0,
-                    "y": 830
-                  },
-                  {
-                    "x": 0,
+                    "x": 365,
                     "y": 0
                   },
                   {
-                    "x": 120,
+                    "x": 5,
                     "y": 0
                   },
                   {
-                    "x": 120,
+                    "x": 5,
                     "y": 40
                   }
                 ],
@@ -823,22 +724,22 @@
                 "type": "ClassOCLLink",
                 "owner": null,
                 "bounds": {
-                  "x": -470,
-                  "y": -620,
-                  "width": 470,
-                  "height": 591
+                  "x": -400,
+                  "y": -440,
+                  "width": 540,
+                  "height": 371
                 },
                 "path": [
                   {
-                    "x": 470,
-                    "y": 570
+                    "x": 540,
+                    "y": 350
                   },
                   {
-                    "x": 235,
-                    "y": 570
+                    "x": 270,
+                    "y": 350
                   },
                   {
-                    "x": 235,
+                    "x": 270,
                     "y": 10
                   },
                   {
@@ -869,33 +770,33 @@
                 "owner": null,
                 "bounds": {
                   "x": -640,
-                  "y": -620,
-                  "width": 225,
-                  "height": 791
+                  "y": -440,
+                  "width": 280,
+                  "height": 611
                 },
                 "path": [
                   {
                     "x": 40,
-                    "y": 770
+                    "y": 590
                   },
                   {
                     "x": 0,
-                    "y": 770
+                    "y": 590
                   },
                   {
                     "x": 0,
-                    "y": 680
+                    "y": 500
                   },
                   {
-                    "x": 225,
-                    "y": 680
+                    "x": 280,
+                    "y": 500
                   },
                   {
-                    "x": 225,
+                    "x": 280,
                     "y": 10
                   },
                   {
-                    "x": 170,
+                    "x": 240,
                     "y": 10
                   }
                 ],
@@ -1028,33 +929,33 @@
                 "owner": null,
                 "bounds": {
                   "x": -640,
-                  "y": -740,
-                  "width": 260,
-                  "height": 1111
+                  "y": -300,
+                  "width": 710,
+                  "height": 671
                 },
                 "path": [
                   {
                     "x": 40,
-                    "y": 1090
+                    "y": 650
                   },
                   {
                     "x": 0,
-                    "y": 1090
+                    "y": 650
                   },
                   {
                     "x": 0,
-                    "y": 1000
+                    "y": 560
                   },
                   {
-                    "x": 260,
-                    "y": 1000
+                    "x": 710,
+                    "y": 560
                   },
                   {
-                    "x": 260,
+                    "x": 710,
                     "y": 10
                   },
                   {
-                    "x": 220,
+                    "x": 670,
                     "y": 10
                   }
                 ],
@@ -1080,34 +981,26 @@
                 "type": "ClassOCLLink",
                 "owner": null,
                 "bounds": {
-                  "x": -340,
-                  "y": -870,
-                  "width": 220,
-                  "height": 1241
+                  "x": -500,
+                  "y": -570,
+                  "width": 200,
+                  "height": 941
                 },
                 "path": [
                   {
-                    "x": 40,
-                    "y": 1220
+                    "x": 200,
+                    "y": 920
                   },
                   {
-                    "x": 0,
-                    "y": 1220
+                    "x": 100,
+                    "y": 920
                   },
                   {
-                    "x": 0,
-                    "y": 1130
-                  },
-                  {
-                    "x": 220,
-                    "y": 1130
-                  },
-                  {
-                    "x": 220,
+                    "x": 100,
                     "y": 10
                   },
                   {
-                    "x": 160,
+                    "x": 0,
                     "y": 10
                   }
                 ],
@@ -1133,22 +1026,22 @@
                 "type": "ClassOCLLink",
                 "owner": null,
                 "bounds": {
-                  "x": -180,
-                  "y": -870,
-                  "width": 180,
-                  "height": 1241
+                  "x": -500,
+                  "y": -570,
+                  "width": 500,
+                  "height": 941
                 },
                 "path": [
                   {
-                    "x": 180,
-                    "y": 1220
+                    "x": 500,
+                    "y": 920
                   },
                   {
-                    "x": 90,
-                    "y": 1220
+                    "x": 250,
+                    "y": 920
                   },
                   {
-                    "x": 90,
+                    "x": 250,
                     "y": 10
                   },
                   {
@@ -1179,33 +1072,33 @@
                 "owner": null,
                 "bounds": {
                   "x": -640,
-                  "y": -870,
-                  "width": 500,
-                  "height": 1441
+                  "y": -570,
+                  "width": 210,
+                  "height": 1141
                 },
                 "path": [
                   {
                     "x": 40,
-                    "y": 1420
+                    "y": 1120
                   },
                   {
                     "x": 0,
-                    "y": 1420
+                    "y": 1120
                   },
                   {
                     "x": 0,
-                    "y": 1330
+                    "y": 1030
                   },
                   {
-                    "x": 500,
-                    "y": 1330
+                    "x": 210,
+                    "y": 1030
                   },
                   {
-                    "x": 500,
+                    "x": 210,
                     "y": 10
                   },
                   {
-                    "x": 460,
+                    "x": 140,
                     "y": 10
                   }
                 ],
@@ -1231,22 +1124,22 @@
                 "type": "ClassOCLLink",
                 "owner": null,
                 "bounds": {
-                  "x": -470,
-                  "y": -620,
-                  "width": 170,
-                  "height": 1191
+                  "x": -400,
+                  "y": -440,
+                  "width": 100,
+                  "height": 1011
                 },
                 "path": [
                   {
-                    "x": 170,
-                    "y": 1170
+                    "x": 100,
+                    "y": 990
                   },
                   {
-                    "x": 85,
-                    "y": 1170
+                    "x": 50,
+                    "y": 990
                   },
                   {
-                    "x": 85,
+                    "x": 50,
                     "y": 10
                   },
                   {
@@ -1330,33 +1223,33 @@
                 "owner": null,
                 "bounds": {
                   "x": -640,
-                  "y": -870,
-                  "width": 500,
-                  "height": 1641
+                  "y": -570,
+                  "width": 210,
+                  "height": 1341
                 },
                 "path": [
                   {
                     "x": 40,
-                    "y": 1620
+                    "y": 1320
                   },
                   {
                     "x": 0,
-                    "y": 1620
+                    "y": 1320
                   },
                   {
                     "x": 0,
-                    "y": 1530
+                    "y": 1230
                   },
                   {
-                    "x": 500,
-                    "y": 1530
+                    "x": 210,
+                    "y": 1230
                   },
                   {
-                    "x": 500,
+                    "x": 210,
                     "y": 10
                   },
                   {
-                    "x": 460,
+                    "x": 140,
                     "y": 10
                   }
                 ],
@@ -1382,34 +1275,26 @@
                 "type": "ClassOCLLink",
                 "owner": null,
                 "bounds": {
-                  "x": -340,
-                  "y": -870,
-                  "width": 220,
-                  "height": 1641
+                  "x": -500,
+                  "y": -570,
+                  "width": 200,
+                  "height": 1341
                 },
                 "path": [
                   {
-                    "x": 40,
-                    "y": 1620
+                    "x": 200,
+                    "y": 1320
                   },
                   {
-                    "x": 0,
-                    "y": 1620
+                    "x": 100,
+                    "y": 1320
                   },
                   {
-                    "x": 0,
-                    "y": 1530
-                  },
-                  {
-                    "x": 220,
-                    "y": 1530
-                  },
-                  {
-                    "x": 220,
+                    "x": 100,
                     "y": 10
                   },
                   {
-                    "x": 160,
+                    "x": 0,
                     "y": 10
                   }
                 ],
@@ -1435,22 +1320,22 @@
                 "type": "ClassOCLLink",
                 "owner": null,
                 "bounds": {
-                  "x": -180,
-                  "y": -870,
-                  "width": 180,
-                  "height": 1641
+                  "x": -500,
+                  "y": -570,
+                  "width": 500,
+                  "height": 1341
                 },
                 "path": [
                   {
-                    "x": 180,
-                    "y": 1620
+                    "x": 500,
+                    "y": 1320
                   },
                   {
-                    "x": 90,
-                    "y": 1620
+                    "x": 250,
+                    "y": 1320
                   },
                   {
-                    "x": 90,
+                    "x": 250,
                     "y": 10
                   },
                   {
@@ -1526,11 +1411,89 @@
                   "navigable": true
                 },
                 "isManuallyLayouted": false
+              },
+              "21875afc-893e-430a-9c88-c1aa2519944a": {
+                "id": "21875afc-893e-430a-9c88-c1aa2519944a",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": -535,
+                  "y": -410,
+                  "width": 10,
+                  "height": 90
+                },
+                "path": [
+                  {
+                    "x": 5,
+                    "y": 90
+                  },
+                  {
+                    "x": 5,
+                    "y": 0
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "d518573a-7801-48f1-b583-db8435e04a5e",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Down",
+                  "element": "f49b5a1f-98f2-4a65-95b4-746a451cbcb6",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
+              },
+              "6dbf13bc-d494-473b-ba9c-b2efb6e8200f": {
+                "id": "6dbf13bc-d494-473b-ba9c-b2efb6e8200f",
+                "name": "",
+                "type": "ClassOCLLink",
+                "owner": null,
+                "bounds": {
+                  "x": 260,
+                  "y": -340,
+                  "width": 85,
+                  "height": 71
+                },
+                "path": [
+                  {
+                    "x": 0,
+                    "y": 50
+                  },
+                  {
+                    "x": 80,
+                    "y": 50
+                  },
+                  {
+                    "x": 80,
+                    "y": 0
+                  }
+                ],
+                "source": {
+                  "direction": "Right",
+                  "element": "aec9eb9c-48f3-48cb-9397-86ba7c33cda8",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "target": {
+                  "direction": "Bottomleft",
+                  "element": "2cfaa984-87be-47e8-8af5-e4f0f73fafe0",
+                  "multiplicity": "",
+                  "role": "",
+                  "navigable": true
+                },
+                "isManuallyLayouted": false
               }
             },
             "assessments": {}
           },
-          "lastUpdate": "2026-12-15T14:11:26.598Z"
+          "lastUpdate": "2026-12-15T22:16:03.450Z"
         }
       ]
     },
@@ -1554,7 +1517,7 @@
       }
     }
   },
-  "exportedAt": "2026-12-15T14:11:37.873Z",
+  "exportedAt": "2026-12-15T22:16:17.364Z",
   "version": "2.0.0",
   "besserVersion": "8.11.0",
   "editorVersion": "8.11.0"

@@ -64,6 +64,8 @@ from besser.BUML.metamodel.structural import (  # noqa: E402
     BinaryAssociation, DomainModel, UNLIMITED_MAX_MULTIPLICITY,
 )
 
+from serdump.editor_v4 import for_besser  # noqa: E402
+
 FORMAT = "besser-abstraction-simple/1.0"
 
 
@@ -97,7 +99,7 @@ def load_model(path: str) -> DomainModel:
         raise SystemExit(f"falta el módulo '{e.name}', una dependencia de BESSER: use el python del entorno "
                          f"virtual de BESSER o instale sus dependencias (pip install -r <BESSER>/requirements.txt)")
     with open(path, encoding="utf-8") as f:
-        return process_class_diagram(class_diagram_json(json.load(f)))
+        return process_class_diagram(for_besser(class_diagram_json(json.load(f))))
 
 
 # ------------------------------------------------- nombres Java (java_template.py.j2)

@@ -1,0 +1,152 @@
+policy = sun.security.provider.PolicyFile@7cc355be
+Ignoring abstract class Person specified via --classlist or --testclass.
+PUBLIC MEMBERS=10
+
+USING METHODS:
+Adam.<init>()
+Eve.<init>()
+Man.<init>()
+Person.addToParents(Person)
+Person.getId()
+Person.getParents()
+Person.getSpouse()
+Person.removeFromParents(Person)
+Person.setSpouse(Person)
+Woman.<init>()
+Serializing objects to folder: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/serializedObjects
+Explorer = randoop.generation.ForwardGeneratorBEAllSeq@2d363fb3
+GENERATION PHASE. USING BUILDERS:
+Adam.<init>()
+Eve.<init>()
+Man.<init>()
+Person.addToParents(Person)
+Person.setSpouse(Person)
+Woman.<init>()
+
+Progress update: test inputs generated=0, failing inputs=0      (Tue Dec 15 19:52:19 ART 2026)
+>>> Iteration: 1, Gen: 4, Exec: 4, Build: 4, Excep: 0
+
+>>> Iteration: 2, Gen: 36, Exec: 36, Build: 26, Excep: 0
+
+>>> Iteration: 3, Gen: 23332, Exec: 23332, Build: 1480, Excep: 0
+
+Progress update: test inputs generated=90270, failing inputs=0      (Tue Dec 15 19:52:24 ART 2026)
+Progress update: test inputs generated=219010, failing inputs=0      (Tue Dec 15 19:52:29 ART 2026)
+Progress update: test inputs generated=353756, failing inputs=0      (Tue Dec 15 19:52:34 ART 2026)
+Progress update: test inputs generated=485316, failing inputs=0      (Tue Dec 15 19:52:39 ART 2026)
+Progress update: test inputs generated=614715, failing inputs=0      (Tue Dec 15 19:52:44 ART 2026)
+Progress update: test inputs generated=748064, failing inputs=0      (Tue Dec 15 19:52:49 ART 2026)
+Progress update: test inputs generated=880378, failing inputs=0      (Tue Dec 15 19:52:54 ART 2026)
+Progress update: test inputs generated=1009254, failing inputs=0      (Tue Dec 15 19:52:59 ART 2026)
+Progress update: test inputs generated=1139763, failing inputs=0      (Tue Dec 15 19:53:04 ART 2026)
+Progress update: test inputs generated=1266394, failing inputs=0      (Tue Dec 15 19:53:09 ART 2026)
+Progress update: test inputs generated=1395617, failing inputs=0      (Tue Dec 15 19:53:14 ART 2026)
+Progress update: test inputs generated=1528492, failing inputs=0      (Tue Dec 15 19:53:19 ART 2026)
+Progress update: test inputs generated=1663958, failing inputs=0      (Tue Dec 15 19:53:24 ART 2026)
+Progress update: test inputs generated=1800699, failing inputs=0      (Tue Dec 15 19:53:29 ART 2026)
+Progress update: test inputs generated=1939545, failing inputs=0      (Tue Dec 15 19:53:34 ART 2026)
+Progress update: test inputs generated=2078101, failing inputs=0      (Tue Dec 15 19:53:39 ART 2026)
+Progress update: test inputs generated=2214938, failing inputs=0      (Tue Dec 15 19:53:44 ART 2026)
+Progress update: test inputs generated=2356710, failing inputs=0      (Tue Dec 15 19:53:49 ART 2026)
+Progress update: test inputs generated=2494757, failing inputs=0      (Tue Dec 15 19:53:54 ART 2026)
+Progress update: test inputs generated=2634007, failing inputs=0      (Tue Dec 15 19:53:59 ART 2026)
+Progress update: test inputs generated=2768309, failing inputs=0      (Tue Dec 15 19:54:04 ART 2026)
+Progress update: test inputs generated=2897663, failing inputs=0      (Tue Dec 15 19:54:09 ART 2026)
+Progress update: test inputs generated=3031049, failing inputs=0      (Tue Dec 15 19:54:14 ART 2026)
+Progress update: test inputs generated=3162218, failing inputs=0      (Tue Dec 15 19:54:19 ART 2026)
+Progress update: test inputs generated=3290111, failing inputs=0      (Tue Dec 15 19:54:24 ART 2026)
+Progress update: test inputs generated=3422203, failing inputs=0      (Tue Dec 15 19:54:29 ART 2026)
+Progress update: test inputs generated=3555449, failing inputs=0      (Tue Dec 15 19:54:34 ART 2026)
+Progress update: test inputs generated=3696771, failing inputs=0      (Tue Dec 15 19:54:39 ART 2026)
+Progress update: test inputs generated=3831331, failing inputs=0      (Tue Dec 15 19:54:44 ART 2026)
+Progress update: test inputs generated=3964798, failing inputs=0      (Tue Dec 15 19:54:49 ART 2026)
+Progress update: test inputs generated=4092178, failing inputs=0      (Tue Dec 15 19:54:54 ART 2026)
+Progress update: test inputs generated=4217523, failing inputs=0      (Tue Dec 15 20:09:57 ART 2026)
+Progress update: test inputs generated=4324637, failing inputs=0      (Tue Dec 15 20:10:02 ART 2026)
+Progress update: test inputs generated=4436888, failing inputs=0      (Tue Dec 15 20:10:07 ART 2026)
+Progress update: test inputs generated=4561274, failing inputs=0      (Tue Dec 15 20:10:12 ART 2026)
+Progress update: test inputs generated=4686758, failing inputs=0      (Tue Dec 15 20:10:17 ART 2026)
+Progress update: test inputs generated=4802205, failing inputs=0      (Tue Dec 15 20:10:22 ART 2026)
+Progress update: test inputs generated=4920891, failing inputs=0      (Tue Dec 15 20:10:27 ART 2026)
+Progress update: test inputs generated=5040071, failing inputs=0      (Tue Dec 15 20:10:32 ART 2026)
+Progress update: test inputs generated=5148337, failing inputs=0      (Tue Dec 15 20:10:37 ART 2026)
+Progress update: test inputs generated=5255588, failing inputs=0      (Tue Dec 15 20:10:42 ART 2026)
+Progress update: test inputs generated=5382086, failing inputs=0      (Tue Dec 15 20:10:47 ART 2026)
+Progress update: test inputs generated=5507633, failing inputs=0      (Tue Dec 15 20:10:52 ART 2026)
+Progress update: test inputs generated=5637934, failing inputs=0      (Tue Dec 15 20:10:57 ART 2026)
+Progress update: test inputs generated=5764936, failing inputs=0      (Tue Dec 15 20:11:02 ART 2026)
+Progress update: test inputs generated=5888564, failing inputs=0      (Tue Dec 15 20:11:07 ART 2026)
+Progress update: test inputs generated=6018869, failing inputs=0      (Tue Dec 15 20:11:12 ART 2026)
+Progress update: test inputs generated=6141365, failing inputs=0      (Tue Dec 15 20:11:17 ART 2026)
+Progress update: test inputs generated=6261083, failing inputs=0      (Tue Dec 15 20:11:22 ART 2026)
+Progress update: test inputs generated=6374662, failing inputs=0      (Tue Dec 15 20:27:27 ART 2026)
+Progress update: test inputs generated=6490663, failing inputs=0      (Tue Dec 15 20:44:59 ART 2026)DEBUG: Stopping criteria reached
+
+Number of sequences explored: 6559200
+
+Number of builder sequences: 23190
+
+
+Bounded exhaustive generation time: 4162049ms
+
+Progress update: test inputs generated=6559199, failing inputs=0      (Tue Dec 15 21:01:41 ART 2026)
+Normal method executions:94337403
+Exceptional method executions:0
+
+Average method execution time (normal termination):      2,91e-05
+Average method execution time (exceptional termination): NaN
+
+No error-revealing tests to output
+
+Regression test output:
+Regression test count: 23190
+Writing JUnit tests...
+                                                                                                                                                                                                                                                                                                                                                                                                               
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest0.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest1.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest2.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest3.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest4.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest5.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest6.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest7.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest8.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest9.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest10.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest11.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest12.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest13.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest14.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest15.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest16.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest17.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest18.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest19.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest20.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest21.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest22.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest23.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest24.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest25.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest26.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest27.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest28.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest29.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest30.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest31.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest32.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest33.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest34.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest35.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest36.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest37.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest38.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest39.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest40.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest41.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest42.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest43.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest44.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest45.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest46.java
+Created file: /Users/marcelouva/Documents/investigacion/conformance-beapi/bounded-exhaustive-api-master/caseStudies/genealogyId/junit/RegressionTest.java

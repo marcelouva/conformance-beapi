@@ -11,6 +11,7 @@ import os
 import sys
 from typing import Tuple
 
+from .editor_v4 import for_besser
 from .errors import SerDumpError
 
 
@@ -42,7 +43,7 @@ class Bocl:
     # ------------------------------------------------------------------------------ modelos
     def domain_model(self, class_diagram: dict):
         """DomainModel de B-UML del diagrama de clases del editor (con sus restricciones OCL)."""
-        return self._process_class_diagram(class_diagram)
+        return self._process_class_diagram(for_besser(class_diagram))
 
     def object_model(self, class_diagram: dict, diagram: dict, domain):
         """ObjectModel de B-UML de un diagrama de objetos del editor.
@@ -57,9 +58,9 @@ class Bocl:
         def is_link(r):
             return r.get("type") == "ObjectLink"
 
-        objects_only = dict(model, referenceDiagramData=class_diagram["model"],
+        objects_only = dict(model, referenceDiagramData=for_besser(class_diagram)["model"],
                             relationships={k: r for k, r in model["relationships"].items() if not is_link(r)})
-        om = self._process_object_diagram(dict(diagram, model=objects_only), domain)
+        om = self._process_object_diagram(for_besser(dict(diagram, model=objects_only)), domain)
         # name_ y no name: si la clase tiene un atributo 'name' (Author, Library), Object.name devuelve su valor
         objects = {(getattr(o, "name_", None) or o.name): o for o in om.objects}
         element_name = {k: e["name"] for k, e in model["elements"].items()}
