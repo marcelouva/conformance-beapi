@@ -122,16 +122,26 @@ def is_kind_of(classifier, class_name: str) -> bool:
 
 
 def _kind_of_evaluator(Evaluator):
-    """Evaluator de B-OCL que elige los objetos por 'es de la clase o de una subclase'.
+    """Evaluator de B-OCL con dos correcciones: la herencia y las asociaciones reflexivas.
 
+    Herencia: elige los objetos por 'es de la clase o de una subclase'.
     B-OCL compara el nombre exacto de la clase al elegir los objetos de contexto, en allInstances() y
     en los iteradores (closure, forAll, ...). Con herencia (Person <- Man <- Adam) un invariante de
-    Person no veía a ningún Man ni Woman."""
+    Person no veía a ningún Man ni Woman.
+
+    Asociaciones reflexivas: al navegar un rol, B-OCL devuelve el objeto de ese extremo en todos los links
+    del objeto, aunque sea él mismo. Si Adam tiene de progenitora a Eve, Eve.parents daba [Eve] y no []."""
     from bocl.evaluator import LoopExp
 
     class KindOfEvaluator(Evaluator):
         def get_valid_objects(self, context_name, objs):
             return [o for o in objs.instances if is_kind_of(o.classifier, context_name)]
+
+        def check_in_link_ends(self, obj, source):
+            """Objetos enlazados a obj por el rol source: obj tiene que estar en el otro extremo del link."""
+            return [end.object for link in obj.links for end in link.connections
+                    if end.association_end.name == source.name
+                    and any(other is not end and other.object is obj for other in link.connections)]
 
         def update_logical_exp(self, tree, logical_exp, obj):
             if isinstance(tree, LoopExp) and obj is not None and hasattr(obj, "classifier") \

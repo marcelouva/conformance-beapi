@@ -100,9 +100,10 @@ def find_relationship(index: dict, link: dict):
 
 # ------------------------------------------------------------ ObjectGraph -> diagrama de objetos
 def graph_to_structure(graph: ObjectGraph, abstraction: Abstraction, index: dict) -> Tuple[dict, List[str]]:
-    """El grafo como objetos con sus valores y links sin repetir (A.rol -> B y B.opuesto -> A son un solo
-    link). Devuelve (estructura, clases de los objetos que no se pueden dibujar: no están en la función de
-    abstracción o en el diagrama de clases)."""
+    """El grafo como objetos con sus valores y links sin repetir: A.rol -> B y B.opuesto -> A son un solo
+    link, pero A.rol -> B y B.rol -> A son dos (p.ej. spouse entre dos personas). Devuelve
+    (estructura, clases de los objetos que no se pueden dibujar: no están en la función de abstracción o en
+    el diagrama de clases)."""
     objects, links, seen, skipped = [], [], set(), []
     for obj in graph.objects.values():
         if not obj.known or obj.class_name not in index["classes"]:
@@ -121,7 +122,7 @@ def graph_to_structure(graph: ObjectGraph, abstraction: Abstraction, index: dict
             if isinstance(targets, ReadError) or end is None:
                 continue
             for target in targets:
-                key = (end.association, frozenset((obj.oid, target)))
+                key = (end.association, frozenset(((role, target), (end.opposite, obj.oid))))
                 if target not in drawn or key in seen:
                     continue
                 seen.add(key)
