@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compara dos carpetas de salidas de regression.sh (antes y después de un cambio).
 
-    python3 tests/serdump/compare_outputs.py ANTES DESPUES
+    python3 test/python/serdump/compare_outputs.py ANTES DESPUES
 
 Compara todos los archivos de ANTES con los del mismo nombre en DESPUES, después de normalizar lo que
 cambia en cada corrida aunque el programa sea el mismo:

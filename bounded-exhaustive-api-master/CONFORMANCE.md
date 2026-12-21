@@ -12,7 +12,7 @@ implementación permite y el modelo prohíbe.
 ```
   src/*.java ──javac──> bin/*.class ──BEAPI──> serializedObjects/<Clase>.ser
                                                       │
-  <modelo>.json ──abstraction_function_v2.py──> <modelo>.abstraction.txt
+  <modelo>.json ──python -m abstraction──> <modelo>.abstraction.json
                                                       │
                                                  ser_dump.py
                                                       │
@@ -22,6 +22,27 @@ implementación permite y el modelo prohíbe.
 ```
 
 Todo el proceso lo ejecuta `run-case.sh`.
+
+## Evaluar un proyecto JSON existente
+
+Si el proyecto exportado por el editor ya contiene diagramas de clases y de objetos, se pueden
+evaluar sus invariantes sin volver a leer los archivos `.ser`:
+
+```sh
+PYTHONPATH=src/python $BESSER_HOME/venv/bin/python -m serdump.run_bocl proyecto_con_objetos.json > informe.txt
+```
+
+El script usa BESSER y B-OCL, evalúa cada diagrama de objetos respecto del diagrama de clases al que
+hace referencia y muestra el resultado de cada invariante. Informa errores de conversión, de análisis
+OCL y de evaluación, con el tipo y el mensaje de la excepción. También advierte sobre operaciones
+con soporte limitado o desconocido: esos resultados no son fiables y la detección no es exhaustiva.
+Los diagramas v3 y v4 deben usar la misma versión para cada par de clases y objetos.
+
+El código de salida es `0` si todos los invariantes evaluados se cumplen sin avisos, `1` si hay
+violaciones sin errores ni avisos, y `2` si hay errores, invariantes no evaluados o avisos, aunque
+también existan violaciones. Un contexto sin objetos se considera cumplido por vacuidad. El JSON se
+carga completo en memoria; para proyectos muy grandes conviene generar proyectos más pequeños con
+`ser_dump.py --buml-instances` o `--buml-split`.
 
 ## Requisitos
 
@@ -54,7 +75,7 @@ Hay que regenerar el jar (`-j`) después de modificar el código de BEAPI en `sr
 El modelo es un proyecto exportado del editor web de BESSER, y los invariantes están escritos en
 OCL. Para interpretarlos se usa el propio código de BESSER, en dos pasos:
 
-- **Función de abstracción** (`abstraction_function_v2.py`): usa el convertidor de BESSER
+- **Función de abstracción** (`src/python/abstraction`): usa el convertidor de BESSER
   (`process_class_diagram`) para convertir el `.json` a un `DomainModel` de B-UML y recorrer sus
   clases, atributos, asociaciones y herencia.
 - **Conformidad** (`ser_dump.py --conformance`): arma con BESSER los diagramas de objetos
@@ -66,10 +87,17 @@ parte del **repositorio** de BESSER (`~/Documents/investigacion/BESSER`). Ese re
 instalado en modo editable (`pip install -e`) en su entorno virtual, así que los scripts usan ese
 código y no otra versión de `besser`.
 
-`BESSER_HOME` le indica a los scripts dónde está ese repositorio. Si `besser` no se puede importar,
-`abstraction_function_v2.py` y `ser_dump.py` lo buscan en `BESSER_HOME` y, si no está definida, en
-las carpetas superiores a la del script. El repositorio de BESSER no queda en ninguna de ellas, así
-que hace falta la variable. El script `run-case.sh` la define con el valor por defecto de la tabla.
+`BESSER_HOME` les indica a los scripts dónde está ese repositorio. No todos la usan igual:
+
+- **`ser_dump.py --conformance` y `serdump.run_bocl`**: si está definida, usan ese BESSER aunque haya otro
+  instalado; si la ruta no contiene `besser/BUML`, terminan con error. Si no está definida, usan el
+  `besser` instalado o lo buscan en las carpetas superiores a la del script.
+- **`src/python/abstraction`**: usa primero el `besser` instalado. Solo si no lo puede importar
+  lo busca en `BESSER_HOME` y en las carpetas superiores.
+
+Con el Python del entorno virtual de BESSER, `besser` ya está instalado y la variable es opcional.
+`run-case.sh` la define siempre, con el valor por defecto de la tabla. `ser_dump.py` muestra qué
+BESSER usó en la línea `BESSER: ...` de su salida.
 
 BESSER necesita Python ≥ 3.11 y sus dependencias (antlr4, bocl, ...), instaladas en un entorno
 virtual dentro del repositorio. Los dos pasos anteriores se ejecutan con ese Python
@@ -90,32 +118,41 @@ modelo.
 
 ### Cómo se obtiene
 
-`abstraction_function_v2.py` la genera a partir del modelo (`<modelo>.json`) y la escribe en
-`<modelo>.abstraction.txt`. No lee el código Java: el nombre del getter sale del nombre del
+`src/python/abstraction` la genera a partir del modelo (`<modelo>.json`) y la escribe en
+`<modelo>.abstraction.json`. No lee el código Java: el nombre del getter sale del nombre del
 atributo o del rol en el modelo (`parents` → `getParents`). El script la regenera si falta, si el
 modelo es más nuevo o con `-a`.
 
-Fragmento de `caseStudies/genealogy/genealogy.abstraction.txt`:
+Fragmento de `caseStudies/genealogy/genealogy.abstraction.json` (formato `besser-abstraction/2.0`,
+documentado en `src/python/abstraction/function.py`):
 
+```json
+"Adam": {
+  "abstract": false,
+  "extends": ["Man"],
+  "attributes": {},
+  "associations": {
+    "parents": {
+      "type": "Person",
+      "multiplicity": "0..*",
+      "getter": "getParents",
+      "opposite": "children",
+      "association": "is_child_of",
+      "inherited_from": "Person"
+    },
+    ...
 ```
-Class Adam extends Man
-    getters:
-        (ninguno)
-    associations:
-        parents  Person[0..*]  getParents  opposite: children    (is_child_of)   (de Person)
-        spouse   Person[0..1]  getSpouse   opposite: spouse_of   (is_coupled_with)   (de Person)
-```
 
-Cada línea de `associations` indica:
+Cada atributo tiene solo `type` (tipo B-UML) y `getter`. Cada rol tiene siempre estas claves:
 
-| Campo | Ejemplo | Significado |
+| Clave | Ejemplo | Significado |
 |---|---|---|
-| rol | `parents` | extremo de la asociación que la clase puede navegar |
-| tipo y multiplicidad | `Person[0..*]` | clase del otro extremo; con `*`, el getter devuelve una `List` |
-| getter | `getParents` | método Java que se invoca |
-| `opposite` | `children` | rol del otro extremo de la misma asociación |
-| asociación | `is_child_of` | nombre de la asociación en el modelo |
-| `de <Clase>` | `de Person` | extremo heredado de esa superclase |
+| clave del rol | `parents` | extremo de la asociación que la clase puede navegar |
+| `type`, `multiplicity` | `Person`, `0..*` | clase del otro extremo; con `*`, el getter devuelve una `List` |
+| `getter` | `getParents` | método Java que se invoca |
+| `opposite` | `children` | rol del otro extremo de la misma asociación (`null` si no tiene) |
+| `association` | `is_child_of` | nombre de la asociación en el modelo |
+| `inherited_from` | `Person` | superclase de la que se hereda el rol (`null` si es propio) |
 
 Cada clase lista también lo que hereda. Para leer un objeto alcanza con la sección de su clase.
 
@@ -131,7 +168,8 @@ En `ser_dump.py`, para cada objeto raíz de cada `.ser`:
    - `serializedObjects.txt`, con los valores leídos: `Adam_1(parents=[], spouse=Eve_1)`.
    - un diagrama de objetos B-UML por instancia (`serializedObjects_buml.json`). Con `opposite`,
      si los dos extremos son navegables (`A_1.x → B_1` y `B_1.y → A_1`), se reconocen como el mismo
-     link y se dibuja uno solo.
+     link y se dibuja uno solo. Si los dos objetos se enlazan por el mismo rol (`Adam_1.spouse → Eve_1`
+     y `Eve_1.spouse → Adam_1`), son dos links.
    - la entrada de B-OCL, que evalúa los invariantes sobre esos diagramas.
 
 La función de abstracción también muestra dónde el código se aparta del modelo. Si el modelo tiene
@@ -168,7 +206,7 @@ caseStudies/genealogy/
 │   ├── scope3.properties
 │   └── testclasses.txt             (opcional)
 │
-├── genealogy.abstraction.txt       generado: qué getter Java lee cada atributo y rol del modelo
+├── genealogy.abstraction.json      generado: qué getter Java lee cada atributo y rol del modelo
 ├── bin/                            generado: clases compiladas
 ├── beapi.log                       generado: salida de BEAPI
 ├── junit/                          generado: tests de regresión de BEAPI
@@ -196,9 +234,9 @@ En el editor web de BESSER, exportar el proyecto como JSON y guardarlo como
 `caseStudies/micaso/micaso.json`. Tiene que contener el diagrama de clases con los invariantes OCL.
 
 El script toma como modelo el único `.json` del caso que no sea una salida (`*_buml.json`,
-`*.abstraction.json`). Si hay otros `.json` en la carpeta (en genealogy, por ejemplo, está
-`genealogy_do.json`), el script no puede elegir y hay que indicar el modelo con
-`-m caseStudies/micaso/micaso.json`.
+`*.abstraction.json`). Si hay otros `.json` en la carpeta, el script no puede elegir y hay que
+indicar el modelo con `-m caseStudies/micaso/micaso.json`. Si el proyecto tiene varios diagramas de
+clases, se usa el que estaba activo en el editor al exportarlo.
 
 La navegabilidad de las asociaciones la define el modelo. Cada extremo navegable se lee del objeto
 Java con un getter (ver el paso 3).
@@ -285,7 +323,7 @@ Para `String`, por ejemplo, el valor se escribe así: `String:"Messi"` (con `CLA
 **`scope3.properties`**: las cotas de la generación exhaustiva.
 
 ```
-max.objects=2            # máximo de objetos de cada clase en una estructura
+max.objects=3            # máximo de objetos de cada clase en una estructura
 max.array.objects=2      # máximo de elementos en arreglos y colecciones
 save.array.null=false
 omit.fields= id|nextId   # campos que no cuentan para decidir si dos objetos son distintos
@@ -299,10 +337,13 @@ repetidos.
 
 - Si no existe, se usan todas las clases de `src/`.
 - Cada clase de la lista produce su propio `<Clase>.ser`. Un objeto se guarda en el archivo de su
-  clase y en el de cada superclase de la lista. En genealogy, con `Person` en la lista, sus
-  20 objetos repiten los de `Man` y `Woman` (50 instancias en total); sin `Person` quedan 30.
+  clase y en el de cada superclase de la lista. En genealogy, que usa todas las clases, las
+  292 instancias de `Person.ser` repiten las de `Man.ser` y `Woman.ser` (730 en total), y las de
+  `Adam.ser` y `Eve.ser` también están en estos dos. Los totales del informe cuentan esas
+  repeticiones.
 - Una clase que no es del caso, como `java.time.LocalDate`, se agrega a la lista o con
-  `-c java.time.LocalDate`.
+  `-c java.time.LocalDate`. Sirve para construir valores: `ser_dump.py` omite su `.ser`, porque no es
+  una clase del modelo, y lo avisa (`se omiten ...: no son clases de la función de abstracción`).
 
 ### 5. Ejecutar
 
@@ -315,6 +356,9 @@ Para las primeras pruebas conviene un límite de tiempo corto y pocas instancias
 ```bash
 ./run-case.sh micaso -t 300 -n 1-50
 ```
+
+`-n` solo limita los diagramas B-UML y la conformidad: `serializedObjects.txt` contiene siempre todas
+las instancias.
 
 El script muestra cada paso:
 
@@ -336,8 +380,8 @@ Y termina con un resumen de la conformidad por invariante.
 
    ```
    ## Instancia 3  (Adam.ser #3, raíz Adam_1, 2 objetos)
-   Adam_1(parents=[], spouse=Eve_1)
-   Eve_1(parents=[], spouse=Adam_1)
+   Adam_1(parents=[Eve_1], spouse=null)
+   Eve_1(parents=[], spouse=null)
    ```
 
    Si aparece `!error(...)`, falta un getter o no coincide con el modelo. Si aparece `?`, la clase
@@ -351,7 +395,11 @@ Y termina con un resumen de la conformidad por invariante.
    | `PASS` | el invariante se cumple en la instancia |
    | `VIOLATED` | la instancia viola el invariante |
    | `NOT EVALUATED` | B-OCL no pudo evaluar la expresión (operación no soportada, error de traducción) |
-   | `NO OBJECTS` | la instancia no tiene objetos de la clase de contexto del invariante |
+   | `NO OBJECTS` | la instancia no tiene objetos de la clase de contexto ni de sus subclases: el invariante se cumple por vacuidad |
+
+   Las instancias violadas por los mismos objetos se agrupan, y se muestran 10 grupos por invariante.
+   Para verlos todos hay que ejecutar `ser_dump.py` con `--conformance-groups 0` (ver
+   [Uso directo de `ser_dump.py`](#uso-directo-de-ser_dumppy)).
 
 4. **`serializedObjects_buml.json`**: se puede abrir en el editor web de BESSER para ver los
    diagramas de objetos.
@@ -377,24 +425,94 @@ Cuándo se regenera cada cosa:
 - **`bin/`**: se borra y se recompila en cada corrida.
 - **`serializedObjects/`**: se vacía antes de correr BEAPI, para que no queden `.ser` de corridas
   anteriores (salvo con `-k`).
-- **`<modelo>.abstraction.txt`**: se genera si no existe o si el `.json` del modelo es más nuevo
+- **`<modelo>.abstraction.json`**: se genera si no existe o si el `.json` del modelo es más nuevo
   (por ejemplo, después de exportarlo de nuevo de BESSER). Con `-a` se genera siempre.
 
+## Uso directo de `ser_dump.py`
+
+`run-case.sh` ejecuta `ser_dump.py` en el paso 5. Conviene llamarlo directamente para usar opciones que
+`run-case.sh` no ofrece, o para rehacer las salidas sin recompilar. El código está en el paquete
+`serdump/`; la línea de comandos, en `serdump/cli.py`.
+
+```bash
+# el mismo análisis que el paso 5, con todos los grupos de violaciones
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home
+export BESSER_HOME=~/Documents/investigacion/BESSER
+PYTHONPATH=src/python $BESSER_HOME/venv/bin/python -m serdump caseStudies/genealogy/serializedObjects \
+    -a caseStudies/genealogy/genealogy.abstraction.json \
+    --buml caseStudies/genealogy/genealogy.json \
+    --conformance --conformance-groups 0
+
+# solo el texto: alcanza con python3 y un JDK, sin BESSER
+PYTHONPATH=src/python python3 -m serdump caseStudies/genealogy/serializedObjects \
+    -a caseStudies/genealogy/genealogy.abstraction.json
+```
+
+El primer argumento es un archivo `.ser` o una carpeta. De una carpeta se leen, en orden alfabético,
+los `<Clase>.ser` de las clases de la función de abstracción.
+
+| Opción | Qué hace | Por defecto |
+|---|---|---|
+| `-a`, `--abstraction` | función de abstracción (`.txt` o `.json`); obligatoria | — |
+| `-cp`, `--classpath` | clases Java compiladas | `bin/` junto al `.ser` o a la carpeta |
+| `-o`, `--output` | archivo de texto | `<ser>.txt` o `<carpeta>.txt` |
+| `--max N` | leer solo las primeras N instancias (en total); limita todas las salidas | todas |
+| `--java-home DIR` | JDK a usar | `JAVA_HOME` o el del `PATH` |
+| `--buml PROYECTO.json` | proyecto con el modelo; escribe una copia con un diagrama de objetos por instancia | sin salida B-UML |
+| `--buml-output ARCHIVO` | proyecto de salida | `<ser>_buml.json` o `<carpeta>_buml.json` |
+| `--buml-instances LISTA` | instancias que pasan a B-UML y a la conformidad, p. ej. `1,3,5-8` | todas las leídas |
+| `--buml-split` | un proyecto por instancia: `<salida>_<n>.json` | un solo proyecto |
+| `--no-txt` | no escribir el texto | se escribe |
+| `--conformance` | evaluar los invariantes y escribir `<salida B-UML>_conformance.txt` | no se evalúan |
+| `--conformance-groups N` | grupos de violaciones que se muestran por invariante; `0` = todos | 10 |
+
+- `--conformance`, `--buml-output`, `--buml-instances`, `--buml-split` y `--no-txt` necesitan `--buml`.
+- `--conformance` necesita el Python de BESSER. Si falta, el script termina antes de leer los `.ser`.
+- Con `--buml-split` se escribe un solo informe de conformidad, para todas las instancias.
+- `--conformance` siempre escribe también el proyecto B-UML, que puede ser muy grande (3,8 GB para las
+  58.290 instancias de genealogyId). Los diagramas se guardan en memoria: si son muchos, conviene
+  limitarlos con `--buml-instances`.
+
+**Código de salida:** `0` si terminó, `1` si hubo un error (`error: ...`) y `2` si los argumentos no son
+válidos para la línea de comandos. A diferencia de `serdump.run_bocl`, las violaciones y los invariantes no
+evaluados no lo cambian: hay que mirar el informe.
 
 ## Limitaciones conocidas de B-OCL
 
-B-OCL (paquete `bocl` 1.0.1) no evalúa correctamente algunas restricciones OCL. 
-Por ejemplo, para el caso de estudio genealogy se presentan algunas limitaciones encontradas.
+B-OCL (paquete `bocl` 1.0.1) no evalúa correctamente algunas construcciones de OCL. Las de la primera
+tabla son las más delicadas, porque dan un resultado equivocado sin informar un error.
 
-| Construcción | Efecto | Alternativa |
+| Construcción | Resultado incorrecto | Alternativa |
 |---|---|---|
-| contexto con subclases | B-OCL solo evalúa los objetos de la clase exacta del contexto: un invariante de `Person` da `NO OBJECTS` si todos son `Man`, `Woman`, etc. | — |
-| `oclIsTypeOf(...)` sobre un rol | compara el tipo declarado del extremo y no el del objeto: da `VIOLATED` falsos | — |
-| `isEmpty()` | no implementada: `NOT EVALUATED` | `->size() = 0` |
-| `oclIsKindOf(...)` | no soportada: `NOT EVALUATED` | — |
-| navegación a objetos y `self` | `self = self.spouse.spouse` no se traduce | — |
-| `Clase::allInstances()->size()` | no se traduce | — |
-| `closure(...)`, `exists` con dos iteradores | dan resultados incorrectos | — |
+| `closure(...)` | `->closure(r)->excludes(self)` da siempre `PASS` | — |
+| `forAll(...)` sobre una colección vacía | da falso en lugar de verdadero: `VIOLATED` falsos | — |
+| `exists(p, q \| ...)` con dos iteradores | `p` y `q` toman siempre el mismo objeto: `VIOLATED` falsos | un `exists` por cada condición, unidos con `and`, si no comparan `p` con `q` |
+| `rol.oclIsTypeOf(...)` | compara el tipo declarado del extremo y no el del objeto: `VIOLATED` falsos | — |
+| `matches(...)` | se toma siempre como verdadera | — |
 
-El informe de conformidad indica en cada `NOT EVALUATED` qué operación no está soportada y, cuando
-la hay, sugiere una alternativa.
+Estas dan `NOT EVALUATED`:
+
+| Construcción | Alternativa |
+|---|---|
+| `->isEmpty()` | `->size() = 0` |
+| `->notEmpty()` | `->size() > 0` |
+| `oclIsKindOf(...)` | — |
+| `self.oclIsTypeOf(...)` | — |
+| `->intersection(...)` | — |
+| comparar objetos o `null` (`self.spouse.spouse = self`, `self.spouse <> null`) | — |
+| `Clase::allInstances()->size()` | — |
+
+El informe muestra en cada `NOT EVALUATED` el error original de BESSER o B-OCL, sin interpretarlo: un
+`SyntaxError` o un `TypeError` suele indicar una de estas construcciones. Cuando un invariante usa
+operaciones no soportadas y aun así da `PASS`, el informe lo marca con `*` y lo explica en el detalle.
+Esa marca no cubre `forAll`, `exists` ni `oclIsTypeOf`, ni los `VIOLATED` falsos.
+
+### Correcciones que hace `serdump`
+
+`serdump/bocl.py` corrige dos errores de B-OCL sin modificar la librería instalada. Las usan
+`ser_dump.py` y `serdump.run_bocl`:
+
+- **Herencia.** B-OCL solo considera los objetos de la clase exacta del contexto. Con la corrección, un
+  invariante de `Person` también se evalúa en los objetos `Man`, `Woman`, `Adam` y `Eve`.
+- **Asociaciones reflexivas.** Al navegar un rol entre objetos de la misma clase, B-OCL puede devolver
+  el propio objeto: si Eve es progenitora de Adam, `Eve.parents` daba `[Eve]`. Ahora da `[]`.

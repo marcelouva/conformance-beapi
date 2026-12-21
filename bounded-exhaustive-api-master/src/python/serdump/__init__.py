@@ -14,5 +14,5 @@ Módulos, de lo más básico a lo más general:
     conformance     ConformanceChecker (evalúa los invariantes) y ConformanceReport (escribe el informe)
     cli             la línea de comandos: Options, parse_options, run, main
 
-El punto de entrada es ser_dump.py, en la carpeta de arriba.
+El punto de entrada es __main__.py: PYTHONPATH=src/python python3 -m serdump.
 """

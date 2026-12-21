@@ -20,7 +20,7 @@
 # Pasos:
 #   1. Agrega "implements java.io.Serializable" a las clases de src/ que lo necesitan.
 #   2. Compila src/ con Java 8 en CASO/bin (y genera el jar de BEAPI si no existe).
-#   3. Genera la función de abstracción CASO/<modelo>.abstraction.txt a partir del modelo B-UML,
+#   3. Genera la función de abstracción CASO/<modelo>.abstraction.json a partir del modelo B-UML,
 #      salvo que ya exista y sea más nueva que el modelo (-a fuerza regenerarla). Si el código Java
 #      no tiene el getter de algún atributo o rol del modelo, ser_dump lo marca como !error(...).
 #   4. Ejecuta BEAPI: deja un <Clase>.ser por clase en CASO/serializedObjects/.
@@ -202,13 +202,13 @@ compile_case() {
 
 # ------------------------------------------------------------- paso 3: función de abstracción
 make_abstraction() {
-  ABSTRACTION="${MODEL%.json}.abstraction.txt"
+  ABSTRACTION="${MODEL%.json}.abstraction.json"
   # -nt: el modelo es más nuevo (p. ej. se volvió a exportar de BESSER)
   if [ -f "$ABSTRACTION" ] && [ "$REBUILD_ABSTRACTION" -eq 0 ] && ! [ "$MODEL" -nt "$ABSTRACTION" ]; then
     echo "  usando $ABSTRACTION (al día con el modelo; -a para regenerarla)"
     return
   fi
-  BESSER_HOME="$BESSER_HOME" "$BESSER_PYTHON" abstraction_function_v2.py "$MODEL" -f "$ABSTRACTION"
+  BESSER_HOME="$BESSER_HOME" PYTHONPATH="$PWD/src/python" "$BESSER_PYTHON" -m abstraction "$MODEL" -f "$ABSTRACTION"
 }
 
 # ------------------------------------------------------------------------------- paso 4: BEAPI
@@ -274,7 +274,7 @@ run_ser_dump() {
   [ -d "$SER_DIR" ] || die "no existe $SER_DIR: ejecute sin -k para correr BEAPI"
   local args=("$SER_DIR" -a "$ABSTRACTION" -cp "$BIN" --java-home "$JAVA_HOME" --buml "$MODEL" --conformance)
   [ -z "$INSTANCES" ] || args+=(--buml-instances "$INSTANCES")
-  BESSER_HOME="$BESSER_HOME" "$BESSER_PYTHON" ser_dump.py "${args[@]}"
+  BESSER_HOME="$BESSER_HOME" PYTHONPATH="$PWD/src/python" "$BESSER_PYTHON" -m serdump "${args[@]}"
 }
 
 # ------------------------------------------------------------------------------------- principal

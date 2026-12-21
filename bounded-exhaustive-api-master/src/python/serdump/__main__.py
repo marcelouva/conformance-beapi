@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """Lee los objetos serializados por BEAPI (.ser) y los escribe en forma legible.
 De cada objeto se lee qué atributos y asociaciones se quieren mostrar, según la función de abstracción.
-La función de abstracción define qué información de cada objeto se desea visualizar.El script
-abstraction_function_v2.py es el encargado de definir la función de abstracción, el .txt o el .json que
-allí se define, qué getter devuelve cada atributo y cada extremo de asociación. 
+La función de abstracción define qué información de cada objeto se desea visualizar: el .json que
+genera el paquete abstraction (python -m abstraction) dice qué getter devuelve cada atributo y cada
+extremo de asociación.
 Los getters se invocan por reflection en la JVM, así que el código Java del modelo (.class) tiene que 
 estar en el classpath.
 
 Uso:
-    python3 ser_dump.py SER -a ABSTRACCION [-cp CLASSPATH] [-o SALIDA] [--max N] [--java-home DIR]
+    PYTHONPATH=src/python python3 -m serdump SER -a ABSTRACCION [-cp CLASSPATH] [-o SALIDA] [--max N] [--java-home DIR]
 
     SER          archivo .ser escrito por BEAPI, o la carpeta donde BEAPI deja un .ser por clase
                  (la carpeta que recibe --serialize-objects, p.ej. serializedObjects/). Con una carpeta se leen
                  todos sus .ser en orden alfabético y se escribe un solo .txt: una sección por archivo
                  ("# ===== Adam.ser =====") y las instancias numeradas de corrido
                  ("## Instancia 12  (Adam.ser #3, raíz ...)").
-    -a           función de abstracción (.txt o .json de abstraction_function_v2.py)
+    -a           función de abstracción (.json generado con python -m abstraction)
     -cp          clases Java compiladas del modelo (por defecto, la carpeta bin/ junto al .ser o a la carpeta)
     -o           archivo de salida (por defecto, el .ser con extensión .txt; con una carpeta, <carpeta>.txt)
     --max        escribir solo las primeras N instancias (en total)
@@ -36,14 +36,14 @@ Uso:
     --conformance-groups N grupos de objetos violadores que se muestran por invariante (10; 0 = todos)
 
 Ejemplos (desde bounded-exhaustive-api-master):
-    python3 ser_dump.py caseStudies/genealogy/serializedObjects \\
-        -a caseStudies/genealogy/genealogy.abstraction.txt      # -> caseStudies/genealogy/serializedObjects.txt
+    PYTHONPATH=src/python python3 -m serdump caseStudies/genealogy/serializedObjects \\
+        -a caseStudies/genealogy/genealogy.abstraction.json      # -> caseStudies/genealogy/serializedObjects.txt
 
-    python3 ser_dump.py caseStudies/nuevo_booking/booking_obj.ser \\
-        -a caseStudies/nuevo_booking/nuevo_booking.abstraction.txt
+    PYTHONPATH=src/python python3 -m serdump caseStudies/nuevo_booking/booking_obj.ser \\
+        -a caseStudies/nuevo_booking/nuevo_booking.abstraction.json
 
-    python3 ser_dump.py caseStudies/nuevo_booking/booking_obj.ser \\
-        -a caseStudies/nuevo_booking/nuevo_booking.abstraction.txt \\
+    PYTHONPATH=src/python python3 -m serdump caseStudies/nuevo_booking/booking_obj.ser \\
+        -a caseStudies/nuevo_booking/nuevo_booking.abstraction.json \\
         --buml caseStudies/nuevo_booking/nuevo_booking.json --buml-instances 1-20
 
 Notación de la salida, una instancia (un objeto raíz del .ser) por bloque:
@@ -56,7 +56,7 @@ objetos enlazados ([...] si el extremo es múltiple).
 Estructura: el código está en el paquete serdump/ (ver serdump/__init__.py); este archivo es sólo el
 punto de entrada.
 
-    abstraction.Abstraction      función de abstracción leída del .txt o .json
+    abstraction.Abstraction      función de abstracción leída del .json
          |
     java_reader.JavaSerReader    deserializa el .ser en la JVM (serdump/SerDump.java) y llama a los getters
          |                         -> graph.ObjectGraph (un grafo por objeto raíz, sin nada de Java)

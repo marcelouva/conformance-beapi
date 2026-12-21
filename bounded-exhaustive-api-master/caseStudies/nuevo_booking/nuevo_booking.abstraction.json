@@ -1,5 +1,5 @@
 {
-  "format": "besser-abstraction-simple/1.0",
+  "format": "besser-abstraction/2.0",
   "model": "Hotel",
   "enumerations": {
     "BookingStatus": [
@@ -49,35 +49,40 @@
           "multiplicity": "1",
           "getter": "getBooking_contact",
           "opposite": "bookings",
-          "association": "Booking_Person"
+          "association": "Booking_Person",
+          "inherited_from": null
         },
         "guests": {
           "type": "Guest",
           "multiplicity": "1..*",
           "getter": "getGuests",
           "opposite": "staying",
-          "association": "Booking_Guest"
+          "association": "Booking_Guest",
+          "inherited_from": null
         },
         "invoice": {
           "type": "Invoice",
           "multiplicity": "0..1",
           "getter": "getInvoice",
           "opposite": "booking",
-          "association": "Booking_Invoice"
+          "association": "Booking_Invoice",
+          "inherited_from": null
         },
         "managed_by": {
           "type": "Employee",
           "multiplicity": "1",
           "getter": "getManaged_by",
           "opposite": "manages",
-          "association": "Employee_Booking"
+          "association": "Employee_Booking",
+          "inherited_from": null
         },
         "rooms": {
           "type": "Room",
           "multiplicity": "1..*",
           "getter": "getRooms",
           "opposite": "booking",
-          "association": "Room_Booking"
+          "association": "Room_Booking",
+          "inherited_from": null
         }
       }
     },
@@ -89,38 +94,26 @@
       "attributes": {
         "email": {
           "type": "str",
-          "getter": "getEmail",
-          "inherited_from": "Person"
+          "getter": "getEmail"
         },
         "id": {
           "type": "int",
-          "getter": "getId",
-          "inherited_from": "Person"
+          "getter": "getId"
         },
         "last_name": {
           "type": "str",
-          "getter": "getLast_name",
-          "inherited_from": "Person"
+          "getter": "getLast_name"
         },
         "name": {
           "type": "str",
-          "getter": "getName",
-          "inherited_from": "Person"
+          "getter": "getName"
         },
         "phone_number": {
           "type": "str",
-          "getter": "getPhone_number",
-          "inherited_from": "Person"
+          "getter": "getPhone_number"
         }
       },
       "associations": {
-        "manages": {
-          "type": "Booking",
-          "multiplicity": "0..*",
-          "getter": "getManages",
-          "opposite": "managed_by",
-          "association": "Employee_Booking"
-        },
         "bookings": {
           "type": "Booking",
           "multiplicity": "0..*",
@@ -128,6 +121,14 @@
           "opposite": "booking_contact",
           "association": "Booking_Person",
           "inherited_from": "Person"
+        },
+        "manages": {
+          "type": "Booking",
+          "multiplicity": "0..*",
+          "getter": "getManages",
+          "opposite": "managed_by",
+          "association": "Employee_Booking",
+          "inherited_from": null
         }
       }
     },
@@ -139,38 +140,26 @@
       "attributes": {
         "email": {
           "type": "str",
-          "getter": "getEmail",
-          "inherited_from": "Person"
+          "getter": "getEmail"
         },
         "id": {
           "type": "int",
-          "getter": "getId",
-          "inherited_from": "Person"
+          "getter": "getId"
         },
         "last_name": {
           "type": "str",
-          "getter": "getLast_name",
-          "inherited_from": "Person"
+          "getter": "getLast_name"
         },
         "name": {
           "type": "str",
-          "getter": "getName",
-          "inherited_from": "Person"
+          "getter": "getName"
         },
         "phone_number": {
           "type": "str",
-          "getter": "getPhone_number",
-          "inherited_from": "Person"
+          "getter": "getPhone_number"
         }
       },
       "associations": {
-        "staying": {
-          "type": "Booking",
-          "multiplicity": "0..*",
-          "getter": "getStaying",
-          "opposite": "guests",
-          "association": "Booking_Guest"
-        },
         "bookings": {
           "type": "Booking",
           "multiplicity": "0..*",
@@ -178,6 +167,14 @@
           "opposite": "booking_contact",
           "association": "Booking_Person",
           "inherited_from": "Person"
+        },
+        "staying": {
+          "type": "Booking",
+          "multiplicity": "0..*",
+          "getter": "getStaying",
+          "opposite": "guests",
+          "association": "Booking_Guest",
+          "inherited_from": null
         }
       }
     },
@@ -208,7 +205,8 @@
           "multiplicity": "1",
           "getter": "getBooking",
           "opposite": "invoice",
-          "association": "Booking_Invoice"
+          "association": "Booking_Invoice",
+          "inherited_from": null
         }
       }
     },
@@ -243,12 +241,13 @@
           "multiplicity": "0..*",
           "getter": "getBookings",
           "opposite": "booking_contact",
-          "association": "Booking_Person"
+          "association": "Booking_Person",
+          "inherited_from": null
         }
       }
     },
     "ReservedRoom": {
-      "abstract": null,
+      "abstract": false,
       "extends": [],
       "attributes": {
         "additional_charges": {
@@ -289,7 +288,8 @@
           "multiplicity": "0..*",
           "getter": "getBooking",
           "opposite": "rooms",
-          "association": "Room_Booking"
+          "association": "Room_Booking",
+          "inherited_from": null
         }
       }
     }

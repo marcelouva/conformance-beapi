@@ -32,7 +32,7 @@ class Bocl:
             from bocl.evaluator import Evaluator
         except ModuleNotFoundError as e:
             raise SerDumpError(f"--conformance: falta el módulo '{e.name}'. Use el python del entorno virtual "
-                               f"de BESSER (p.ej. ../venv/bin/python ser_dump.py ...) o instale sus dependencias "
+                               f"de BESSER (p.ej. ../venv/bin/python -m serdump ...) o instale sus dependencias "
                                f"(pip install -r <BESSER>/requirements.txt)")
         self._CommonTokenStream, self._InputStream = CommonTokenStream, InputStream
         self._BOCLLexer, self._BOCLParser, self._BOCLVisitorImpl = BOCLLexer, BOCLParser, BOCLVisitorImpl

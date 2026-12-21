@@ -9,16 +9,17 @@ prueban las operaciones de `Bocl`: `parse`, `evaluate`, `evaluate_object`, `is_s
 Necesita BESSER importable (BESSER_HOME o el python del entorno virtual de BESSER). Si no está, los
 tests se omiten.
 
-    /path/BESSER/venv/bin/python -m unittest tests.serdump.test_bocl -v
-    /path/BESSER/venv/bin/python -m unittest discover -s tests/serdump -v
+    /path/BESSER/venv/bin/python -m unittest test_bocl -v
+    /path/BESSER/venv/bin/python -m unittest discover -s test/python/serdump -v
 """
 import json
 import os
 import sys
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+PYTHON_SRC = os.path.join(ROOT, "src", "python")
+sys.path.insert(0, PYTHON_SRC)
 
 from serdump.bocl import Bocl, _make_besser_importable  # noqa: E402
 from serdump.buml_editor import class_diagram_json  # noqa: E402
@@ -259,6 +260,58 @@ class BoclErrorsAndDetailsTest(unittest.TestCase):
         ok_2, python_2 = self.bocl.evaluate_object(ast, self.om, context, self.objects["Book_2"])
         self.assertEqual((ok_1, python_1), (False, "100 > 200"))
         self.assertEqual((ok_2, python_2), (True, "400 > 200"))
+
+
+@requires_besser
+class BoclReflexiveAssociationTest(unittest.TestCase):
+    """Asociaciones de una clase consigo misma: un objeto no se ve a sí mismo por estar en el extremo navegado."""
+
+    def setUp(self):
+        self.bocl = Bocl()
+        self.ident = Property(name="id", type=IntegerType)
+        self.Person = Class(name="Person", attributes={self.ident})
+        self.ends = {
+            "parents": Property(name="parents", type=self.Person, multiplicity=Multiplicity(0, "*")),
+            "children": Property(name="children", type=self.Person, multiplicity=Multiplicity(0, "*")),
+            "spouse": Property(name="spouse", type=self.Person, multiplicity=Multiplicity(0, 1)),
+            "spouse_of": Property(name="spouse_of", type=self.Person, multiplicity=Multiplicity(0, 1))}
+        self.child_of = BinaryAssociation(name="is_child_of", ends={self.ends["parents"], self.ends["children"]})
+        self.coupled = BinaryAssociation(name="is_coupled_with", ends={self.ends["spouse"], self.ends["spouse_of"]})
+        self.domain = DomainModel(name="Family", types={self.Person}, associations={self.child_of, self.coupled})
+        self.adam, self.eve = self._person("Adam_1", 0), self._person("Eve_1", 1)
+        self.om = ObjectModel(name="om", objects={self.adam, self.eve})
+
+    def _person(self, name, ident):
+        return Object(name=name, classifier=self.Person, slots=[
+            AttributeLink(attribute=self.ident, value=DataValue(classifier=IntegerType, value=ident))])
+
+    def _link(self, association, **objects):
+        Link(name=association.name, association=association, connections=[
+            LinkEnd(name=f"{role}_end", association_end=self.ends[role], object=obj)
+            for role, obj in objects.items()])
+
+    def _evaluate(self, expression, obj):
+        constraint = Constraint(name="c", context=self.Person, language="OCL",
+                                expression=f"context Person inv c: {expression}")
+        ast, context = self.bocl.parse(constraint, self.domain, self.om)
+        return self.bocl.evaluate_object(ast, self.om, context, obj)[0]
+
+    def test_un_progenitor_no_es_progenitor_de_si_mismo(self):
+        self._link(self.child_of, children=self.adam, parents=self.eve)
+        self.assertTrue(self._evaluate("self.parents->size() = 1", self.adam))
+        self.assertTrue(self._evaluate("self.parents->size() = 0", self.eve))
+        self.assertTrue(self._evaluate("self.children->size() = 1", self.eve))
+
+    def test_matrimonio_mutuo(self):
+        self._link(self.coupled, spouse_of=self.adam, spouse=self.eve)
+        self._link(self.coupled, spouse_of=self.eve, spouse=self.adam)
+        rule = "self.spouse->forAll(p | p.id = %d) and self.spouse->size() = 1"
+        self.assertTrue(self._evaluate(rule % 1, self.adam))
+        self.assertTrue(self._evaluate(rule % 0, self.eve))
+
+    def test_un_objeto_enlazado_consigo_mismo_si_se_ve(self):
+        self._link(self.child_of, children=self.adam, parents=self.adam)
+        self.assertTrue(self._evaluate("self.parents->size() = 1", self.adam))
 
 
 @requires_besser

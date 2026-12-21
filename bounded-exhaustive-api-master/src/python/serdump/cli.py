@@ -1,4 +1,4 @@
-"""Línea de comandos de ser_dump.py (la ayuda completa está en el docstring de ser_dump.py).
+"""Línea de comandos de python -m serdump (la ayuda completa está en el docstring de serdump/__main__.py).
 
     main(argv)
      ├─ parse_options(argv) -> Options      argumentos, validaciones y valores por defecto
@@ -105,7 +105,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("ser", help="archivo .ser escrito por BEAPI, o la carpeta con los .ser "
                                     "(p.ej. serializedObjects/): se leen todos y se escribe un solo .txt")
     parser.add_argument("-a", "--abstraction", required=True,
-                        help="función de abstracción (.txt o .json de abstraction_function_v2.py)")
+                        help="función de abstracción (.json generado con python -m abstraction)")
     parser.add_argument("-cp", "--classpath", help="clases Java del modelo (por defecto bin/ junto al .ser "
                                                    "o junto a la carpeta)")
     parser.add_argument("-o", "--output", help="archivo de salida (por defecto <ser>.txt, o <carpeta>.txt)")

@@ -1,16 +1,18 @@
 """Tests unitarios del paquete serdump (sin JVM ni BESSER; sólo biblioteca estándar).
 
-    python3 -m unittest discover -s tests/serdump -v        (desde la raíz del repo)
+    python3 -m unittest discover -s test/python/serdump -v        (desde la raíz del repo)
 """
+import copy
 import datetime
 import os
 import sys
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+PYTHON_SRC = os.path.join(ROOT, "src", "python")
+sys.path.insert(0, PYTHON_SRC)
 
-from serdump.abstraction import abstraction_from_text, load_abstraction  # noqa: E402
+from serdump.abstraction import FORMAT, AttributeSpec, abstraction_from_json, load_abstraction  # noqa: E402
 from serdump.buml_editor import graph_to_structure, link_geometry  # noqa: E402
 from serdump.cli import parse_options, parse_selection  # noqa: E402
 from serdump.conformance import compact_ranges, unsupported_calls  # noqa: E402
@@ -22,25 +24,36 @@ from serdump.text_output import TextFormatter  # noqa: E402
 GENEALOGY = os.path.join(ROOT, "caseStudies", "genealogy")
 BOOKING = os.path.join(ROOT, "caseStudies", "nuevo_booking")
 
-ABSTRACTION_TEXT = """\
-# Función de abstracción del modelo Test  (besser-abstraction-simple/1.0)
-Enumeration Status
-    literals: open, closed
+def role(type_, multiplicity, getter, opposite, association, inherited_from=None):
+    return {"type": type_, "multiplicity": multiplicity, "getter": getter, "opposite": opposite,
+            "association": association, "inherited_from": inherited_from}
 
-Abstract Class Person
-    getters:
-        name  str  getName
-    associations:
-        parents  Person[0..*]  getParents  opposite: children    (is_child_of)
-        spouse   Person[0..1]  getSpouse   opposite: spouse_of   (is_coupled_with)
 
-Class Man extends Person
-    getters:
-        name  str  getName   (de Person)
-    associations:
-        parents  Person[0..*]  getParents  opposite: children    (is_child_of)   (de Person)
-        spouse   Person[0..1]  getSpouse   opposite: -           (is_coupled_with)   (de Person)
-"""
+ABSTRACTION = {
+    "format": "besser-abstraction/2.0",
+    "model": "Test",
+    "enumerations": {"Status": ["closed", "open"]},
+    "classes": {
+        "Man": {
+            "abstract": False,
+            "extends": ["Person"],
+            "attributes": {"name": {"type": "str", "getter": "getName"}},
+            "associations": {
+                "parents": role("Person", "0..*", "getParents", "children", "is_child_of", "Person"),
+                "spouse": role("Person", "0..1", "getSpouse", None, "is_coupled_with", "Person"),
+            },
+        },
+        "Person": {
+            "abstract": True,
+            "extends": [],
+            "attributes": {"name": {"type": "str", "getter": "getName"}},
+            "associations": {
+                "parents": role("Person", "0..*", "getParents", "children", "is_child_of"),
+                "spouse": role("Person", "0..1", "getSpouse", "spouse_of", "is_coupled_with"),
+            },
+        },
+    },
+}
 
 
 def person(oid, cls="Man", name="x", parents=(), spouse=()):
@@ -48,31 +61,42 @@ def person(oid, cls="Man", name="x", parents=(), spouse=()):
 
 
 class AbstractionTest(unittest.TestCase):
-    def test_text_format(self):
-        a = abstraction_from_text(ABSTRACTION_TEXT, "test.txt")
+    def test_json_format(self):
+        a = abstraction_from_json(ABSTRACTION, "test.json")
         self.assertEqual(a.model, "Test")
-        self.assertEqual(a.enumerations, {"Status": ["open", "closed"]})
+        self.assertEqual(a.enumerations, {"Status": ["closed", "open"]})
         self.assertTrue(a.classes["Person"].abstract)
         self.assertEqual(a.classes["Man"].extends, ["Person"])
+        self.assertEqual(a.classes["Man"].attributes, [AttributeSpec("name", "str", "getName")])
         spouse = a.classes["Man"].association("spouse")
         self.assertEqual((spouse.getter, spouse.opposite, spouse.inherited_from), ("getSpouse", None, "Person"))
+        self.assertIsNone(a.classes["Person"].association("spouse").inherited_from)
         self.assertTrue(a.classes["Man"].association("parents").many)
         self.assertFalse(spouse.many)
 
-    def test_unknown_line_reports_its_location(self):
+    def test_other_format_is_rejected(self):
         with self.assertRaises(SerDumpError) as e:
-            abstraction_from_text("Class A\n    getters:\n    esto no\n", "abs.txt")
-        self.assertIn("abs.txt:3:", str(e.exception))
+            abstraction_from_json(dict(ABSTRACTION, format="besser-abstraction-simple/1.0"), "abs.json")
+        self.assertIn(FORMAT, str(e.exception))
 
-    def test_json_and_text_of_a_case_agree(self):
-        from_json = load_abstraction(os.path.join(BOOKING, "nuevo_booking.abstraction.json"))
-        from_text = load_abstraction(os.path.join(BOOKING, "nuevo_booking.abstraction.txt"))
-        self.assertEqual(from_json.classes, from_text.classes)
-        self.assertEqual(from_json.enumerations, from_text.enumerations)
+    def test_missing_key_reports_where(self):
+        data = copy.deepcopy(ABSTRACTION)
+        del data["classes"]["Man"]["associations"]["spouse"]["inherited_from"]
+        with self.assertRaises(SerDumpError) as e:
+            abstraction_from_json(data, "abs.json")
+        self.assertIn("'inherited_from'", str(e.exception))
+        self.assertIn("Man, rol spouse", str(e.exception))
+
+    def test_case_studies_load(self):
+        """Las funciones de abstracción de los casos de estudio tienen el formato que lee serdump."""
+        for path in (os.path.join(BOOKING, "nuevo_booking.abstraction.json"),
+                     os.path.join(GENEALOGY, "genealogy.abstraction.json")):
+            with self.subTest(path=path):
+                self.assertTrue(load_abstraction(path).classes)
 
     def test_missing_file(self):
         with self.assertRaises(SerDumpError):
-            load_abstraction("/no/existe.txt")
+            load_abstraction("/no/existe.json")
 
 
 class JavaOutputTest(unittest.TestCase):
@@ -97,7 +121,7 @@ class JavaOutputTest(unittest.TestCase):
         self.assertFalse(g.objects["X_1"].known)
 
     def test_spec_lines(self):
-        lines = spec_lines(abstraction_from_text(ABSTRACTION_TEXT))
+        lines = spec_lines(abstraction_from_json(ABSTRACTION))
         self.assertIn("C\tMan", lines)
         self.assertIn("A\tMan\tname\tgetName", lines)
         self.assertIn("L\tMan\tspouse\tgetSpouse", lines)
@@ -105,7 +129,7 @@ class JavaOutputTest(unittest.TestCase):
 
 class TextFormatterTest(unittest.TestCase):
     def setUp(self):
-        self.formatter = TextFormatter(abstraction_from_text(ABSTRACTION_TEXT))
+        self.formatter = TextFormatter(abstraction_from_json(ABSTRACTION))
 
     def test_object(self):
         obj = person("Man_1", name='a "b"', parents=["Man_2", "Man_3"], spouse=["Man_4"])
@@ -128,17 +152,30 @@ class TextFormatterTest(unittest.TestCase):
 
 
 class BumlEditorTest(unittest.TestCase):
-    def test_bidirectional_link_is_drawn_once(self):
-        abstraction = abstraction_from_text(ABSTRACTION_TEXT)
+    def test_same_role_in_both_directions_is_two_links(self):
+        """spouse mutuo: A.spouse = B y B.spouse = A son dos links, no uno."""
+        abstraction = abstraction_from_json(ABSTRACTION)
         graph = ObjectGraph(1, "Man_1", {
             "Man_1": person("Man_1", spouse=["Man_2"]),
             "Man_2": person("Man_2", spouse=["Man_1"]),
             "X_1": ObjectInstance("X_1", "X", None, {}, {})})
-        index = {"classes": {"Man": {}}}
-        structure, skipped = graph_to_structure(graph, abstraction, index)
+        structure, skipped = graph_to_structure(graph, abstraction, {"classes": {"Man": {}}})
         self.assertEqual([o["id"] for o in structure["objects"]], ["Man_1", "Man_2"])
-        self.assertEqual(len(structure["links"]), 1)
+        self.assertEqual([(k["source"], k["sourceEnd"], k["target"]) for k in structure["links"]],
+                         [("Man_1", "spouse", "Man_2"), ("Man_2", "spouse", "Man_1")])
         self.assertEqual(skipped, ["X"])
+
+    def test_bidirectional_link_is_drawn_once(self):
+        """A.parents = B y B.children = A son los dos extremos del mismo link."""
+        data = {"format": FORMAT, "model": "Test", "enumerations": {}, "classes": {"Man": {
+            "abstract": False, "extends": [], "attributes": {},
+            "associations": {"parents": role("Man", "0..*", "getParents", "children", "is_child_of"),
+                             "children": role("Man", "0..*", "getChildren", "parents", "is_child_of")}}}}
+        graph = ObjectGraph(1, "Man_1", {
+            "Man_1": ObjectInstance("Man_1", "Man", "Man", {}, {"parents": ["Man_2"], "children": []}),
+            "Man_2": ObjectInstance("Man_2", "Man", "Man", {}, {"parents": [], "children": ["Man_1"]})})
+        structure, _ = graph_to_structure(graph, abstraction_from_json(data), {"classes": {"Man": {}}})
+        self.assertEqual(len(structure["links"]), 1)
 
     def test_link_geometry(self):
         s = {"x": 0, "y": 0, "width": 240, "height": 40}
@@ -158,7 +195,7 @@ class CliTest(unittest.TestCase):
 
     def test_defaults_for_a_folder(self):
         folder = os.path.join(GENEALOGY, "serializedObjects")
-        o = parse_options([folder + os.sep, "-a", "abs.txt", "--buml", "p.json"])
+        o = parse_options([folder + os.sep, "-a", "abs.json", "--buml", "p.json"])
         self.assertTrue(o.from_folder)
         self.assertEqual(o.classpath, os.path.join(GENEALOGY, "bin"))
         self.assertEqual(o.text_output, folder + ".txt")
@@ -169,7 +206,7 @@ class CliTest(unittest.TestCase):
         ser = os.path.join(BOOKING, "booking_obj.ser")
         for argv in (["--conformance"], ["--no-txt"], ["--buml-split"], ["--buml-instances", "1"]):
             with self.subTest(argv=argv), self.assertRaises(SerDumpError):
-                parse_options([ser, "-a", "abs.txt", "-cp", "."] + argv)
+                parse_options([ser, "-a", "abs.json", "-cp", "."] + argv)
 
 
 class ConformanceHelpersTest(unittest.TestCase):

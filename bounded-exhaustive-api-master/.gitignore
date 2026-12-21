@@ -26,3 +26,5 @@ bin/
 # NetBeans
 /.nb-gradle/
 
+__pycache__/
+*.pyc
