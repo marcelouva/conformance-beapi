@@ -134,5 +134,51 @@ class RunBoclIntegrationTest(unittest.TestCase):
         self.assertEqual(results[0], results[1])
 
 
+class ObjectModelV3V4Test(unittest.TestCase):
+    """object_model arma los mismos objetos y links con el diagrama en v3 que en v4
+    (genealogyId: herencia de varios niveles y asociaciones reflexivas Person-Person)."""
+    CASES = [("caseStudies/nuevo_booking/booking_obj_buml.json", 9),
+             ("caseStudies/genealogyId/serializedObjects_buml.json", 482)]   # la instancia con más links
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            cls.bocl = run_bocl.Bocl()
+        except run_bocl.SerDumpError as exc:
+            raise unittest.SkipTest(str(exc))
+
+    @staticmethod
+    def links(om):
+        """{(asociación, ((rol, objeto), ...))} del ObjectModel, comparable entre corridas."""
+        def name(o):
+            return getattr(o, "name_", None) or o.name
+        return sorted((link.association.name,
+                       tuple(sorted((end.association_end.name, name(end.object)) for end in link.connections)))
+                      for obj in om.objects for link in obj.links)
+
+    def test_v3_y_v4_dan_los_mismos_links(self):
+        from serdump.editor_v4 import to_v4
+
+        for path, index in self.CASES:
+            with self.subTest(path=path):
+                with (ROOT / path).open(encoding="utf-8") as file:
+                    diagrams = json.load(file)["project"]["diagrams"]
+                class_diagram, diagram = diagrams["ClassDiagram"][0], diagrams["ObjectDiagram"][index]
+                domain = self.bocl.domain_model(class_diagram)
+                v3 = self.bocl.object_model(class_diagram, diagram, domain)
+                v4 = self.bocl.object_model(to_v4(class_diagram), to_v4(diagram), domain)
+                self.assertTrue(self.links(v3))
+                self.assertEqual(self.links(v3), self.links(v4))
+
+    def test_formatos_mezclados_es_un_error(self):
+        from serdump.editor_v4 import to_v4
+
+        with (ROOT / self.CASES[0][0]).open(encoding="utf-8") as file:
+            diagrams = json.load(file)["project"]["diagrams"]
+        class_diagram, diagram = diagrams["ClassDiagram"][0], diagrams["ObjectDiagram"][0]
+        with self.assertRaises(run_bocl.SerDumpError):
+            self.bocl.object_model(class_diagram, to_v4(diagram), self.bocl.domain_model(class_diagram))
+
+
 if __name__ == "__main__":
     unittest.main()

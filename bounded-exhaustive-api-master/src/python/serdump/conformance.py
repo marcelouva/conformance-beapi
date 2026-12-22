@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple
 
-from .bocl import Bocl, is_kind_of
+from .bocl import Bocl, is_kind_of, object_name
 from .buml_editor import InstanceDiagram
 from .graph import ObjectGraph, ReadError
 from .text_output import TextFormatter
@@ -147,12 +147,6 @@ class ConformanceChecker:
                          "evaluated together.")
         linked = [self.formatter.format_object(graph.objects[name]) for name in linked_objects(graph, culprits)]
         return tuple(lines), linked
-
-
-def object_name(obj) -> str:
-    """Nombre del objeto B-UML (Booking_1, Person_1, ...). Object.name devuelve el atributo 'name' si la
-    clase tiene uno (p.ej. Person): el nombre del objeto está en name_."""
-    return getattr(obj, "name_", None) or obj.name
 
 
 def linked_objects(graph: ObjectGraph, names: List[str]) -> List[str]:

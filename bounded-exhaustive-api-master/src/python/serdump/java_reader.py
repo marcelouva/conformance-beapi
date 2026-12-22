@@ -81,6 +81,7 @@ class JavaSerReader:
                  os.path.join(workdir, "spec.tsv"), ser_path],
                 stdout=subprocess.PIPE, stderr=errors, text=True, encoding="utf-8")
             count = 0
+            killed = False                               # la cortamos nosotros (límite o lector cerrado)
             try:
                 for line in process.stdout:
                     yield graph_from_json(json.loads(line))
@@ -89,13 +90,14 @@ class JavaSerReader:
                         break
             finally:
                 if process.poll() is None:
-                    process.kill()                       # se cortó por el límite: la JVM sigue leyendo
+                    process.kill()                       # la JVM sigue leyendo: no hace falta el resto
+                    killed = True
                 process.wait()
             errors.seek(0)
             messages = errors.read().strip()
-        stopped_by_limit = limit is not None and count >= limit
-        if process.returncode not in (0, -9) and not stopped_by_limit:
-            raise SerDumpError(f"error al leer {ser_path} en la JVM:\n{messages}")
+        if process.returncode != 0 and not killed:
+            # incluye una JVM que mató otro proceso (p.ej. el OOM killer): la lectura quedó incompleta
+            raise SerDumpError(f"error al leer {ser_path} en la JVM (código {process.returncode}):\n{messages}")
         if messages and process.returncode == 0:
             print(messages, file=sys.stderr)             # avisos del ayudante (clases desconocidas)
 

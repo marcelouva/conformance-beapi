@@ -29,21 +29,21 @@ Person.addToParents(Person)
 Person.setSpouse(Person)
 Woman.<init>()
 
-Progress update: test inputs generated=0, failing inputs=0      (Tue Dec 15 21:37:12 ART 2026)
+Progress update: test inputs generated=0, failing inputs=0      (Sun Dec 20 23:53:51 ART 2026)
 >>> Iteration: 1, Gen: 4, Exec: 4, Build: 4, Excep: 0
 
 >>> Iteration: 2, Gen: 36, Exec: 36, Build: 26, Excep: 0
 
 >>> Iteration: 3, Gen: 23332, Exec: 23332, Build: 256, Excep: 0
 
-Progress update: test inputs generated=276969, failing inputs=0      (Tue Dec 15 21:37:17 ART 2026)
-Progress update: test inputs generated=658348, failing inputs=0      (Tue Dec 15 21:37:22 ART 2026)
-Progress update: test inputs generated=1041727, failing inputs=0      (Tue Dec 15 21:37:27 ART 2026)
-Progress update: test inputs generated=1380681, failing inputs=0      (Tue Dec 15 21:37:32 ART 2026)
-Progress update: test inputs generated=1628664, failing inputs=0      (Tue Dec 15 21:37:37 ART 2026)
-Progress update: test inputs generated=1875720, failing inputs=0      (Tue Dec 15 21:37:42 ART 2026)
-Progress update: test inputs generated=2126304, failing inputs=0      (Tue Dec 15 21:37:47 ART 2026)
-Progress update: test inputs generated=2372637, failing inputs=0      (Tue Dec 15 21:37:52 ART 2026)
+Progress update: test inputs generated=305551, failing inputs=0      (Sun Dec 20 23:53:56 ART 2026)
+Progress update: test inputs generated=689089, failing inputs=0      (Sun Dec 20 23:54:01 ART 2026)
+Progress update: test inputs generated=1072772, failing inputs=0      (Sun Dec 20 23:54:06 ART 2026)
+Progress update: test inputs generated=1403307, failing inputs=0      (Sun Dec 20 23:54:11 ART 2026)
+Progress update: test inputs generated=1649926, failing inputs=0      (Sun Dec 20 23:54:16 ART 2026)
+Progress update: test inputs generated=1894830, failing inputs=0      (Sun Dec 20 23:54:21 ART 2026)
+Progress update: test inputs generated=2137275, failing inputs=0      (Sun Dec 20 23:54:26 ART 2026)
+Progress update: test inputs generated=2374387, failing inputs=0      (Sun Dec 20 23:54:31 ART 2026)
 >>> Iteration: 4, Gen: 2562852, Exec: 2562852, Build: 0, Excep: 0
 
 Number of sequences explored: 2586224
@@ -51,13 +51,13 @@ Number of sequences explored: 2586224
 Number of builder sequences: 286
 
 
-Bounded exhaustive generation time: 44342ms
+Bounded exhaustive generation time: 44341ms
 
-Progress update: test inputs generated=2586224, failing inputs=0      (Tue Dec 15 21:37:56 ART 2026)
+Progress update: test inputs generated=2586224, failing inputs=0      (Sun Dec 20 23:54:35 ART 2026)
 Normal method executions:34292016
 Exceptional method executions:0
 
-Average method execution time (normal termination):      2,61e-05
+Average method execution time (normal termination):      2,62e-05
 Average method execution time (exceptional termination): NaN
 
 No error-revealing tests to output

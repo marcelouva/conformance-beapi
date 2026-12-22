@@ -10,6 +10,7 @@ Módulos, de lo más básico a lo más general:
     text_output     TextWriter: el .txt
     buml_editor     funciones sobre el JSON del editor web de BESSER (diagramas de objetos)
     buml_output     BumlProjectWriter: el proyecto B-UML con un diagrama de objetos por instancia
+    besser_path     make_besser_importable: dónde está BESSER (serdump --conformance y python -m abstraction)
     bocl            adaptador de BESSER/B-OCL (sólo se importa con --conformance)
     conformance     ConformanceChecker (evalúa los invariantes) y ConformanceReport (escribe el informe)
     cli             la línea de comandos: Options, parse_options, run, main

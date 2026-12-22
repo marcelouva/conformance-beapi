@@ -7,11 +7,10 @@ Cómo evalúa B-OCL (bocl.OCLWrapper + bocl.evaluator.Evaluator):
   2. Evaluator recorre el AST para CADA objeto de la clase de contexto y arma una expresión Python
      reemplazando self.atributo por su valor en ese objeto; une las de todos los objetos con 'and';
   3. evalúa esa expresión con eval(): True = se cumple, False = se viola, excepción = no evaluable."""
-import os
-import sys
-from typing import Tuple
+from typing import List, Optional, Tuple
 
-from .editor_v4 import for_besser
+from .besser_path import make_besser_importable
+from .editor_v4 import for_besser, to_v4
 from .errors import SerDumpError
 
 
@@ -19,7 +18,7 @@ class Bocl:
     """Operaciones de BESSER/B-OCL que usa la conformidad, con nombre y tipos claros."""
 
     def __init__(self):
-        _make_besser_importable()
+        make_besser_importable()
         try:
             from antlr4 import CommonTokenStream, InputStream
             from besser.BUML.metamodel.object import Link, LinkEnd
@@ -52,31 +51,17 @@ class Bocl:
         el extremo de la asociación por el tipo del objeto y falla cuando la herencia tiene más de un
         nivel (Adam -> Man -> Person: 'Expected 2 link ends but got 0') y, en asociaciones reflexivas
         (Person - Person), conecta ambos extremos al objeto origen. Acá el extremo se elige por rol: el
-        origen del ObjectLink corresponde al rol 'source' de la relación del diagrama de clases."""
-        model = diagram["model"]
+        origen del ObjectLink corresponde al rol 'source' de la relación del diagrama de clases.
 
-        def is_link(r):
-            return r.get("type") == "ObjectLink"
-
-        objects_only = dict(model, referenceDiagramData=for_besser(class_diagram)["model"],
-                            relationships={k: r for k, r in model["relationships"].items() if not is_link(r)})
-        om = self._process_object_diagram(for_besser(dict(diagram, model=objects_only)), domain)
-        # name_ y no name: si la clase tiene un atributo 'name' (Author, Library), Object.name devuelve su valor
-        objects = {(getattr(o, "name_", None) or o.name): o for o in om.objects}
-        element_name = {k: e["name"] for k, e in model["elements"].items()}
-        class_relationships = class_diagram["model"]["relationships"]
-        class_name = {k: e.get("name") for k, e in class_diagram["model"]["elements"].items()}
-        for r in filter(is_link, model["relationships"].values()):
-            rel = class_relationships[r["associationId"]]
-            sides = {side: (rel[side].get("role") or class_name[rel[side]["element"]].lower(),
-                            class_name[rel[side]["element"]]) for side in ("source", "target")}
-            association = find_association(domain, rel.get("name"), sides.values())
-            ends = {e.name: e for e in association.ends}
-            connections = []
-            for side, (role, _) in sides.items():
-                obj = objects[element_name[r[side]["element"]]]
-                connections.append(self._LinkEnd(name=f"{role}_end", association_end=ends[role], object=obj))
-            self._Link(name=r.get("name") or association.name, association=association, connections=connections)
+        Acepta los diagramas en v3 (elements/relationships) o en v4 (nodes/edges), los dos en el mismo."""
+        om = self._process_object_diagram(for_besser(objects_only(class_diagram, diagram)), domain)
+        objects = {object_name(o): o for o in om.objects}
+        for link_name, association_name, ends in object_links(class_diagram, diagram):
+            association = find_association(domain, association_name, [(role, cls) for role, cls, _ in ends])
+            by_role = {e.name: e for e in association.ends}
+            connections = [self._LinkEnd(name=f"{role}_end", association_end=by_role[role], object=objects[obj])
+                           for role, _, obj in ends]
+            self._Link(name=link_name or association.name, association=association, connections=connections)
         return om
 
     # ------------------------------------------------------------------------- invariantes
@@ -111,6 +96,48 @@ class Bocl:
 
     def is_syntax_error(self, exc: Exception) -> bool:
         return isinstance(exc, self._BOCLSyntaxError)
+
+
+def object_name(obj) -> str:
+    """Nombre del objeto B-UML (Booking_1, Person_1, ...). Object.name devuelve el atributo 'name' si la
+    clase tiene uno (p.ej. Person, Author): el nombre del objeto está en name_."""
+    return getattr(obj, "name_", None) or obj.name
+
+
+def _is_v3(diagram: dict) -> bool:
+    return "elements" in diagram["model"]
+
+
+def objects_only(class_diagram: dict, diagram: dict) -> dict:
+    """El diagrama de objetos sin sus links (en su formato), con el diagrama de clases como referencia."""
+    if _is_v3(class_diagram) != _is_v3(diagram):
+        raise SerDumpError("formato de diagramas incompatible: se esperan ambos v3 o ambos v4")
+    model = diagram["model"]
+    if _is_v3(diagram):
+        rest = {"relationships": {k: r for k, r in model["relationships"].items() if r.get("type") != "ObjectLink"}}
+    else:
+        rest = {"edges": [e for e in model["edges"] if e.get("type") != "ObjectLink"]}
+    return dict(diagram, model=dict(model, referenceDiagramData=for_besser(class_diagram)["model"], **rest))
+
+
+def object_links(class_diagram: dict, diagram: dict) -> List[Tuple[Optional[str], Optional[str], tuple]]:
+    """Los links del diagrama de objetos: (nombre del link, nombre de la asociación, extremos), con un
+    extremo (rol, clase, objeto) por lado, source y target. Se leen de la vista v4 de ambos diagramas."""
+    classes, model = to_v4(class_diagram)["model"], to_v4(diagram)["model"]
+    node_name = {n["id"]: n.get("data", {}).get("name") for n in model["nodes"]}
+    class_name = {n["id"]: n.get("data", {}).get("name") for n in classes["nodes"]}
+    associations = {e["id"]: e for e in classes["edges"]}
+    links = []
+    for edge in model["edges"]:
+        if edge.get("type") != "ObjectLink":
+            continue
+        data = edge.get("data", {})
+        association = associations[data["associationId"]]
+        assoc_data = association.get("data", {})
+        ends = tuple((assoc_data.get(side + "Role") or class_name[association[side]].lower(),
+                      class_name[association[side]], node_name[edge[side]]) for side in ("source", "target"))
+        links.append((data.get("name"), assoc_data.get("name"), ends))
+    return links
 
 
 def is_kind_of(classifier, class_name: str) -> bool:
@@ -164,29 +191,3 @@ def find_association(domain, name: str, ends):
         raise SerDumpError(f"no hay en el modelo B-UML una asociación con los extremos "
                            f"{', '.join(f'{r}: {c}' for r, c in sorted(wanted))}")
     return next((a for a in candidates if a.name == name), candidates[0])
-
-
-def _make_besser_importable():
-    """BESSER_HOME, si está definido, elige qué BESSER usar aunque haya otro instalado (p.ej. para
-    comparar versiones). Si no, se usa el instalado o se lo busca subiendo desde la carpeta de este
-    archivo hasta un directorio que contenga besser/BUML."""
-    home = os.environ.get("BESSER_HOME")
-    if home:
-        if not os.path.isdir(os.path.join(home, "besser", "BUML")):
-            raise SerDumpError(f"BESSER_HOME={home} no contiene besser/BUML")
-        sys.path.insert(0, home)
-        return
-    try:
-        import besser  # noqa: F401
-        return
-    except ImportError:
-        pass
-    candidates = []
-    folder = os.path.dirname(os.path.abspath(__file__))
-    while os.path.dirname(folder) != folder:
-        candidates.append(folder)
-        folder = os.path.dirname(folder)
-    root = next((c for c in candidates if os.path.isdir(os.path.join(c, "besser", "BUML"))), None)
-    if root is None:
-        raise SerDumpError("--conformance necesita BESSER: instálelo o defina BESSER_HOME")
-    sys.path.insert(0, root)

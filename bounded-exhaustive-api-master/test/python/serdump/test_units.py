@@ -6,6 +6,7 @@ import copy
 import datetime
 import os
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -18,7 +19,7 @@ from serdump.cli import parse_options, parse_selection  # noqa: E402
 from serdump.conformance import compact_ranges, unsupported_calls  # noqa: E402
 from serdump.errors import SerDumpError  # noqa: E402
 from serdump.graph import EnumValue, ObjectGraph, ObjectInstance, OpaqueValue, ReadError  # noqa: E402
-from serdump.java_reader import decode_value, graph_from_json, spec_lines  # noqa: E402
+from serdump.java_reader import JavaSerReader, decode_value, graph_from_json, spec_lines  # noqa: E402
 from serdump.text_output import TextFormatter  # noqa: E402
 
 GENEALOGY = os.path.join(ROOT, "caseStudies", "genealogy")
@@ -217,6 +218,35 @@ class ConformanceHelpersTest(unittest.TestCase):
     def test_unsupported_calls(self):
         self.assertEqual(unsupported_calls("self.a->isEmpty() and self.b->size() > 0 and self.c.matches('x')"),
                          ["isEmpty", "matches"])
+
+
+@unittest.skipIf(os.name != "posix", "usa un script de shell como JVM falsa")
+class JavaSerReaderExitTest(unittest.TestCase):
+    """read() con una 'JVM' falsa (script de shell) que escribe dos instancias y termina como se le pida."""
+    GRAPH = '{"index": %d, "root": "A_1", "objects": []}'
+
+    def reader(self, ending: str) -> JavaSerReader:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        java = os.path.join(tmp.name, "java")
+        with open(java, "w") as f:
+            f.write("#!/bin/sh\n" + "".join(f"echo '{self.GRAPH % i}'\n" for i in (1, 2)) + ending + "\n")
+        os.chmod(java, 0o755)
+        reader = JavaSerReader.__new__(JavaSerReader)        # sin buscar un JDK de verdad
+        reader.java, reader.classpath, reader._tmp = java, tmp.name, None
+        reader._prepare = lambda: tmp.name
+        return reader
+
+    def test_termina_bien(self):
+        self.assertEqual([g.index for g in self.reader("exit 0").read("x.ser")], [1, 2])
+
+    def test_matada_por_otro_proceso_es_un_error(self):
+        # p.ej. el OOM killer: antes el -9 se tomaba como éxito y la salida quedaba truncada sin aviso
+        with self.assertRaises(SerDumpError):
+            list(self.reader("kill -9 $$").read("x.ser"))
+
+    def test_cortada_por_el_limite_no_es_un_error(self):
+        self.assertEqual([g.index for g in self.reader("sleep 5").read("x.ser", limit=1)], [1])
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from serdump.bocl import Bocl, find_association, is_kind_of
+from serdump.bocl import Bocl, is_kind_of
 from serdump.conformance import BOCL_SUPPORTED_CALLS
 from serdump.errors import SerDumpError
 
@@ -66,42 +66,6 @@ def class_for(diagram, classes):
     return classes[0]
 
 
-def object_model(bocl, class_diagram, diagram, domain):
-    """Usa el adaptador existente para v3 y la misma construcción de links para v4."""
-    model, classes = diagram["model"], class_diagram["model"]
-    if "elements" in model and "elements" in classes:
-        return bocl.object_model(class_diagram, diagram, domain)
-    if not all("nodes" in m and "edges" in m for m in (model, classes)):
-        raise SerDumpError("formato de diagramas incompatible: se esperan ambos v3 o ambos v4")
-
-    links = [edge for edge in model["edges"] if edge.get("type") == "ObjectLink"]
-    objects_only = dict(model, referenceDiagramData=classes,
-                        edges=[edge for edge in model["edges"] if edge.get("type") != "ObjectLink"])
-    om = bocl._process_object_diagram(dict(diagram, model=objects_only), domain)
-    objects = {(getattr(obj, "name_", None) or obj.name): obj for obj in om.objects}
-    names = {node["id"]: node.get("data", {}).get("name") for node in model["nodes"]}
-    class_names = {node["id"]: node.get("data", {}).get("name") for node in classes["nodes"]}
-    associations = {edge["id"]: edge for edge in classes["edges"]}
-    for link in links:
-        association_edge = associations[link["data"]["associationId"]]
-        data = association_edge.get("data", {})
-        sides = {
-            side: (data.get(side + "Role") or class_names[association_edge[side]].lower(),
-                   class_names[association_edge[side]])
-            for side in ("source", "target")
-        }
-        association = find_association(domain, data.get("name"), sides.values())
-        ends = {end.name: end for end in association.ends}
-        connections = [
-            bocl._LinkEnd(name=f"{role}_end", association_end=ends[role],
-                          object=objects[names[link[side]]])
-            for side, (role, _) in sides.items()
-        ]
-        bocl._Link(name=link.get("data", {}).get("name") or association.name,
-                   association=association, connections=connections)
-    return om
-
-
 def evaluate_project(data, bocl):
     classes, diagrams = diagrams_from(data)
     domains = {}
@@ -115,7 +79,7 @@ def evaluate_project(data, bocl):
             if key not in domains:
                 domains[key] = bocl.domain_model(class_diagram)
             domain = domains[key]
-            om = object_model(bocl, class_diagram, diagram, domain)
+            om = bocl.object_model(class_diagram, diagram, domain)
         except Exception as exc:
             print(f"ERROR al convertir el modelo: {type(exc).__name__}: {exc}")
             problems = True

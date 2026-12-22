@@ -1,6 +1,6 @@
 """Función de abstracción de un diagrama de clases B-UML, en formato JSON.
 
-Para cada clase del modelo dice qué getter del código Java hay que llamar para leer un objeto
+Para cada clase del modelo define  qué getter del código Java hay que llamar para leer un objeto
 (por ejemplo, uno deserializado de un .ser de BEAPI) y reconstruirlo como objeto del modelo.
 El resultado es un dict listo para json.dumps; serdump lo lee con serdump.abstraction.load_abstraction.
 
@@ -35,42 +35,23 @@ están ordenados por nombre:
 Los getters siguen la plantilla Java de BESSER (java_template.py.j2): "get" + nombre con la primera
 letra en mayúscula. Solo aparecen los roles que esa plantilla convierte en campo (realized_java_ends).
 
-Necesita el paquete besser. Si no se puede importar, lo busca en BESSER_HOME o subiendo desde esta
-carpeta hasta un directorio que contenga besser/BUML; si no lo encuentra, el import de este módulo
-falla con ImportError.
+Necesita el paquete besser. Lo busca serdump.besser_path.make_besser_importable (BESSER_HOME primero;
+si no, el instalado o un ancestro de esta carpeta con besser/BUML); si no lo encuentra, el import de
+este módulo falla con ImportError.
 """
 import json
 import os
 import runpy
-import sys
 
-FORMAT = "besser-abstraction/2.0"
+from serdump.abstraction import FORMAT
+from serdump.besser_path import make_besser_importable
+from serdump.buml_editor import class_diagram_json as project_class_diagram
+from serdump.errors import SerDumpError
 
-
-def _add_besser_to_path():
-    """Si besser no se puede importar, agrega a sys.path BESSER_HOME o el primer ancestro con besser/BUML."""
-    try:
-        import besser  # noqa: F401
-        return
-    except ImportError:
-        pass
-    candidates = [os.environ["BESSER_HOME"]] if os.environ.get("BESSER_HOME") else []
-    folder = os.path.dirname(os.path.abspath(__file__))
-    while True:
-        candidates.append(folder)
-        parent = os.path.dirname(folder)
-        if parent == folder:
-            break
-        folder = parent
-    for folder in candidates:
-        if os.path.isdir(os.path.join(folder, "besser", "BUML")):
-            sys.path.insert(0, folder)
-            return
-    raise ImportError("no se encuentra el paquete besser: instálelo (pip install -e <BESSER>) "
-                      "o defina BESSER_HOME con la raíz del repositorio BESSER")
-
-
-_add_besser_to_path()
+try:
+    make_besser_importable()
+except SerDumpError as e:
+    raise ImportError(str(e)) from e
 
 from besser.BUML.metamodel.structural import (  # noqa: E402
     BinaryAssociation, DomainModel, UNLIMITED_MAX_MULTIPLICITY,
@@ -79,7 +60,7 @@ from besser.BUML.metamodel.structural import (  # noqa: E402
 from serdump.editor_v4 import for_besser  # noqa: E402
 
 
-class AbstractionError(Exception):
+class AbstractionError(SerDumpError):
     """Modelo que no se puede leer: el CLI la muestra como 'error: ...'."""
 
 
@@ -89,14 +70,10 @@ def class_diagram_json(data: dict) -> dict:
     (currentDiagramIndices); si no, el propio diagrama."""
     if "project" not in data:
         return data
-    project = data["project"]
-    diagrams = project["diagrams"].get("ClassDiagram")
-    if not diagrams:
-        raise AbstractionError("el proyecto no tiene diagramas de clases")
-    if isinstance(diagrams, list):
-        index = (project.get("currentDiagramIndices") or {}).get("ClassDiagram", 0)
-        diagrams = diagrams[index if 0 <= index < len(diagrams) else 0]
-    return diagrams
+    try:
+        return project_class_diagram(data)
+    except SerDumpError as e:
+        raise AbstractionError(str(e)) from e
 
 
 def load_model(path: str) -> DomainModel:

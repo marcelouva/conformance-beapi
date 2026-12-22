@@ -1,8 +1,8 @@
 """Tests de la función de abstracción sobre el caso de estudio genealogyId (caseStudies/genealogyId).
 
 El modelo es el .json del editor web, el mismo que usa run-case.sh; se carga con load_model y se
-calcula su función de abstracción una sola vez. Los valores esperados están al principio del archivo,
-escritos a mano a partir del modelo:
+calcula su función de abstracción una sola vez. Los valores esperados están al principio del archivo  
+escritos a partir del modelo:
 
     abstract Person(id: int)
     Man extends Person      Woman extends Person

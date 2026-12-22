@@ -21,11 +21,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 PYTHON_SRC = os.path.join(ROOT, "src", "python")
 sys.path.insert(0, PYTHON_SRC)
 
-from serdump.bocl import Bocl, _make_besser_importable  # noqa: E402
+from serdump.besser_path import make_besser_importable  # noqa: E402
+from serdump.bocl import Bocl  # noqa: E402
 from serdump.buml_editor import class_diagram_json  # noqa: E402
 
 try:
-    _make_besser_importable()
+    make_besser_importable()
     from besser.BUML.metamodel.structural import (
         BinaryAssociation, Class, Constraint, DomainModel, IntegerType, Multiplicity, Property,
         StringType)
@@ -242,12 +243,11 @@ class BoclErrorsAndDetailsTest(unittest.TestCase):
         malformed = self._error("Book", "self.pages >>>")
         self.assertTrue(self.bocl.is_syntax_error(malformed))
 
-        rejected_token = self._error("Library", "self.has->notEmpty()")
-        self.assertTrue(self.bocl.is_syntax_error(rejected_token))
-
-        # isEmpty no es un error de gramática: el parser lo acepta y falla al evaluar.
-        evaluated = self._error("Library", "self.has->isEmpty()")
-        self.assertFalse(self.bocl.is_syntax_error(evaluated))
+        # isEmpty y notEmpty no son errores de gramática: el parser los acepta y fallan al evaluar
+        # (versiones anteriores de BESSER rechazaban notEmpty en la gramática).
+        for expression in ("self.has->isEmpty()", "self.has->notEmpty()"):
+            evaluated = self._error("Library", expression)
+            self.assertFalse(self.bocl.is_syntax_error(evaluated), expression)
 
     def test_evaluate_object_da_la_expresion_python_de_cada_objeto(self):
         ast, context = self.bocl.parse(
