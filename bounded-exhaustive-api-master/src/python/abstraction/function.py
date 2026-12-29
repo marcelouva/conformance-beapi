@@ -4,15 +4,19 @@ Para cada clase del modelo define  qué getter del código Java hay que llamar p
 (por ejemplo, uno deserializado de un .ser de BEAPI) y reconstruirlo como objeto del modelo.
 El resultado es un dict listo para json.dumps; serdump lo lee con serdump.abstraction.load_abstraction.
 
-Formato (FORMAT = "besser-abstraction/2.0"). Todas las claves aparecen siempre, y los diccionarios
+Formato. Todas las claves aparecen siempre, y los diccionarios
 están ordenados por nombre:
 
     {
-      "format": "besser-abstraction/2.0",
-      "model": "<nombre del modelo>",
-      "enumerations": {"<Enumeración>": ["<literal>", ...]},          literales ordenados
+      "enumerations": {
+        "<Enumeración>": {
+          "implemented_by": "<Enumeración>.java",                      archivo Java que la implementa
+          "literals": ["<literal>", ...]                               ordenados
+        }
+      },
       "classes": {
         "<Clase>": {
+          "implemented_by": "<Clase>.java",                            archivo Java que la implementa
           "abstract": false,
           "extends": ["<Padre>", ...],                                 padres directos, ordenados
           "attributes": {                                              propios y heredados
@@ -33,7 +37,9 @@ están ordenados por nombre:
     }
 
 Los getters siguen la plantilla Java de BESSER (java_template.py.j2): "get" + nombre con la primera
-letra en mayúscula. Solo aparecen los roles que esa plantilla convierte en campo (realized_java_ends).
+letra en mayúscula. "implemented_by" supone, como esa plantilla, un archivo .java por cada clase y
+enumeración, con su mismo nombre; no se comprueba que exista. Solo aparecen los roles que esa plantilla
+convierte en campo (realized_java_ends).
 
 Necesita el paquete besser. Lo busca serdump.besser_path.make_besser_importable (BESSER_HOME primero;
 si no, el instalado o un ancestro de esta carpeta con besser/BUML); si no lo encuentra, el import de
@@ -43,7 +49,6 @@ import json
 import os
 import runpy
 
-from serdump.abstraction import FORMAT
 from serdump.besser_path import make_besser_importable
 from serdump.buml_editor import class_diagram_json as project_class_diagram
 from serdump.errors import SerDumpError
@@ -98,6 +103,11 @@ def load_model(path: str) -> DomainModel:
 def getter_name(name: str) -> str:
     """Como la plantilla: 'get' ~ name[0]|upper ~ name[1:] (no str.capitalize, que pasa el resto a minúsculas)."""
     return "get" + name[:1].upper() + name[1:]
+
+
+def java_file_name(name: str) -> str:
+    """Archivo Java que implementa una clase o una enumeración."""
+    return f"{name}.java"
 
 
 def realized_java_ends(model: DomainModel) -> dict:
@@ -175,6 +185,7 @@ def class_abstraction(cls, owned: dict) -> dict:
                 "inherited_from": inherited_from,
             })
     return {
+        "implemented_by": java_file_name(cls.name),
         "abstract": cls.is_abstract,
         "extends": sorted(p.name for p in cls.parents()),
         "attributes": dict(sorted(attributes.items())),
@@ -182,13 +193,19 @@ def class_abstraction(cls, owned: dict) -> dict:
     }
 
 
+def enumeration_abstraction(enumeration) -> dict:
+    """Entrada de una enumeración: el archivo Java que la implementa y sus literales."""
+    return {
+        "implemented_by": java_file_name(enumeration.name),
+        "literals": sorted(literal.name for literal in enumeration.literals),
+    }
+
+
 def abstraction(model: DomainModel) -> dict:
-    """Función de abstracción del modelo, como dict con el formato FORMAT (ver el docstring del módulo)."""
+    """Función de abstracción del modelo, como dict (formato en el docstring del módulo)."""
     owned = owned_ends(model)
     return {
-        "format": FORMAT,
-        "model": model.name,
-        "enumerations": {e.name: sorted(lit.name for lit in e.literals)
+        "enumerations": {e.name: enumeration_abstraction(e)
                          for e in sorted(model.get_enumerations(), key=lambda e: e.name)},
         "classes": {cls.name: class_abstraction(cls, owned)
                     for cls in sorted(model.get_classes(), key=lambda c: c.name)},

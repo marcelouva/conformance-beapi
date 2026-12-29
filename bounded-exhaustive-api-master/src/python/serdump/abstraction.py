@@ -1,13 +1,12 @@
 """La función de abstracción: para cada clase del modelo, qué getter devuelve cada atributo y cada
 extremo de asociación. Se lee del .json que escribe el paquete abstraction (python -m abstraction);
-el formato está documentado en abstraction/function.py."""
+el formato está documentado en abstraction/function.py. Solo se usan las claves enumerations y classes: las
+demás del primer nivel (format y model, en archivos anteriores) se ignoran."""
 import json
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 from .errors import SerDumpError
-
-FORMAT = "besser-abstraction/2.0"
 
 
 @dataclass(frozen=True)
@@ -48,13 +47,12 @@ class ClassSpec:
 
 @dataclass
 class Abstraction:
-    model: str
-    enumerations: Dict[str, List[str]]
+    enumerations: Dict[str, List[str]]                  # enumeración -> literales
     classes: Dict[str, ClassSpec]
 
 
 def load_abstraction(path: str) -> Abstraction:
-    """Lee la función de abstracción (.json, formato FORMAT)."""
+    """Lee la función de abstracción (.json)."""
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
@@ -67,11 +65,10 @@ def load_abstraction(path: str) -> Abstraction:
 
 
 def abstraction_from_json(data: dict, path: str = "") -> Abstraction:
-    """Abstraction de un dict con el formato FORMAT. Una clave que falta es un error que dice dónde."""
+    """Abstraction del dict leído del .json. Una clave que falta es un error que dice dónde."""
     where = f"{path}: " if path else ""
-    if not isinstance(data, dict) or data.get("format") != FORMAT:
-        found = data.get("format") if isinstance(data, dict) else None
-        raise SerDumpError(f"{where}la función de abstracción no tiene el formato {FORMAT} (tiene {found!r}): "
+    if not isinstance(data, dict):
+        raise SerDumpError(f"{where}la función de abstracción no es un objeto JSON: "
                            f"regenérela con 'python -m abstraction MODELO'")
 
     def get(obj: dict, key: str, context: str):
@@ -91,5 +88,10 @@ def abstraction_from_json(data: dict, path: str = "") -> Abstraction:
                                      for key in ("type", "multiplicity", "getter", "opposite", "association",
                                                  "inherited_from")))
              for role, e in get(c, "associations", context).items()])
-    return Abstraction(get(data, "model", "la función de abstracción"),
-                       dict(get(data, "enumerations", "la función de abstracción")), classes)
+    enumerations = {}
+    for name, enumeration in get(data, "enumerations", "la función de abstracción").items():
+        if isinstance(enumeration, list):               # archivos anteriores: directamente los literales
+            enumerations[name] = enumeration
+        else:
+            enumerations[name] = list(get(enumeration, "literals", f"la enumeración {name}"))
+    return Abstraction(enumerations, classes)

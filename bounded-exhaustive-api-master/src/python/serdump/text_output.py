@@ -66,7 +66,7 @@ class TextWriter(ObjectGraphWriter):
         self.formatter = TextFormatter(abstraction)
         self.file = open(self.path, "w", encoding="utf-8")
         self.file.write(
-            f"# Objetos de {source}  (modelo {abstraction.model})\n"
+            f"# Objetos de {source}\n"
             "# Notación: Clase_n(atributo=valor, ..., rol=Objeto | rol=[Objetos])\n"
             "#   Clase_n numera los objetos dentro de cada instancia; null = sin valor; [] = sin enlaces.\n"
             "#   ? = la clase no está en la función de abstracción; !error = el getter falló.\n\n")

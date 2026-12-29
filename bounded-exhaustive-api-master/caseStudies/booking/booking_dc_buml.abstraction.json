@@ -1,20 +1,25 @@
 {
-  "format": "besser-abstraction/2.0",
-  "model": "Hotel",
   "enumerations": {
-    "BookingStatus": [
-      "canceled",
-      "confirmed",
-      "pending_payment"
-    ],
-    "StayStatus": [
-      "checked_in",
-      "checked_out",
-      "not_arrived"
-    ]
+    "BookingStatus": {
+      "implemented_by": "BookingStatus.java",
+      "literals": [
+        "canceled",
+        "confirmed",
+        "pending_payment"
+      ]
+    },
+    "StayStatus": {
+      "implemented_by": "StayStatus.java",
+      "literals": [
+        "checked_in",
+        "checked_out",
+        "not_arrived"
+      ]
+    }
   },
   "classes": {
     "Booking": {
+      "implemented_by": "Booking.java",
       "abstract": false,
       "extends": [],
       "attributes": {
@@ -87,6 +92,7 @@
       }
     },
     "Employee": {
+      "implemented_by": "Employee.java",
       "abstract": false,
       "extends": [
         "Person"
@@ -133,6 +139,7 @@
       }
     },
     "Guest": {
+      "implemented_by": "Guest.java",
       "abstract": false,
       "extends": [
         "Person"
@@ -179,6 +186,7 @@
       }
     },
     "Invoice": {
+      "implemented_by": "Invoice.java",
       "abstract": false,
       "extends": [],
       "attributes": {
@@ -211,6 +219,7 @@
       }
     },
     "Person": {
+      "implemented_by": "Person.java",
       "abstract": false,
       "extends": [],
       "attributes": {
@@ -247,6 +256,7 @@
       }
     },
     "ReservedRoom": {
+      "implemented_by": "ReservedRoom.java",
       "abstract": false,
       "extends": [],
       "attributes": {
@@ -262,6 +272,7 @@
       "associations": {}
     },
     "Room": {
+      "implemented_by": "Room.java",
       "abstract": false,
       "extends": [],
       "attributes": {

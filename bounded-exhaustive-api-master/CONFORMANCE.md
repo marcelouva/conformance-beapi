@@ -123,11 +123,12 @@ modelo.
 atributo o del rol en el modelo (`parents` → `getParents`). El script la regenera si falta, si el
 modelo es más nuevo o con `-a`.
 
-Fragmento de `caseStudies/genealogy/genealogy.abstraction.json` (formato `besser-abstraction/2.0`,
+Fragmento de `caseStudies/genealogy/genealogy.abstraction.json` (formato
 documentado en `src/python/abstraction/function.py`):
 
 ```json
 "Adam": {
+  "implemented_by": "Adam.java",
   "abstract": false,
   "extends": ["Man"],
   "attributes": {},
@@ -142,6 +143,9 @@ documentado en `src/python/abstraction/function.py`):
     },
     ...
 ```
+
+`implemented_by` es el archivo Java que implementa la clase; se deduce de su nombre, sin comprobar que
+exista. Las enumeraciones también lo tienen, junto con sus `literals`.
 
 Cada atributo tiene solo `type` (tipo B-UML) y `getter`. Cada rol tiene siempre estas claves:
 

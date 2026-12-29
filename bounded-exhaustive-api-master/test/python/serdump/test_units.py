@@ -13,10 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 PYTHON_SRC = os.path.join(ROOT, "src", "python")
 sys.path.insert(0, PYTHON_SRC)
 
-from serdump.abstraction import FORMAT, AttributeSpec, abstraction_from_json, load_abstraction  # noqa: E402
+from serdump.abstraction import AttributeSpec, abstraction_from_json, load_abstraction  # noqa: E402
 from serdump.buml_editor import graph_to_structure, link_geometry  # noqa: E402
 from serdump.cli import parse_options, parse_selection  # noqa: E402
-from serdump.conformance import compact_ranges, unsupported_calls  # noqa: E402
+from serdump.conformance import compact_ranges, error_lines, unsupported_calls  # noqa: E402
 from serdump.errors import SerDumpError  # noqa: E402
 from serdump.graph import EnumValue, ObjectGraph, ObjectInstance, OpaqueValue, ReadError  # noqa: E402
 from serdump.java_reader import JavaSerReader, decode_value, graph_from_json, spec_lines  # noqa: E402
@@ -31,9 +31,7 @@ def role(type_, multiplicity, getter, opposite, association, inherited_from=None
 
 
 ABSTRACTION = {
-    "format": "besser-abstraction/2.0",
-    "model": "Test",
-    "enumerations": {"Status": ["closed", "open"]},
+    "enumerations": {"Status": {"implemented_by": "Status.java", "literals": ["closed", "open"]}},
     "classes": {
         "Man": {
             "abstract": False,
@@ -64,7 +62,6 @@ def person(oid, cls="Man", name="x", parents=(), spouse=()):
 class AbstractionTest(unittest.TestCase):
     def test_json_format(self):
         a = abstraction_from_json(ABSTRACTION, "test.json")
-        self.assertEqual(a.model, "Test")
         self.assertEqual(a.enumerations, {"Status": ["closed", "open"]})
         self.assertTrue(a.classes["Person"].abstract)
         self.assertEqual(a.classes["Man"].extends, ["Person"])
@@ -75,10 +72,25 @@ class AbstractionTest(unittest.TestCase):
         self.assertTrue(a.classes["Man"].association("parents").many)
         self.assertFalse(spouse.many)
 
-    def test_other_format_is_rejected(self):
-        with self.assertRaises(SerDumpError) as e:
-            abstraction_from_json(dict(ABSTRACTION, format="besser-abstraction-simple/1.0"), "abs.json")
-        self.assertIn(FORMAT, str(e.exception))
+    def test_old_format_and_model_keys_are_ignored(self):
+        """Los archivos anteriores, con las claves format y model, se leen igual."""
+        old = dict(ABSTRACTION, format="besser-abstraction/2.0", model="Test")
+        self.assertEqual(abstraction_from_json(old), abstraction_from_json(ABSTRACTION))
+
+    def test_old_enumerations_are_read(self):
+        """En los archivos anteriores, cada enumeración es directamente la lista de literales."""
+        old = dict(ABSTRACTION, enumerations={"Status": ["closed", "open"]})
+        self.assertEqual(abstraction_from_json(old), abstraction_from_json(ABSTRACTION))
+
+    def test_other_json_is_rejected(self):
+        for data, message in (([], "no es un objeto JSON"), ({}, "falta la clave 'classes'"),
+                              ({"classes": {}}, "falta la clave 'enumerations'"),
+                              ({"classes": {}, "enumerations": {"Status": {}}},
+                               "falta la clave 'literals' en la enumeración Status")):
+            with self.subTest(data=data):
+                with self.assertRaises(SerDumpError) as e:
+                    abstraction_from_json(data, "abs.json")
+                self.assertIn(message, str(e.exception))
 
     def test_missing_key_reports_where(self):
         data = copy.deepcopy(ABSTRACTION)
@@ -168,7 +180,7 @@ class BumlEditorTest(unittest.TestCase):
 
     def test_bidirectional_link_is_drawn_once(self):
         """A.parents = B y B.children = A son los dos extremos del mismo link."""
-        data = {"format": FORMAT, "model": "Test", "enumerations": {}, "classes": {"Man": {
+        data = {"enumerations": {}, "classes": {"Man": {
             "abstract": False, "extends": [], "attributes": {},
             "associations": {"parents": role("Man", "0..*", "getParents", "children", "is_child_of"),
                              "children": role("Man", "0..*", "getChildren", "parents", "is_child_of")}}}}
@@ -211,6 +223,20 @@ class CliTest(unittest.TestCase):
 
 
 class ConformanceHelpersTest(unittest.TestCase):
+    def test_invalid_python_expression_has_a_fixed_message(self):
+        """Python da mensajes distintos según la hora que aparece en la expresión; el informe, uno solo."""
+        reports = set()
+        for expression in ("(2026-12-24 09:35)", "(2026-12-24 11:35)"):
+            with self.assertRaises(SyntaxError) as e:
+                compile(expression, "<string>", "eval")
+            reports.add(error_lines("evaluating", e.exception))
+        self.assertEqual(reports, {("Error while evaluating:",
+                                    "SyntaxError: B-OCL generated an invalid Python expression")})
+
+    def test_other_errors_keep_their_message(self):
+        self.assertEqual(error_lines("evaluating", TypeError("bad\n  type")),
+                         ("Error while evaluating:", "TypeError: bad type"))
+
     def test_compact_ranges(self):
         self.assertEqual(compact_ranges([9, 1, 2, 3, 7, 10]), "1-3, 7, 9-10")
         self.assertEqual(compact_ranges([]), "")

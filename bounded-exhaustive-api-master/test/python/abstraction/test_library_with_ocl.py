@@ -42,8 +42,11 @@ JAVA_SRC = os.path.join(CASE, "src")
 CLASSES = ("Author", "Book", "Library")
 
 ENUMERATIONS = {
-    "Genre": ["Adventure", "Cookbooks", "Fantasy", "History", "Horror",
-              "Philosophy", "Poetry", "Romance", "Technology", "Thriller"],
+    "Genre": {
+        "implemented_by": "Genre.java",
+        "literals": ["Adventure", "Cookbooks", "Fantasy", "History", "Horror",
+                     "Philosophy", "Poetry", "Romance", "Technology", "Thriller"],
+    },
 }
 
 ATTRIBUTE_GETTERS = {

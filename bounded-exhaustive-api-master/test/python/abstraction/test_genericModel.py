@@ -31,7 +31,7 @@ except ImportError:
 MODEL = os.path.join(HERE, "models", "genericModel.py")
 
 # ------------------------------------------------------------------ lo esperado del modelo
-ENUMERATIONS = {"Status": ["ACTIVE", "ARCHIVED", "INACTIVE"]}
+ENUMERATIONS = {"Status": {"implemented_by": "Status.java", "literals": ["ACTIVE", "ARCHIVED", "INACTIVE"]}}
 
 # clase -> (abstract, extends)
 CLASSES = {
@@ -104,9 +104,8 @@ class GenericModelAbstractionTest(unittest.TestCase):
                 for role, r in self.classes[class_name]["associations"].items()}
 
     # ------------------------------------------------------------ modelo y clases
-    def test_format_and_model_name(self):
-        self.assertEqual(self.abstraction["format"], function.FORMAT)
-        self.assertEqual(self.abstraction["model"], "GenericModel")
+    def test_top_level_keys(self):
+        self.assertEqual(list(self.abstraction), ["enumerations", "classes"])
 
     def test_enumerations(self):
         """Los literales se escriben ordenados."""

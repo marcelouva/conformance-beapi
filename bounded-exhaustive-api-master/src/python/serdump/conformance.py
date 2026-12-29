@@ -165,9 +165,16 @@ def linked_objects(graph: ObjectGraph, names: List[str]) -> List[str]:
 
 
 def error_lines(stage: str, exc: Exception) -> Tuple[str, ...]:
-    """El error tal como lo lanzó BESSER/B-OCL, sin interpretarlo: en qué paso ocurrió, tipo y mensaje.
-    Es la clave que agrupa instancias: no lleva datos de los objetos para que el mismo error no se parta."""
-    return f"Error while {stage}:", f"{type(exc).__name__}: {' '.join(str(exc).split())}"
+    """El error que lanzó BESSER/B-OCL: en qué paso ocurrió, tipo y mensaje.
+    Es la clave que agrupa instancias: no lleva datos de los objetos para que el mismo error no se parta.
+
+    Un SyntaxError lleva un mensaje fijo. Viene de la expresión Python que arma B-OCL, que puede incluir la
+    hora en que se creó cada objeto: con el mensaje de Python, el informe cambiaría según la hora."""
+    if isinstance(exc, SyntaxError):
+        message = "B-OCL generated an invalid Python expression"
+    else:
+        message = " ".join(str(exc).split())
+    return f"Error while {stage}:", f"{type(exc).__name__}: {message}"
 
 
 def unsupported_calls(expression: str) -> List[str]:

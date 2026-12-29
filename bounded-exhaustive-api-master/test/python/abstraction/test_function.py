@@ -78,11 +78,10 @@ PERSON_ATTRIBUTES = {"check_in": {"type": "str", "getter": "getCheck_in"},
                      "name": {"type": "str", "getter": "getName"}}
 
 EXPECTED = {
-    "format": "besser-abstraction/2.0",
-    "model": "Sample",
-    "enumerations": {"Status": ["closed", "open"]},
+    "enumerations": {"Status": {"implemented_by": "Status.java", "literals": ["closed", "open"]}},
     "classes": {
         "Booking": {
+            "implemented_by": "Booking.java",
             "abstract": False,
             "extends": [],
             "attributes": {"status": {"type": "Status", "getter": "getStatus"}},
@@ -92,6 +91,7 @@ EXPECTED = {
             },
         },
         "Man": {
+            "implemented_by": "Man.java",
             "abstract": False,
             "extends": ["Person"],
             "attributes": {"age": {"type": "int", "getter": "getAge"}, **PERSON_ATTRIBUTES},
@@ -103,6 +103,7 @@ EXPECTED = {
             },
         },
         "Person": {
+            "implemented_by": "Person.java",
             "abstract": True,
             "extends": [],
             "attributes": PERSON_ATTRIBUTES,
@@ -113,7 +114,7 @@ EXPECTED = {
                 "spouse": role("Person", "0..1", "getSpouse", "spouse_of", "is_coupled_with"),
             },
         },
-        "Room": {"abstract": False, "extends": [], "attributes": {}, "associations": {}},
+        "Room": {"implemented_by": "Room.java", "abstract": False, "extends": [], "attributes": {}, "associations": {}},
     },
 }
 
@@ -131,7 +132,7 @@ class AbstractionTest(unittest.TestCase):
     def test_every_key_is_always_present(self):
         """Atributos: solo type y getter (sin multiplicidad ni herencia). Roles: todas sus claves, siempre."""
         for name, cls in self.data["classes"].items():
-            self.assertEqual(set(cls), {"abstract", "extends", "attributes", "associations"}, name)
+            self.assertEqual(set(cls), {"implemented_by", "abstract", "extends", "attributes", "associations"}, name)
             for attr, spec in cls["attributes"].items():
                 self.assertEqual(set(spec), ATTRIBUTE_KEYS, f"{name}.{attr}")
             for rol, spec in cls["associations"].items():

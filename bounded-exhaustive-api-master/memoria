@@ -36,3 +36,83 @@ Booking.<init>\(int,int,int,BookingStatus,StayStatus,float\)|Employee.<init>\(in
     -a caseStudies/booking/booking_dc_buml.abstraction.txt \
     --buml caseStudies/booking/booking_dc_buml.json \
     --buml-instances 1-50
+
+# genealogyId después de actualizar BESSER a la 9: -a regenera la abstracción, -k no repite BEAPI
+./run-case.sh genealogyId -k -a
+
+# conformidad de genealogy llamando directo a ser_dump.py, con todos los grupos de violaciones (no repite BEAPI)
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home
+export BESSER_HOME=~/Documents/investigacion/BESSER
+$BESSER_HOME/venv/bin/python ser_dump.py caseStudies/genealogy/serializedObjects \
+    -a caseStudies/genealogy/genealogy.abstraction.txt \
+    --buml caseStudies/genealogy/genealogy.json \
+    --conformance --conformance-groups 0
+
+# 2026-12-20 Reorganización: código Python en src/python (serdump y abstraction)
+PYTHONPATH=src/python python3 -m serdump SER -a ABSTRACCION [...]          # ex ser_dump.py
+PYTHONPATH=src/python $BESSER_HOME/venv/bin/python -m abstraction MODELO -f ARCHIVO   # ex abstraction_function_v2.py
+PYTHONPATH=src/python $BESSER_HOME/venv/bin/python -m serdump.run_bocl proyecto.json # ex run-bocl.py
+PYTHONPATH=src/python python3 -m unittest discover -s src/python/serdump/tests -t src/python   # tests movidos a src/python/serdump/tests
+
+# 2026-12-20 Cambios de estructura (resumen)
+# - serdump/ (paquete)            -> src/python/serdump/
+# - ser_dump.py                   -> src/python/serdump/__main__.py      (python -m serdump)
+# - run-bocl.py                   -> src/python/serdump/run_bocl.py      (python -m serdump.run_bocl)
+# - abstraction_function_v2.py    -> src/python/abstraction/__main__.py  (python -m abstraction)
+#   editor_v4.py queda en serdump (lo usan bocl.py y abstraction)
+# - tests/serdump/*               -> src/python/serdump/tests/  (carpeta tests/ eliminada)
+#   test_run_bocl.py ahora hace: from serdump import run_bocl
+# - __pycache__/*.pyc fuera de git y agregados a .gitignore
+# - run-case.sh, regression.sh, CONFORMANCE.md actualizados (PYTHONPATH=src/python, -m ...)
+# - Sin pyproject.toml (decisión del usuario)
+# - Falla preexistente: test_bocl test_is_syntax_error_distingue_gramatica_de_evaluacion
+# Correr tests:
+python3 -m unittest discover -s test/python/serdump   # (tests movidos luego a test/python/serdump)
+bash test/python/serdump/regression.sh OUTDIR
+
+# 2026-12-20 Función de abstracción: solo JSON, formato besser-abstraction/2.0
+# - src/python/abstraction/function.py: lógica pura (abstraction(model) -> dict, load_model, to_json)
+#   __main__.py: solo CLI. Ya no hay salida .txt ni opción --output.
+# - Formato: atributos {type, getter} (sin multiplicity ni inherited_from);
+#   roles {type, multiplicity, getter, opposite, association, inherited_from} siempre presentes (null si no aplica).
+# - serdump/abstraction.py lee solo JSON v2 (borrado el parser de .txt); valida "format" y claves faltantes.
+# - caseStudies: *.abstraction.txt -> *.abstraction.json (regenerados; booking_dc_buml convertido del .txt
+#   porque no tiene modelo fuente). run-case.sh genera/usa <modelo>.abstraction.json.
+# - Tests: test/python/serdump (movidos desde src/python/serdump/tests) y test/python/abstraction (nuevos).
+export BESSER_HOME=~/Documents/investigacion/BESSER
+PYTHONPATH=src/python $BESSER_HOME/venv/bin/python -m abstraction caseStudies/genealogy/genealogy.json -f caseStudies/genealogy/genealogy.abstraction.json
+$BESSER_HOME/venv/bin/python -m unittest discover -s test/python/abstraction -v
+python3 -m unittest discover -s test/python/serdump -v
+bash test/python/serdump/regression.sh OUTDIR
+
+# 2026-12-20 Tests de la función de abstracción con el modelo Team/Player
+# test/python/abstraction/models/team_player.py (modelo B-UML) + test/python/abstraction/test_team_player.py
+$BESSER_HOME/venv/bin/python test/python/abstraction/test_team_player.py -v
+
+# 2026-12-20 Tests de la función de abstracción con el caso genealogyId (relaciones Person-Person, getters de Man/Woman/Adam/Eve)
+$BESSER_HOME/venv/bin/python test/python/abstraction/test_genealogyId.py -v
+
+# 2026-12-20 Tests de la función de abstracción con el caso library_with_ocl
+$BESSER_HOME/venv/bin/python test/python/abstraction/test_library_with_ocl.py -v
+
+# 2026-12-20 Todos los tests Python (incluye JavaSerReaderExitTest: JVM matada vs cortada por el límite)
+PYTHONPATH=src/python $BESSER_HOME/venv/bin/python -m pytest -q test/python
+
+# 2026-12-21 Test: object_model arma los mismos links con diagramas v3 y v4 (booking y genealogyId)
+BESSER_HOME=$BESSER_HOME PYTHONPATH=src/python $BESSER_HOME/venv/bin/python -m pytest -q test/python/serdump/test_run_bocl.py -k v3_y_v4
+
+# Función de abstracción: comandos desde la raíz del proyecto
+# Requiere BESSER disponible en el Python utilizado; para modelos JSON también sus dependencias del conversor.
+# Si faltan dependencias, algunos tests pueden aparecer como skipped.
+
+# Ejecutar todos los tests de abstracción
+python3 -m unittest discover -s test/python/abstraction -v
+
+# Ejecutar únicamente los tests del caso genealogyId
+python3 -m unittest discover -s test/python/abstraction -p 'test_genealogyId.py' -v
+
+# Generar la abstracción de genealogyId y mostrar el JSON en pantalla sin crear un archivo
+PYTHONPATH=src/python python3 -m abstraction caseStudies/genealogyId/genealogyId.json -f -
+
+# 2026-12-21 Tests de la función de abstracción con el modelo genérico ClassA/ClassB/ClassC
+$BESSER_HOME/venv/bin/python test/python/abstraction/test_genericModel.py -v

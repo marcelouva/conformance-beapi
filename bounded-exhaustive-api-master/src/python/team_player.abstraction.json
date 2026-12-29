@@ -1,9 +1,8 @@
 {
-  "format": "besser-abstraction/2.0",
-  "model": "TeamPlayer",
   "enumerations": {},
   "classes": {
     "Player": {
+      "implemented_by": "Player.java",
       "abstract": false,
       "extends": [],
       "attributes": {
@@ -40,6 +39,7 @@
       }
     },
     "Team": {
+      "implemented_by": "Team.java",
       "abstract": false,
       "extends": [],
       "attributes": {
